@@ -418,7 +418,7 @@ body[data-mode="quiz"] .map .cap { stroke-width: 10px; stroke: rgba(11,63,148,.2
 </head>
 <body data-mode="explore">
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><h1>Carte du monde<span class="ver" title="SY Culture 0.20.5 · build du 11/12 à 12:37">v0.20.5</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><h1>Carte du monde<span class="ver" title="SY Culture 0.20.6 · build du 11/12 à 15:01">v0.20.6</span></h1></div>
   <div class="top-right">
     <div class="modes" role="tablist" aria-label="Mode">
       <button role="tab" id="tab-explore" aria-selected="true" type="button">Explorer</button>
@@ -1229,19 +1229,27 @@ const QUIZ = (() => {
 </script>
 <!--sy-tabs-->
 <style>
-.sy-tabs{display:none}
+.sy-sw,.sy-sw-bg,.sy-caret{display:none}
 @media (max-width:900px){
-  .sy-tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#fff;border-top:1px solid #d5dbe1;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px;box-shadow:0 -2px 10px rgba(0,0,0,.06);font-family:-apple-system,system-ui,"Segoe UI",sans-serif}
-  .sy-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:10px;text-decoration:none;color:#5a6876;font-size:11px;font-weight:600;-webkit-tap-highlight-color:transparent}
-  .sy-tabs a b{font-size:19px;line-height:1.1;font-weight:400}
-  .sy-tabs a[aria-current=page]{background:#e8f0fa;color:#0b3f94}
-  html.sy-has-tabs body{padding-bottom:calc(62px + env(safe-area-inset-bottom)) !important}
-  html.sy-has-tabs .maps{display:none !important}
-  html.sy-has-tabs{--tabs-h:calc(62px + env(safe-area-inset-bottom));overflow-x:hidden}
+  html.sy-has-sw body{padding-bottom:env(safe-area-inset-bottom) !important}
+  html.sy-has-sw{--tabs-h:env(safe-area-inset-bottom);overflow-x:hidden}
+  html.sy-has-sw .maps{display:none !important}
+  html.sy-has-sw .sy-swb{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  .sy-caret{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:2px;border-radius:7px;background:rgba(255,255,255,.18);color:inherit;font-size:12px;line-height:1;transition:transform .2s;flex:none}
+  html.sy-sw-open .sy-caret{transform:rotate(180deg)}
+  .sy-sw{display:block;position:fixed;z-index:2147483000;left:10px;top:var(--sy-swt,64px);min-width:230px;background:#fff;border-radius:16px;box-shadow:0 12px 34px rgba(10,20,30,.28);padding:6px;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity .16s,transform .16s;font-family:-apple-system,system-ui,"Segoe UI",sans-serif}
+  html.sy-sw-open .sy-sw{opacity:1;transform:none;pointer-events:auto}
+  .sy-sw a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;text-decoration:none;color:#1d2733;font-size:16px;font-weight:600;-webkit-tap-highlight-color:transparent}
+  .sy-sw a b{font-size:22px;font-weight:400;width:28px;text-align:center}
+  .sy-sw a[aria-current=page]{background:#e8f0fa;color:#0b3f94}
+  .sy-sw a[aria-current=page]::after{content:'✓';margin-left:auto;font-weight:700}
+  .sy-sw-bg{display:block;position:fixed;inset:0;z-index:2147482999;background:rgba(10,20,30,.18);opacity:0;pointer-events:none;transition:opacity .16s}
+  html.sy-sw-open .sy-sw-bg{opacity:1;pointer-events:auto}
 }
+@media (prefers-reduced-motion:reduce){.sy-sw,.sy-sw-bg,.sy-caret{transition:none}}
 @media (max-width:700px){
   html,body{height:100%}
-  body{height:100dvh !important;overflow:hidden !important;display:grid;grid-template-rows:auto minmax(0,1fr) !important;padding-bottom:calc(62px + env(safe-area-inset-bottom)) !important}
+  body{height:100dvh !important;overflow:hidden !important;display:grid;grid-template-rows:auto minmax(0,1fr) !important;padding-bottom:env(safe-area-inset-bottom) !important}
   .top{height:auto !important;min-height:44px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px !important;flex-wrap:wrap;gap:6px 10px !important}
   .brand h1{font-size:16px !important;white-space:nowrap}
   .top-right{display:contents}
@@ -1272,10 +1280,21 @@ const QUIZ = (() => {
   var u=location.protocol; if(u==='file:' && !/[?&]tabs=1/.test(location.search)) return;
   var p=location.pathname, sv=/\/svenska\/?(index\.html)?$/.test(p), base=sv?'../':'';
   var cur=sv?'sv':/france\.html$/.test(p)?'fr':/world\.html$/.test(p)?'wo':'cu';
-  var T=[['cu','📚','Culture',base+'index.html'],['fr','🗺️','France',base+'france.html'],['wo','🌍','Monde',base+'world.html'],['sv','🇸🇪','Svenska',sv?'./':'svenska/']];
-  var n=document.createElement('nav'); n.className='sy-tabs'; n.setAttribute('aria-label','Applications');
-  n.innerHTML=T.map(function(t){return '<a href="'+t[3]+'"'+(t[0]===cur?' aria-current="page"':'')+'><b>'+t[1]+'</b>'+t[2]+'</a>';}).join('');
-  document.documentElement.classList.add('sy-has-tabs'); document.body.appendChild(n);
+  var T=[['cu','📚','Culture générale',base+'index.html'],['fr','🗺️','Carte de France',base+'france.html'],['wo','🌍','Carte du monde',base+'world.html'],['sv','🇸🇪','Svenska',sv?'./':'svenska/']];
+  var brand=document.querySelector('.brand')||document.querySelector('header h1'); if(!brand) return;
+  var mq=matchMedia('(max-width:900px)'), H=document.documentElement;
+  var m=document.createElement('nav'); m.className='sy-sw'; m.setAttribute('aria-label','Applications');
+  m.innerHTML=T.map(function(t){return '<a href="'+t[3]+'"'+(t[0]===cur?' aria-current="page"':'')+'><b>'+t[1]+'</b>'+t[2]+'</a>';}).join('');
+  var bg=document.createElement('div'); bg.className='sy-sw-bg';
+  var c=document.createElement('span'); c.className='sy-caret'; c.setAttribute('aria-hidden','true'); c.textContent='▾';
+  brand.appendChild(c); brand.classList.add('sy-swb'); brand.setAttribute('role','button'); brand.setAttribute('aria-haspopup','true'); brand.setAttribute('aria-expanded','false');
+  document.body.appendChild(bg); document.body.appendChild(m); H.classList.add('sy-has-sw');
+  function set(o){ if(o&&!mq.matches) return; var r=brand.getBoundingClientRect(); H.style.setProperty('--sy-swt',Math.round(r.bottom+8)+'px'); H.classList.toggle('sy-sw-open',o); brand.setAttribute('aria-expanded',String(o)); }
+  brand.addEventListener('click',function(e){ if(!mq.matches) return; e.preventDefault(); e.stopPropagation(); set(!H.classList.contains('sy-sw-open')); });
+  bg.addEventListener('click',function(){ set(false); });
+  m.addEventListener('click',function(e){ var a=e.target.closest('a'); if(a&&a.getAttribute('aria-current')){ e.preventDefault(); set(false); } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+  window.addEventListener('pageshow',function(){ set(false); });
 })();</script>
 <!--/sy-tabs-->
 <!--sy-maps-->
