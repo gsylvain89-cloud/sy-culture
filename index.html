@@ -465,7 +465,7 @@ body.playing .rd-nav { bottom: 88px; }
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.21.0 · build du 11/12 à 15:18">v0.21.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.21.1 · build du 11/12 à 15:37">v0.21.1</span></h1></div>
   <span class="sync" id="sync" hidden></span>
   <button type="button" class="syncbtn" data-act="sync-box" title="Synchroniser la progression entre le PC et l'iPhone" aria-label="Synchro">🔄<span class="lbl"> Synchro</span></button>
   <nav class="nav" aria-label="Sections">
@@ -2752,7 +2752,7 @@ function ficheList(t) {
 }
 function theme(id) {
   const t = TBY[id];
-  return '<button class="back" data-nav="home">← Accueil</button><h1 class="pt" style="--t:' + t.color + '"><span class="ti">' + t.icon + '</span> ' + esc(t.name) + '</h1>' + ficheList(t);
+  return '<button class="back" data-nav="themes">← Thèmes</button><h1 class="pt" style="--t:' + t.color + '"><span class="ti">' + t.icon + '</span> ' + esc(t.name) + '</h1>' + ficheList(t);
 }
 /* ---------------------------------------------------------------- lecture libre (sans cartes) */
 /* liste parcourue : un thème, ou toutes les fiches dans l'ordre d'apprentissage ('*') */
