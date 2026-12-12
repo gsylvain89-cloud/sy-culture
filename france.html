@@ -402,7 +402,7 @@ body[data-mode="quiz"] .paris-tile { top: 12px; }
 </head>
 <body data-mode="explore">
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><h1>France Explorer<span class="ver" title="SY Culture 0.27.0 · build du 12/12 à 12:53">v0.27.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><h1>France Explorer<span class="ver" title="SY Culture 0.28.0 · build du 12/12 à 13:17">v0.28.0</span></h1></div>
   <div class="top-right">
     <button class="link" id="reload" type="button" title="Supprimer les frontières enregistrées et les télécharger à nouveau">Recharger les frontières</button>
     <div class="modes" role="tablist" aria-label="Mode">
@@ -2779,7 +2779,7 @@ const QUIZ = (() => {
   .brand h1{font-size:16px !important;white-space:nowrap}
   .top-right{display:contents}
   #reload{margin-left:auto;font-size:0;text-decoration:none;width:34px;height:30px;border-radius:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}#reload::before{content:'↻';font-size:17px;color:#fff;line-height:28px}
-  .modes{width:100%;gap:2px !important}.modes button{flex:1;padding:7px 4px !important;font-size:14px}
+  .modes{width:100%;gap:2px !important;padding:2px !important;border-radius:9px}.modes button{flex:1;padding:5px 4px !important;font-size:13.5px}
   .stage{display:grid !important;grid-template-columns:minmax(0,1fr) !important;grid-template-rows:minmax(0,1fr) var(--sh,52px) !important;min-height:0;overflow:hidden}
   .mapwrap{min-height:0}
   .panel{border-left:0 !important;border-top:0 !important;border-radius:16px 16px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.2);overflow-y:auto;overflow-x:hidden;min-height:0;position:relative;z-index:6;overscroll-behavior:contain}
@@ -2789,18 +2789,49 @@ const QUIZ = (() => {
   .sheet-handle{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border:0;background:var(--panel,#fff);border-bottom:1px solid #e3e6ea;font-weight:650;font-size:14px;color:#33414f;flex:none}
   .sheet-handle i{width:38px;height:5px;border-radius:3px;background:#c3cad2;display:block}
   .sheet-handle span{display:flex;align-items:center;gap:6px}
-  .toolbar{left:8px !important;top:8px !important;right:60px !important;flex-wrap:nowrap !important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
-  .toolbar::-webkit-scrollbar{display:none}
-  .toolbar button{flex:none;font-size:13.5px !important;padding:8px 11px !important;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.15)}
-  .zoombtns{top:8px !important;right:8px !important}
-  .zoombtns button{width:44px !important;height:44px !important;font-size:22px !important;box-shadow:0 1px 5px rgba(0,0,0,.2)}
-  .zoombtns #zhome{font-size:13px !important}
+  /* calques : un seul bouton « Calques ▾ » qui ouvre la liste des calques */
+  .toolbar{display:none !important}
+  .mapwrap.lyr-open .toolbar{display:flex !important;flex-direction:column;gap:2px !important;position:absolute;left:8px !important;top:50px !important;right:auto !important;z-index:7;background:#fff;border:1px solid #dfe4ea;border-radius:12px;padding:6px !important;box-shadow:0 8px 24px rgba(0,0,0,.18);min-width:190px}
+  .mapwrap.lyr-open .toolbar button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none !important;color:#16222e !important;border:0 !important;box-shadow:none !important;border-radius:8px;padding:10px 10px !important;font-size:15px !important;font-weight:500}
+  .mapwrap.lyr-open .toolbar button::before{content:'';width:20px;height:20px;border-radius:6px;border:2px solid #9aa6b2;flex:none;box-sizing:border-box}
+  .mapwrap.lyr-open .toolbar button[aria-pressed=true]::before{content:'✓';background:#0b3f94;border-color:#0b3f94;color:#fff;font-size:13px;line-height:16px;text-align:center}
+  .sy-pill{position:absolute;z-index:6;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;border:1px solid #d5dbe2;background:rgba(255,255,255,.96);color:#16222e;font:600 14px/1 system-ui,-apple-system,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.12)}
+  .sy-lyr{left:8px;top:8px}
+  .sy-ins{left:8px;bottom:10px}
+  .mapwrap.ins-open .sy-ins{bottom:112px}
+  body[data-mode=quiz] .sy-pill,body[data-mode=learn] .sy-lyr{display:none}
+  /* zoom : on pince ; il reste un petit bouton rond pour recentrer */
+  .zoombtns{top:auto !important;bottom:10px !important;right:8px !important}
+  .zoombtns #zin,.zoombtns #zout{display:none !important}
+  .zoombtns #zhome{width:38px !important;height:38px !important;border-radius:50% !important;font-size:0 !important;padding:0 !important;box-shadow:0 1px 5px rgba(0,0,0,.15)}
+  .zoombtns #zhome::before{content:'⤢';font-size:19px;line-height:38px}
+  body[data-mode=quiz] .zoombtns{top:8px !important;bottom:auto !important}
+  .mapwrap.ins-open .zoombtns{bottom:112px !important}
+  /* outre-mer et Paris : cachés, puis une bande compacte en bas de la carte */
+  .insets{display:none !important}
+  .mapwrap.ins-open .insets:not([hidden]){display:flex !important;flex-wrap:nowrap !important;left:0 !important;right:0 !important;bottom:0 !important;max-width:none !important;overflow-x:auto;gap:6px !important;padding:8px !important;background:rgba(245,246,248,.97);border-top:1px solid #dfe4ea;z-index:5;-webkit-overflow-scrolling:touch}
+  .mapwrap.ins-open .insets > *{flex:none !important;width:92px !important;height:86px !important;transform:none !important;font-size:11px !important}
+  .mapwrap.ins-open .insets svg{max-height:58px}
+  .paris-tile{width:104px !important;top:52px !important;left:8px !important;padding:4px !important}
+  .paris-svg{height:76px !important}
+  .paris-cap{font-size:10.5px !important;line-height:1.2}
+  body[data-mode=explore] .mapwrap:not(.ins-open) .paris-tile{display:none !important}
+  /* fiche en bas : une seule ligne quand rien n'est ouvert */
+  .sheet-handle.peek{height:64px;justify-content:space-between;padding:0 14px;gap:12px;text-align:left}
+  .sheet-handle .pk{display:flex;align-items:center;gap:10px;min-width:0}
+  .sheet-handle .pk b{display:block;font-size:16px;color:#16222e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet-handle .pk small{display:block;font-size:12.5px;font-weight:500;color:#5d6b78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet-handle .pk .plate,.sheet-handle .pk .swatch,.sheet-handle .pk img{flex:none;transform:scale(.8);transform-origin:left center}
+  .sheet-handle .pk > span:last-child{display:block !important}
+  .sheet-handle .pk-more{flex:none;color:#0b3f94;font-size:14px}
+  .credit{font-size:11px !important;opacity:.7;margin-top:18px !important}
+  .top .sy-find ~ #reload{margin-left:0 !important}
+  .top .sy-find{margin-left:auto;width:34px;height:30px;border-radius:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:16px;line-height:1;padding:0}
   .tip{display:none !important}
   .qz-hint{font-size:13px !important;margin:6px 0 !important}
   .qz-cat{margin-bottom:6px !important}
   .panel{overflow-anchor:none}
   .qz-banner{font-size:15px !important;left:8px !important;right:62px !important;transform:none !important;max-width:none !important;width:auto !important;text-align:center;box-sizing:border-box}
-  .insets{transform:scale(.8);transform-origin:left bottom}
   h2,h3{overflow-wrap:anywhere}
   .stage.qzon{grid-template-rows:minmax(0,1fr) auto !important}
   .stage.qzon .panel{overflow-y:auto !important;max-height:48dvh;border-radius:14px 14px 0 0}
@@ -2849,8 +2880,13 @@ const QUIZ = (() => {
   var mq=matchMedia('(max-width:700px)'), HEIGHTS={closed:'52px',half:'50%',full:'86%'}, state='closed', ready=false;
   var h=document.createElement('button'); h.type='button'; h.className='sheet-handle';
   h.innerHTML='<span><i></i></span>'; panel.insertBefore(h,panel.firstChild);
-  function label(){ h.innerHTML='<i></i><span>'+(state==='closed'?'▲ Rechercher et détails':'▼ Replier')+'</span><i></i>'; }
-  function set(s){ if(!mq.matches) return; state=s; stage.dataset.sheet=s; stage.style.setProperty('--sh',HEIGHTS[s]); label(); setTimeout(function(){window.dispatchEvent(new Event('resize'));},30); }
+  /* fiche repliée : si quelque chose est choisi en mode Explorer, une ligne (plaque, nom, région) et « Détails › » */
+  function peekHtml(){ var c=document.getElementById('card'); if(document.body.dataset.mode!=='explore'||!c||c.classList.contains('intro-card')) return '';
+    var hd=c.querySelector('.card-head'); if(!hd) return ''; var t=hd.querySelector('h2'), sb=hd.querySelector('.sub'), mk=hd.firstElementChild && hd.firstElementChild.tagName!=='DIV' ? hd.firstElementChild.outerHTML : '';
+    return '<span class="pk">'+mk+'<span style="min-width:0"><b>'+(t?t.textContent:'')+'</b><small>'+(sb?sb.textContent:'')+'</small></span></span><span class="pk-more">Détails ›</span>'; }
+  function label(){ var pk=state==='closed'?peekHtml():''; h.classList.toggle('peek',!!pk);
+    h.innerHTML=pk||('<i></i><span>'+(state==='closed'?'▲ Rechercher et listes':'▼ Replier')+'</span><i></i>'); }
+  function set(s){ if(!mq.matches) return; if(state==='closed'&&s!=='closed') panel.scrollTop=0; state=s; stage.dataset.sheet=s; label(); stage.style.setProperty('--sh',s==='closed'&&h.classList.contains('peek')?'64px':HEIGHTS[s]); setTimeout(function(){window.dispatchEvent(new Event('resize'));},30); }
   mq.addEventListener&&mq.addEventListener('change',function(){ if(!mq.matches){stage.style.removeProperty('--sh');delete stage.dataset.sheet;} else set('closed'); });
   set('closed');
   var ty=null; h.addEventListener('touchstart',function(e){ty=e.touches[0].clientY;},{passive:true});
@@ -2862,7 +2898,20 @@ const QUIZ = (() => {
   /* ouverture automatique : fiche choisie, quiz, résultats */
   setTimeout(function(){ready=true;},1500);
   function watch(id,fn){ var el=document.getElementById(id); if(el) new MutationObserver(fn).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']}); }
-  watch('card',function(){ var c=document.getElementById('card'); if(ready && document.body.dataset.mode==='explore' && state==='closed' && c && !c.classList.contains('intro-card')) set('half'); });
+  watch('card',function(){ if(state==='closed') set('closed'); });   /* plus d'ouverture automatique : la ligne du bas se met à jour */
+  /* boutons de la carte : Calques ▾, Outre-mer · Paris ; loupe dans l'en-tête */
+  var mw=document.getElementById('mapwrap'), tb=document.getElementById('chips');
+  if(mw&&tb){ var lb=document.createElement('button'); lb.type='button'; lb.className='sy-pill sy-lyr'; lb.innerHTML='☰ Calques ▾'; mw.appendChild(lb);
+    lb.addEventListener('click',function(e){ e.stopPropagation(); mw.classList.toggle('lyr-open'); });
+    document.addEventListener('click',function(e){ if(mw.classList.contains('lyr-open') && !tb.contains(e.target) && e.target!==lb) mw.classList.remove('lyr-open'); }); }
+  var ins=document.getElementById('insets');
+  if(mw&&ins){ var ib=document.createElement('button'); ib.type='button'; ib.className='sy-pill sy-ins'; mw.appendChild(ib);
+    function ibl(){ ib.textContent=mw.classList.contains('ins-open')?'✕ Outre-mer · Paris':'Outre-mer · Paris'; } ibl();
+    ib.addEventListener('click',function(){ mw.classList.toggle('ins-open'); ibl(); }); }
+  var top=document.querySelector('.top'), q=document.getElementById('q');
+  if(top&&q){ var fb=document.createElement('button'); fb.type='button'; fb.className='sy-find'; fb.setAttribute('aria-label','Rechercher'); fb.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+    var rl=document.getElementById('reload'), md=top.querySelector('.modes'), at=rl||md; if(at) at.parentNode.insertBefore(fb,at); else top.appendChild(fb);
+    fb.addEventListener('click',function(){ var te=document.getElementById('tab-explore'); if(te && document.body.dataset.mode!=='explore') te.click(); set('full'); setTimeout(function(){ q.focus(); },60); }); }
   /* quiz en cours : barre compacte ancrée en bas (hauteur = son contenu), la carte prend tout le reste */
   function qzon(){ var p=document.getElementById('qz-play'), on=!!(p && !p.hidden && p.children.length && document.body.dataset.mode==='quiz'); if(stage.classList.contains('qzon')!==on){ stage.classList.toggle('qzon',on); setTimeout(function(){window.dispatchEvent(new Event('resize'));},30); } }
   watch('qz-play',function(){ qzon(); var p=document.getElementById('qz-play'); if(ready && p && !p.hidden && p.children.length) set('half'); });
