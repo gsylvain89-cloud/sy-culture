@@ -402,7 +402,7 @@ body[data-mode="quiz"] .paris-tile { top: 12px; }
 </head>
 <body data-mode="explore">
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><h1>France Explorer<span class="ver" title="SY Culture 0.28.0 · build du 12/12 à 13:17">v0.28.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><h1>France Explorer<span class="ver" title="SY Culture 0.28.1 · build du 12/12 à 13:21">v0.28.1</span></h1></div>
   <div class="top-right">
     <button class="link" id="reload" type="button" title="Supprimer les frontières enregistrées et les télécharger à nouveau">Recharger les frontières</button>
     <div class="modes" role="tablist" aria-label="Mode">
@@ -1995,6 +1995,7 @@ const LEARN = (() => {
       b = b ? { x0: Math.min(b.x0, x.x0), y0: Math.min(b.y0, x.y0), x1: Math.max(b.x1, x.x1), y1: Math.max(b.y1, x.y1) } : { ...x }; });
     return b;
   }
+  const LEARN_LAYERS = { fill: true, regionLines: true, deptLines: true, paris: true, nums: true, prefs: false, prefNames: false, rivers: false, riverNames: false, wines: false, wineNames: false, apps: false, appNames: false };
   function paint(step, cur, hideNums) {
     MAP.clearHighlights();
     if (step) step.items.forEach(it => { if (it.kind === 'dept') MAP.highlight('dept', it.code, 'learnset'); else MAP.highlight('region', it.code, 'learnset'); });
@@ -2116,7 +2117,7 @@ const LEARN = (() => {
     KV.reg('learn', { get: () => st, merge: KV.mergeLearn, apply: o => { st = Object.assign({ home: '44', hmod: 0, known: {}, gone: {}, seen: {} }, o); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* ignoré */ } buildSteps(); if (v.screen === 'path' && !root().hidden) pathView(); } });
     root().addEventListener('click', e => { const b = e.target.closest('[data-lr]'); if (b && !b.disabled) act(b.dataset.lr); });
   }
-  function enter() { savedLayers = MAP.getLayers(); document.body.dataset.playing = '1'; buildSteps(); if (v.screen === 'step') render(); else { v = { screen: 'path' }; render(); } }
+  function enter() { savedLayers = Object.assign({}, MAP.getLayers(), LEARN_LAYERS);   /* calques propres à Apprendre : ceux choisis dans Explorer ne s'appliquent pas */ document.body.dataset.playing = '1'; buildSteps(); if (v.screen === 'step') render(); else { v = { screen: 'path' }; render(); } }
   function leave() { delete document.body.dataset.playing; MAP.clearHighlights(); savedLayers = null; }
   return { init, enter, leave, onMapClick, _steps: () => steps, _act: act, _state: () => v };
 })();
@@ -2646,6 +2647,7 @@ const QUIZ = (() => {
     if (m === 'quiz') QUIZ.enter();
     else if (m === 'learn') { EXPLORE.clear(); EXPLORE.applyChips(); LEARN.enter(); }
     else if (prev === 'learn') { EXPLORE.applyChips(); EXPLORE.show(); }
+    if (m === 'explore') MAP.flyTo(null);   /* retour à Explorer : la France entière, avec ses propres calques */
   }
   $('tab-explore').addEventListener('click', () => setMode('explore'));
   $('tab-learn').addEventListener('click', () => setMode('learn'));
@@ -2816,6 +2818,18 @@ const QUIZ = (() => {
   .paris-svg{height:76px !important}
   .paris-cap{font-size:10.5px !important;line-height:1.2}
   body[data-mode=explore] .mapwrap:not(.ins-open) .paris-tile{display:none !important}
+  body[data-mode=learn] .mapwrap:not(.ins-open) .paris-tile:not(:has(.hl-target,.hl-learnset)){display:none !important}
+  /* Apprendre : panneau plus compact */
+  body[data-mode=learn] .lr-note{display:none}
+  .lr-top{display:flex;align-items:center;gap:10px;font-size:14px;margin:0 0 8px !important}
+  .lr-top .lr-ttl{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .lr-ph{margin:0 0 10px !important}.lr-ph button{padding:7px 6px !important;font-size:14px !important}
+  .lr-card{padding:12px 14px !important;margin:0 0 10px !important}
+  .lr-card .card-head h2{font-size:19px !important}.lr-card .card-head .sub{font-size:13.5px !important}
+  .lr-card dl.facts{font-size:14px !important;margin-top:8px !important}
+  .lr-dots{gap:4px !important;margin:6px 0 !important}.lr-dots button{min-width:30px !important;height:30px !important;font-size:12px !important;padding:0 4px !important}
+  .lr-nav{position:sticky;bottom:0;background:var(--panel,#fafafa);padding:8px 0 calc(6px + env(safe-area-inset-bottom)) !important;margin:0 !important;z-index:2}
+  .lr-intro h2{font-size:18px !important;margin:0 0 4px !important}.lr-intro p{font-size:13.5px !important}
   /* fiche en bas : une seule ligne quand rien n'est ouvert */
   .sheet-handle.peek{height:64px;justify-content:space-between;padding:0 14px;gap:12px;text-align:left}
   .sheet-handle .pk{display:flex;align-items:center;gap:10px;min-width:0}

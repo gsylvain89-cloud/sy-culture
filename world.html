@@ -422,7 +422,7 @@ body[data-mode="quiz"] .map .cap { stroke-width: 10px; stroke: rgba(11,63,148,.2
 </head>
 <body data-mode="explore">
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><h1>Carte du monde<span class="ver" title="SY Culture 0.28.0 · build du 12/12 à 13:17">v0.28.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><h1>Carte du monde<span class="ver" title="SY Culture 0.28.1 · build du 12/12 à 13:21">v0.28.1</span></h1></div>
   <div class="top-right">
     <div class="modes" role="tablist" aria-label="Mode">
       <button role="tab" id="tab-explore" aria-selected="true" type="button">Explorer</button>
@@ -1237,7 +1237,7 @@ const QUIZ = (() => {
     if (m === mode) return; mode = m; document.body.dataset.mode = m;
     $('tab-explore').setAttribute('aria-selected', String(m === 'explore')); $('tab-quiz').setAttribute('aria-selected', String(m === 'quiz'));
     $('explore').hidden = m !== 'explore'; $('quiz').hidden = m !== 'quiz'; $('chips').hidden = m === 'quiz'; tip.hidden = true;
-    if (m === 'quiz') QUIZ.enter(); else QUIZ.leave();
+    if (m === 'quiz') QUIZ.enter(); else { QUIZ.leave(); MAP.flyTo(null); }   /* retour à Explorer : vue entière, calques d'Explorer */
   }
   $('tab-explore').onclick = () => setMode('explore');
   $('tab-quiz').onclick = () => setMode('quiz');
@@ -1308,6 +1308,18 @@ const QUIZ = (() => {
   .paris-svg{height:76px !important}
   .paris-cap{font-size:10.5px !important;line-height:1.2}
   body[data-mode=explore] .mapwrap:not(.ins-open) .paris-tile{display:none !important}
+  body[data-mode=learn] .mapwrap:not(.ins-open) .paris-tile:not(:has(.hl-target,.hl-learnset)){display:none !important}
+  /* Apprendre : panneau plus compact */
+  body[data-mode=learn] .lr-note{display:none}
+  .lr-top{display:flex;align-items:center;gap:10px;font-size:14px;margin:0 0 8px !important}
+  .lr-top .lr-ttl{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .lr-ph{margin:0 0 10px !important}.lr-ph button{padding:7px 6px !important;font-size:14px !important}
+  .lr-card{padding:12px 14px !important;margin:0 0 10px !important}
+  .lr-card .card-head h2{font-size:19px !important}.lr-card .card-head .sub{font-size:13.5px !important}
+  .lr-card dl.facts{font-size:14px !important;margin-top:8px !important}
+  .lr-dots{gap:4px !important;margin:6px 0 !important}.lr-dots button{min-width:30px !important;height:30px !important;font-size:12px !important;padding:0 4px !important}
+  .lr-nav{position:sticky;bottom:0;background:var(--panel,#fafafa);padding:8px 0 calc(6px + env(safe-area-inset-bottom)) !important;margin:0 !important;z-index:2}
+  .lr-intro h2{font-size:18px !important;margin:0 0 4px !important}.lr-intro p{font-size:13.5px !important}
   /* fiche en bas : une seule ligne quand rien n'est ouvert */
   .sheet-handle.peek{height:64px;justify-content:space-between;padding:0 14px;gap:12px;text-align:left}
   .sheet-handle .pk{display:flex;align-items:center;gap:10px;min-width:0}
