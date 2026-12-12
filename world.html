@@ -422,7 +422,7 @@ body[data-mode="quiz"] .map .cap { stroke-width: 10px; stroke: rgba(11,63,148,.2
 </head>
 <body data-mode="explore">
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><h1>Carte du monde<span class="ver" title="SY Culture 0.23.4 · build du 12/12 à 12:11">v0.23.4</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><h1>Carte du monde<span class="ver" title="SY Culture 0.23.5 · build du 12/12 à 12:22">v0.23.5</span></h1></div>
   <div class="top-right">
     <div class="modes" role="tablist" aria-label="Mode">
       <button role="tab" id="tab-explore" aria-selected="true" type="button">Explorer</button>
@@ -987,7 +987,7 @@ const QUIZ = (() => {
       mapMake(id) { const c = CBY[id]; return { prompt: 'Cliquez sur la <b>capitale</b> de : <b>' + esc(c.n) + '</b>', clickLayer: 'cap', answer: id, answerLabel: c.cap.n, fact: fact(c),
         target: { layer: 'cap', id }, show: [{ layer: 'country', id }], layers: { caps: true } }; } },
     { id: 'capital-country', group: 'Capitales', title: 'Capitale → pays', desc: 'Une capitale apparaît. De quel pays ?', kind: 'choice', typable: true, pool: capPool,
-      make(id) { const c = CBY[id]; return { prompt: 'Capitale : <b>' + esc(c.cap.n) + '</b>. De quel pays ? <span class="qz-aside">(cible rouge sur la carte)</span>', show: [{ layer: 'cap', id, cls: 'reticle' }],
+      make(id) { const c = CBY[id]; return { prompt: 'Capitale : <b>' + esc(c.cap.n) + '</b>. De quel pays ?', reveal: [{ layer: 'country', id }, { layer: 'cap', id, cls: 'reticle' }],   /* rien sur la carte avant la réponse : trop facile sinon */
         answer: id, answerLabel: c.n, accept: [c.n, c.f].concat(c.alt), fact: fact(c),
         choices: choicesOf(c, others(allC(), c, 3, x => x.n, sameCont(c)), x => x.id, x => esc(x.n)) }; },
       mapMake(id) { const c = CBY[id]; return { prompt: 'Capitale : <b>' + esc(c.cap.n) + '</b>. Cliquez sur son pays.', clickLayer: 'country', answer: id, answerLabel: c.n, fact: fact(c), target: { layer: 'country', id } }; } },
@@ -1101,8 +1101,9 @@ const QUIZ = (() => {
       if (!ok && via === 'click') MAP.highlight(q.clickLayer, raw, 'bad');
       MAP.highlight(q.target.layer, q.target.id, 'ok');
       if (!ok) { const b = MAP.boxOf(q.target.layer, q.target.id); if (b && !MAP.inView(b)) viewFor(b); }
-    } else if (q.show) {
-      MAP.clearHighlights(); q.show.forEach(x => MAP.highlight(x.layer, x.id, ok ? 'ok' : 'bad'));
+    } else if (q.show || q.reveal) {
+      MAP.clearHighlights(); (q.show || q.reveal).forEach(x => MAP.highlight(x.layer, x.id, x.cls === 'reticle' && q.reveal ? 'reticle' : ok ? 'ok' : 'bad'));
+      if (q.reveal) { const b = MAP.boxOf(q.reveal[0].layer, q.reveal[0].id); if (b && !MAP.inView(b)) viewFor(b); }
     }
     document.querySelectorAll('#qz-play .qz-choice').forEach(b => { b.disabled = true; if (b.dataset.v === q.answer) b.classList.add('correct'); else if (via === 'choice' && b.dataset.v === raw) b.classList.add('wrong'); });
     const inp = $('qz-input'); if (inp) { inp.disabled = true; inp.classList.add(ok ? 'correct' : 'wrong'); }
