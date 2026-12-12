@@ -461,11 +461,53 @@ body.playing .rd-nav { bottom: 88px; }
 .ver { display: inline-block; margin-left: 7px; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.18); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: middle; white-space: nowrap; }
 
 .th-read { margin: -4px 0 16px; }
+
+/* ---------------- 0.22 : Culture du matin, jeux, voir aussi, carte des connaissances */
+.matin { display: flex; gap: 16px; align-items: center; margin: 0 0 18px; padding: 16px 18px; border-radius: 18px; background: linear-gradient(135deg, color-mix(in srgb, var(--t) 16%, var(--card, #fff)), var(--card, #fff) 70%); border: 1px solid color-mix(in srgb, var(--t) 30%, transparent); }
+.matin h2 { margin: 2px 0 2px; font-size: 1.25rem; }
+.matin .eyebrow { margin: 0; }
+.mt-sun { font-size: 2.4rem; flex: none; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, #f5b800 22%, transparent); }
+.matin.done .mt-sun { background: color-mix(in srgb, var(--t) 22%, transparent); color: var(--t); font-weight: 700; }
+.mt-body { flex: 1; min-width: 0; }
+.mt-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.mt-ok { margin: 6px 0 0; }
+.mt-next { text-align: center; margin: 22px 0 6px; }
+.small { font-size: .85rem; }
+.seealso { margin: 22px 0 6px; }
+.seealso h3 { margin: 0 0 8px; font-size: 1rem; }
+.seealso .sa { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 12px; margin: 0 0 6px; border-radius: 12px; border: 1px solid var(--line, #ddd); background: var(--card, #fff); color: inherit; font: inherit; cursor: pointer; border-left: 4px solid var(--t); }
+.seealso .sa b { flex: 1; font-weight: 600; }
+.seealso .sa small { display: block; font-weight: 400; opacity: .7; font-size: .8rem; }
+.seealso .sa i { font-style: normal; opacity: .5; font-size: 1.3rem; }
+#ttsbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 10px; align-items: center; max-width: calc(100% - 24px); padding: 8px 10px 8px 14px; border-radius: 999px; background: #1d2a26; color: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.25); font-size: .9rem; }
+#ttsbar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ttsbar button { flex: none; border: 0; border-radius: 999px; padding: 6px 12px; background: #fff; color: #1d2a26; font: inherit; cursor: pointer; }
+.avs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; margin: 14px 0; }
+.avor { align-self: center; opacity: .6; font-weight: 600; }
+.avc { display: flex; flex-direction: column; gap: 6px; justify-content: center; min-height: 120px; padding: 14px; border-radius: 14px; border: 2px solid var(--line, #ddd); background: var(--card, #fff); color: inherit; font: inherit; cursor: pointer; text-align: left; border-top: 5px solid var(--t); }
+.avc b { font-size: 1.02rem; line-height: 1.3; }
+.avt { font-size: .75rem; opacity: .7; }
+.avy { font-weight: 700; color: var(--t); }
+.avc.ok { border-color: #2e9d62; background: color-mix(in srgb, #2e9d62 10%, var(--card, #fff)); }
+.avc.bad { border-color: #d0483b; background: color-mix(in srgb, #d0483b 10%, var(--card, #fff)); }
+@media (max-width: 600px) { .avs { grid-template-columns: 1fr; } .avor { justify-self: center; } .avc { min-height: 84px; } .matin { padding: 14px; gap: 12px; } .mt-sun { width: 48px; height: 48px; font-size: 1.8rem; } }
+.qsj-cl { list-style: none; padding: 0; margin: 8px 0 12px; }
+.qsj-cl li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px dashed var(--line, #ddd); }
+.qsj-cl .qn { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--t); color: #fff; font-size: .8rem; font-weight: 700; }
+.photo.qsj-ph { max-width: 220px; margin: 0 auto 12px; }
+.bilan { padding: 12px 16px; border-radius: 14px; background: var(--card, #fff); border: 1px solid var(--line, #ddd); }
+.bilan p { margin: 6px 0; }
+.kmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.km { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px; min-height: 92px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--t) 35%, transparent); background: var(--card, #fff); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.km-fill { position: absolute; left: 0; bottom: 0; width: 100%; height: var(--p); background: color-mix(in srgb, var(--t) 22%, transparent); transition: height .4s; }
+.km > :not(.km-fill) { position: relative; }
+.km-i { font-size: 1.4rem; }
+.km small { opacity: .75; font-size: .78rem; }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.21.1 · build du 11/12 à 15:37">v0.21.1</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.22.0 · build du 12/12 à 02:30">v0.22.0</span></h1></div>
   <span class="sync" id="sync" hidden></span>
   <button type="button" class="syncbtn" data-act="sync-box" title="Synchroniser la progression entre le PC et l'iPhone" aria-label="Synchro">🔄<span class="lbl"> Synchro</span></button>
   <nav class="nav" aria-label="Sections">
@@ -2696,7 +2738,7 @@ function render() {
   clearTimer();
   const navOf = { fiche: view.arg && view.arg.t === '*' ? 'themes' : 'library', theme: 'themes', lire: 'themes', 'game-end': view.arg && view.arg.kind === 'ordre' ? 'frise' : 'home' };
   document.querySelectorAll('.nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.nav === (navOf[view.name] || view.name))));
-  const h = { home: home, library: library, theme: theme, fiche: fiche, lire: lire, themes: themes, session: session, end: end, stats: stats, frise: frise, 'game-end': gameEnd }[view.name];
+  const h = { home: home, library: library, theme: theme, fiche: fiche, lire: lire, themes: themes, session: session, end: end, stats: stats, frise: frise, 'game-end': gameEnd, matin: matin, avap: avap, qsj: qsj }[view.name];
   $('main').className = view.name === 'frise' ? 'wide' : '';
   $('main').innerHTML = h(view.arg);
   if (view.name === 'session' && sess) { focusSession(); prefetch(); startTimer(); }
@@ -3480,6 +3522,8 @@ function mergeS(a, b) {
     m.defi = { best: Math.max(A.best || 0, B.best || 0), plays: Math.max(A.plays || 0, B.plays || 0), days: Object.assign({}, B.days) };
     Object.entries(A.days || {}).forEach(([k, v]) => { m.defi.days[k] = Math.max(v, m.defi.days[k] || 0); });
   }
+  ['avap', 'qsj'].forEach(k => { if (a[k] || b[k]) m[k] = { best: Math.max((a[k] || {}).best || 0, (b[k] || {}).best || 0) }; });
+  if (a.matin || b.matin) { const A = a.matin || {}, B = b.matin || {}; m.matin = (A.day || 0) > (B.day || 0) ? A : (B.day || 0) > (A.day || 0) ? B : (A.done ? A : B); }
   return m;
 }
 function schedulePush(now) {
@@ -3794,6 +3838,234 @@ document.addEventListener('click', e => {
   else if (a === 'next') audStep(1);
   else if (a === 'fiche') { if (!(view.name === 'session' && sess && sess.results.length)) go('fiche', AUD.q[AUD.i].id); }
   else if (a === 'close') { AUD.el.pause(); AUD.q = []; barRender(); }
+}, true);
+
+/* ================================================================ 0.22 : Culture du matin, écoute (voix de l'appareil), Qui suis-je ?, Avant ou après ?,
+   « Voir aussi » entre fiches, carte des connaissances et bilan de la semaine. Tout est calculé à partir des fiches et de la frise : aucun contenu inventé ici. */
+
+/* ---------------------------------------------------------------- Voir aussi : fiches qui partagent des noms en gras */
+let RELATED = null;
+const boldTerms = f => new Set(((f.text || []).join(' ').match(/\*\*(.+?)\*\*/g) || []).map(x => x.slice(2, -2).toLowerCase().trim()).filter(x => x.length > 3 && !/^[\d«(]/.test(x) && !/^(av\.|vers )/.test(x)));
+function related(f) {
+  if (!RELATED) {
+    RELATED = {};
+    const B = new Map(FICHES.map(x => [x, boldTerms(x)]));
+    const fr = {}; FRISE.forEach(x => { if (x.k === 'p') (fr[x.t] = fr[x.t] || new Set()).add(x.f); });   /* un même personnage dans deux fiches */
+    FICHES.forEach(a => {
+      const ba = B.get(a), sc = new Map();
+      FICHES.forEach(b => { if (b === a) return; let n = 0; B.get(b).forEach(w => { if (ba.has(w)) n++; }); if (n) sc.set(b, n); });
+      Object.values(fr).forEach(s => { if (s.has(a)) s.forEach(b => { if (b !== a) sc.set(b, (sc.get(b) || 0) + 2); }); });
+      RELATED[a.id] = [...sc.entries()].sort((x, y) => y[1] - x[1] || (x[0].theme === a.theme ? 1 : -1)).slice(0, 3).map(x => x[0]);
+    });
+  }
+  return RELATED[f.id] || [];
+}
+function seeAlso(f) {
+  const L = related(f); if (!L.length) return '';
+  return '<div class="seealso"><h3>🔗 Voir aussi</h3>' + L.map(g => '<button class="sa" data-fiche="' + g.id + '" style="--t:' + g.theme.color + '"><span>' + g.theme.icon + '</span><b>' + esc(g.title) + '<small>' + esc(g.theme.name) + (isRead(g) ? ' · ✓ lue' : '') + '</small></b><i>›</i></button>').join('') + '</div>';
+}
+const _lessonBody = lessonBody;
+lessonBody = function (f, inSess) { return _lessonBody(f, inSess) + (inSess ? '' : seeAlso(f)); };
+
+/* ---------------------------------------------------------------- écoute : épisode enregistré s'il existe, sinon la voix française de l'appareil */
+const TTS = { on: false, id: '' };
+function frVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const V = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang));
+  return V.find(v => /premium|enhanced|amélie|amelie|thomas|audrey|denise|henri|natural/i.test(v.name)) || V.find(v => /fr-FR/i.test(v.lang)) || V[0] || null;
+}
+function ttsLines(f) {
+  const L = (CG.lecture || {})[f.id] || {}, clean = s => String(s).replace(/\*\*/g, '').replace(/[«»]/g, '"');
+  return [f.title + '.'].concat((f.text || []).map(clean)).concat(L.memo ? ['Pour retenir. ' + clean(L.memo)] : []);
+}
+function ttsStop() { try { speechSynthesis.cancel(); } catch (e) { /* ignoré */ } TTS.on = false; TTS.id = ''; ttsBar(); }
+function ttsPlay(f) {
+  if (!('speechSynthesis' in window)) { toast('La lecture vocale n\'est pas disponible ici.'); return; }
+  if (TTS.on && TTS.id === f.id) { ttsStop(); return; }
+  speechSynthesis.cancel();
+  const v = frVoice(), L = ttsLines(f);
+  L.forEach((t, i) => {
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; if (v) u.voice = v; u.rate = 1;
+    if (i === L.length - 1) u.onend = () => { if (TTS.id === f.id) { TTS.on = false; TTS.id = ''; ttsBar(); } };
+    speechSynthesis.speak(u);
+  });
+  TTS.on = true; TTS.id = f.id; ttsBar();
+}
+function ttsBar() {
+  let b = document.getElementById('ttsbar');
+  document.querySelectorAll('[data-act="tts"]').forEach(x => { const f = FBY[x.dataset.id]; if (f) x.outerHTML = listenBtn(f); });
+  if (!TTS.on) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('div'); b.id = 'ttsbar'; document.body.appendChild(b); }
+  const f = FBY[TTS.id];
+  b.innerHTML = '<span>🎧 ' + esc(f ? f.title : '') + '</span><button data-act="tts-stop">⏹ Arrêter</button>';
+}
+function listenBtn(f) {
+  if (typeof audioOf === 'function' && audioOf(f)) return audioBtn(f);
+  return '<button class="btn listen" data-act="tts" data-id="' + f.id + '">' + (TTS.on && TTS.id === f.id ? '⏹ Arrêter la lecture ' : '🎧 Écouter la fiche ') + '<small>voix de l\'appareil</small></button>';
+}
+if (typeof audioBtn === 'function') { const _ab = audioBtn; audioBtn = function (f) { return _ab(f) || listenBtn(f); }; }
+
+/* ---------------------------------------------------------------- Culture du matin : 1 fiche, 5 questions, une astuce, un bonus */
+function matinFiche() {
+  const t = today();
+  if (S.matin && S.matin.day === t && FBY[S.matin.fid]) return FBY[S.matin.fid];
+  const f = ORDER.find(x => !isRead(x) && !ficheStarted(x)) || ORDER.find(x => !ficheStarted(x)) || FICHES[(t * 7) % FICHES.length];
+  S.matin = { day: t, fid: f.id, done: 0 }; save();
+  return f;
+}
+function matinCard() {
+  const f = matinFiche(), done = S.matin && S.matin.done;
+  return '<section class="matin' + (done ? ' done' : '') + '" style="--t:' + f.theme.color + '"><div class="mt-sun" aria-hidden="true">' + (done ? '✓' : '☀️') + '</div><div class="mt-body"><p class="eyebrow">Culture du matin · 5 min</p>' +
+    '<h2>' + esc(f.title) + '</h2><p class="muted small">' + f.theme.icon + ' ' + esc(f.theme.name) + (f.when ? ' · ' + esc(f.when) : '') + '</p>' +
+    (done ? '<p class="mt-ok">Fait pour aujourd\'hui. À demain pour une nouvelle fiche !</p><div class="mt-btns"><button class="btn sm" data-act="matin">Relire</button><button class="btn sm" data-act="qsj">🕵️ Qui suis-je ?</button></div>'
+      : '<div class="mt-btns"><button class="btn primary" data-act="matin">☀️ Commencer</button><button class="btn" data-act="matin-listen">🎧 Écouter</button></div>') + '</div></section>';
+}
+function matin() {
+  const f = matinFiche(), L = (CG.lecture || {})[f.id] || {};
+  const n = Math.min(5, f.cards.length);
+  return '<button class="back" data-nav="home">← Accueil</button><article class="lesson matin-l" style="--t:' + f.theme.color + '"><p class="eyebrow">☀️ Culture du matin · ' + f.theme.icon + ' ' + esc(f.theme.name) + '</p><h1>' + esc(f.title) + '</h1>' +
+    (f.when ? '<p class="rd-meta">' + esc(f.when) + '</p>' : '') + lessonBody(f, false) +
+    '<div class="mt-next"><button class="btn primary big" data-act="matin-q">🧠 ' + n + ' questions sur cette fiche</button><p class="muted small">Puis un bonus : « Avant ou après ? »</p></div></article>';
+}
+function matinQuestions() {
+  const f = matinFiche(), t = today();
+  markRead(f); S.fiches[f.id] = S.fiches[f.id] || { read: t }; save();
+  const ids = f.cards.slice(0, 5).map(c => c.id);
+  sess = { kind: 'fiche', matin: true, q: ids.map(id => ({ id, practice: !!st(id) && st(id).due > t, tries: 0 })), i: 0, lessons: [], li: 0, read: [f], answered: false, results: [] };
+  go('session');
+}
+const _end = end;
+end = function (r) {
+  let h = _end(r);
+  if (sess && sess.matin) {
+    if (S.matin && !S.matin.done) { S.matin.done = 1; save(); }
+    const f = FBY[S.matin.fid], L = (CG.lecture || {})[f.id] || {};
+    h = h.replace('<div class="actions">', (L.memo ? '<div class="rd-memo"><b>💡 À retenir de ce matin</b><p>' + md(L.memo) + '</p></div>' : '') +
+      '<div class="actions"><button class="btn primary" data-act="avap">⏳ Bonus : Avant ou après ?</button>');
+  }
+  return h;
+};
+const _home = home;
+home = function () { const h = _home(); return /class="hero/.test(h) ? matinCard() + h : h; };
+
+/* ---------------------------------------------------------------- Avant ou après ? (dates de la frise) */
+function avapRounds(n) {
+  const E = FRISE.filter(x => x.k === 'e' || x.k === 's'), out = [], used = new Set();
+  let guard = 0;
+  while (out.length < n && guard++ < 500) {
+    const a = E[Math.floor(Math.random() * E.length)], b = E[Math.floor(Math.random() * E.length)];
+    if (a === b || used.has(a) || used.has(b) || Math.abs(a.y - b.y) < 3) continue;
+    const gap = Math.abs(a.y - b.y);
+    if (out.length < n / 2 ? gap < 40 : gap > 400) continue;   /* la moitié des paires sont serrées : plus difficile */
+    used.add(a); used.add(b); out.push(Math.random() < .5 ? [a, b] : [b, a]);
+  }
+  return out;
+}
+function avap() {
+  const G = view.arg;
+  if (!G || !G.R) return '';
+  if (G.i >= G.R.length) {
+    const A = S.avap = Object.assign({ best: 0 }, S.avap); let rec = false;
+    if (!G.saved) { G.saved = 1; if (G.ok > A.best) { A.best = G.ok; rec = true; } save(); G.rec = rec; }
+    return '<section class="hero end"><div><p class="eyebrow">⏳ Avant ou après ?</p><h1>' + G.ok + ' / ' + G.R.length + '</h1><p class="lead">' + (G.rec ? '🏆 Nouveau record ! ' : 'Record : ' + S.avap.best + ' / ' + G.R.length + '. ') + 'Chaque bonne réponse t\'aide à placer les époques les unes par rapport aux autres.</p>' +
+      '<div class="actions"><button class="btn primary" data-act="avap">Rejouer</button><button class="btn" data-act="qsj">🕵️ Qui suis-je ?</button><button class="btn" data-nav="home">Accueil</button></div></div></section>';
+  }
+  const [a, b] = G.R[G.i], ans = G.ans;
+  const card = (x, k) => '<button class="avc' + (ans != null ? (x === (a.y <= b.y ? a : b) ? ' ok' : k === ans ? ' bad' : '') : '') + '" data-avk="' + k + '"' + (ans != null ? ' disabled' : '') + ' style="--t:' + x.f.theme.color + '"><span class="avt">' + x.f.theme.icon + ' ' + esc(x.f.theme.name) + '</span><b>' + esc(x.t) + '</b>' +
+    (ans != null ? '<span class="avy">' + (x.k === 's' ? 'de ' + fmtY(x.y) + ' à ' + fmtY(x.y2) : fmtY(x.y)) + '</span>' : '') + '</button>';
+  return '<div class="sess" style="--t:#5a48b0"><div class="sess-top"><button class="link" data-nav="home">✕ Arrêter</button>' + bar(G.i / G.R.length, '#5a48b0') + '<span class="muted">' + (G.i + 1) + ' / ' + G.R.length + '</span></div>' +
+    '<div class="qcard"><p class="eyebrow">⏳ Avant ou après ? · ' + G.ok + ' bonne' + (G.ok > 1 ? 's' : '') + '</p><h2 class="q">Lequel s\'est passé en premier ?</h2><div class="avs">' + card(a, 0) + '<span class="avor">ou</span>' + card(b, 1) + '</div>' +
+    (ans != null ? '<p class="expl">' + (ans === (a.y <= b.y ? 0 : 1) ? '✓ Bien vu.' : '✗ Raté.') + ' Écart : ' + plural(Math.abs(Math.floor(a.y) - Math.floor(b.y)) - (a.y < 0 !== b.y < 0 ? 1 : 0), 'an') + '.</p><div class="next"><button class="btn primary" data-act="avap-next">Continuer</button></div>' : '') + '</div></div>';
+}
+function startAvap() { view = { name: 'avap', arg: { R: avapRounds(10), i: 0, ok: 0, ans: null } }; render(); window.scrollTo(0, 0); }
+
+/* ---------------------------------------------------------------- Qui suis-je ? (portraits de la frise, indices de plus en plus faciles) */
+function qsjRounds(n) {
+  const P = shuffle(FRISE.filter(x => x.k === 'p' && x.img).slice());
+  return P.slice(0, n).map(x => {
+    const same = P.filter(y => y !== x && y.f.theme === x.f.theme), other = P.filter(y => y !== x && y.f.theme !== x.f.theme);
+    const d = shuffle(same.slice()).slice(0, 3).concat(shuffle(other.slice())).slice(0, 3).map(y => y.t);
+    return { x, ch: shuffle([x.t].concat(d)), clues: 1, ans: null };
+  });
+}
+function qsjClues(x) {
+  const parts = x.t.split(/[\s-]+/).filter(w => w.length > 2), hide = s => parts.reduce((s2, w) => s2.split(w).join('…'), s);
+  return [
+    'Naissance : ' + fmtY(x.y) + (x.y2 != null ? ' · mort : ' + fmtY(x.y2) : '') + '.',
+    'On me croise dans « ' + x.f.title + ' » (' + x.f.theme.name + ').',
+    hide(x.d),
+    '__photo__'
+  ];
+}
+function qsj() {
+  const G = view.arg; if (!G || !G.R) return '';
+  if (G.i >= G.R.length) {
+    const Q = S.qsj = Object.assign({ best: 0 }, S.qsj); if (!G.saved) { G.saved = 1; if (G.pts > Q.best) { Q.best = G.pts; G.rec = true; } save(); }
+    return '<section class="hero end"><div><p class="eyebrow">🕵️ Qui suis-je ?</p><h1>' + G.pts + ' points</h1><p class="lead">' + (G.rec ? '🏆 Nouveau record ! ' : 'Record : ' + S.qsj.best + ' points. ') + 'Moins tu demandes d\'indices, plus tu marques.</p>' +
+      '<div class="actions"><button class="btn primary" data-act="qsj">Rejouer</button><button class="btn" data-act="avap">⏳ Avant ou après ?</button><button class="btn" data-nav="home">Accueil</button></div></div></section>';
+  }
+  const r = G.R[G.i], C = qsjClues(r.x), shown = r.ans != null ? 4 : r.clues;
+  const clue = (c, k) => c === '__photo__' ? photoHtml({ img: r.x.img }, 'qsj-ph') : '<li><span class="qn">' + (k + 1) + '</span>' + esc(c) + '</li>';
+  const lis = C.slice(0, shown).filter(c => c !== '__photo__').map(clue).join(''), ph = shown >= 4 ? clue('__photo__') : '';
+  return '<div class="sess" style="--t:#b4521e"><div class="sess-top"><button class="link" data-nav="home">✕ Arrêter</button>' + bar(G.i / G.R.length, '#b4521e') + '<span class="muted">' + (G.i + 1) + ' / ' + G.R.length + '</span></div>' +
+    '<div class="qcard"><p class="eyebrow">🕵️ Qui suis-je ? · ' + G.pts + ' pts</p><ol class="qsj-cl">' + lis + '</ol>' + ph +
+    (r.ans == null && shown < 4 ? '<p><button class="btn sm" data-act="qsj-more">Un indice de plus <small>(' + (4 - shown) + ' pts au lieu de ' + (5 - shown) + ')</small></button></p>' : '') +
+    '<div class="choices">' + r.ch.map(n => '<button class="choice' + (r.ans != null ? (n === r.x.t ? ' ok' : n === r.ans ? ' bad' : '') : '') + '" data-qsj="' + esc(n) + '"' + (r.ans != null ? ' disabled' : '') + '><span>' + esc(n) + '</span></button>').join('') + '</div>' +
+    (r.ans != null ? '<p class="expl">' + (r.ans === r.x.t ? '✓ +' + (5 - r.clues) + ' pts. ' : '✗ C\'était ' + esc(r.x.t) + '. ') + esc(r.x.d) + '</p><div class="next"><button class="btn" data-fiche="' + r.x.f.id + '">Lire la fiche</button><button class="btn primary" data-act="qsj-next">Continuer</button></div>' : '') + '</div></div>';
+}
+function startQsj() { view = { name: 'qsj', arg: { R: qsjRounds(8), i: 0, pts: 0 } }; render(); window.scrollTo(0, 0); }
+
+/* jeux de l'accueil : on ajoute les deux nouveaux */
+const _homeGames = homeGames;
+homeGames = function () {
+  const A = Object.assign({ best: 0 }, S.avap), Q = Object.assign({ best: 0 }, S.qsj);
+  return _homeGames().replace('<div class="games">', '<div class="games">' +
+    '<button class="game" data-act="qsj" style="--t:#b4521e"><span class="gi">🕵️</span><span><b>Qui suis-je ?</b><small>Un personnage, des indices de plus en plus faciles : moins tu en demandes, plus tu marques</small><small class="rec">Record : ' + Q.best + ' pts</small></span></button>' +
+    '<button class="game" data-act="avap" style="--t:#5a48b0"><span class="gi">⏳</span><span><b>Avant ou après ?</b><small>Deux évènements : lequel vient en premier ? 10 duels</small><small class="rec">Record : ' + A.best + ' / 10</small></span></button>');
+};
+
+/* ---------------------------------------------------------------- Progrès : carte des connaissances et bilan de la semaine */
+function knowMap() {
+  const t = today(), rows = THEMES.map(th => {
+    const ids = th.fiches.reduce((a, f) => a.concat(f.cards.map(c => c.id)), []);
+    const anc = ids.filter(id => st(id) && st(id).b >= MASTER).length, seen = ids.filter(id => st(id)).length, wk = ids.filter(id => st(id) && st(id).last >= t - 6).length;
+    return { th, n: ids.length, anc, seen, wk, p: ids.length ? anc / ids.length : 0, read: th.fiches.filter(isRead).length };
+  });
+  const started = rows.filter(r => r.seen), strong = started.filter(r => r.p > 0).sort((a, b) => b.p - a.p)[0], weak = started.length > 1 ? started.slice().sort((a, b) => a.p - b.p)[0] : null;
+  const todo = rows.filter(r => !r.seen && !r.read);
+  const wk = rows.reduce((a, r) => a + r.wk, 0), wkDays = [0, 1, 2, 3, 4, 5, 6].filter(i => S.days[dayIso(t - i)]).length;
+  let h = '<h2 class="sec">Bilan des 7 derniers jours</h2><div class="bilan"><p><b>' + plural(wk, 'carte') + ' travaillée' + (wk > 1 ? 's' : '') + '</b> sur ' + plural(wkDays, 'jour') + '.</p>' +
+    (!started.length ? '<p>Commence une séance pour voir ton premier bilan.</p>' : '') + (strong ? '<p>💪 Point fort : <b>' + strong.th.icon + ' ' + esc(strong.th.name) + '</b> (' + Math.round(strong.p * 100) + ' % ancré).</p>' : '') +
+    (weak && weak !== strong ? '<p>🎯 À travailler : <b>' + weak.th.icon + ' ' + esc(weak.th.name) + '</b> (' + Math.round(weak.p * 100) + ' % ancré).</p>' : '') +
+    (todo.length ? '<p>🧭 Jamais ouverts : ' + todo.slice(0, 4).map(r => r.th.icon + ' ' + esc(r.th.name)).join(', ') + (todo.length > 4 ? '…' : '') + '.</p>' : '') + '</div>';
+  h += '<h2 class="sec">Carte de tes connaissances</h2><div class="kmap">' + rows.map(r => '<button class="km" data-theme="' + r.th.id + '" style="--t:' + r.th.color + ';--p:' + Math.round(r.p * 100) + '%"><span class="km-fill"></span><span class="km-i">' + r.th.icon + '</span><b>' + esc(r.th.name) + '</b><small>' + Math.round(r.p * 100) + ' % · ' + r.read + '/' + r.th.fiches.length + ' lues</small></button>').join('') + '</div>';
+  return h;
+}
+const _stats = stats;
+stats = function () { return _stats().replace('<h2 class="sec">6 dernières semaines</h2>', knowMap() + '<h2 class="sec">6 dernières semaines</h2>'); };
+
+/* ---------------------------------------------------------------- évènements */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const a = b.dataset.act, stop = () => e.stopImmediatePropagation();
+  if (a === 'matin') { stop(); go('matin'); return; }
+  if (a === 'matin-q') { stop(); matinQuestions(); return; }
+  if (a === 'matin-listen') { stop(); const f = matinFiche(); if (typeof audioOf === 'function' && audioOf(f)) playQueue([f]); else ttsPlay(f); return; }
+  if (a === 'tts') { stop(); ttsPlay(FBY[b.dataset.id]); return; }
+  if (a === 'tts-stop') { stop(); ttsStop(); return; }
+  if (a === 'avap') { stop(); startAvap(); return; }
+  if (a === 'qsj') { stop(); startQsj(); return; }
+  if (view.name === 'avap') {
+    const G = view.arg;
+    if (b.dataset.avk != null && G.ans == null) { stop(); const [x, y] = G.R[G.i]; G.ans = +b.dataset.avk; if (G.ans === (x.y <= y.y ? 0 : 1)) G.ok++; render(); return; }
+    if (a === 'avap-next') { stop(); G.i++; G.ans = null; render(); window.scrollTo(0, 0); return; }
+  }
+  if (view.name === 'qsj') {
+    const G = view.arg, r = G.R[G.i];
+    if (a === 'qsj-more' && r) { stop(); r.clues = Math.min(4, r.clues + 1); render(); fillPhotos(); return; }
+    if (b.dataset.qsj != null && r && r.ans == null) { stop(); r.ans = b.dataset.qsj; if (r.ans === r.x.t) G.pts += 5 - r.clues; render(); fillPhotos(); return; }
+    if (a === 'qsj-next') { stop(); G.i++; render(); fillPhotos(); window.scrollTo(0, 0); return; }
+  }
 }, true);
 
 /* Démarrage : après tous les modules (leurs constantes doivent exister avant le premier affichage). */
