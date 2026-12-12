@@ -546,7 +546,7 @@ body.playing .rd-nav { bottom: 88px; }
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.28.3 · build du 12/12 à 13:31">v0.28.3</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.29.0 · build du 12/12 à 14:10">v0.29.0</span></h1></div>
   <span class="sync" id="sync" hidden></span>
   <button type="button" class="syncbtn" data-act="sync-box" title="Synchroniser la progression entre le PC et l'iPhone" aria-label="Synchro">🔄<span class="lbl"> Synchro</span></button>
   <nav class="nav" aria-label="Sections">
@@ -2497,6 +2497,115 @@ CG.themes.push({
   ]
 });
 
+/* Culture générale : Langue française (0.29). */
+CG.themes.push({
+  id: "lf", name: "Langue française", short: "Langue", color: "#2f6f8f", icon: "✒️",
+  fiches: [
+    { id: "lf1", title: "D'où vient le français ?", when: "du latin à l'Académie française",
+      text: [
+        "Le français vient surtout du **latin** parlé par les soldats, marchands et colons romains en Gaule (le latin dit « populaire »). Les **Gaulois** nous ont laissé quelques dizaines de mots (**chêne**, **ruche**, **boue**), et les **Francs**, un peuple germanique, d'autres (**jardin**, **guerre**, **blanc**).",
+        "En **842**, les **Serments de Strasbourg**, prononcés par deux petits-fils de Charlemagne, sont considérés comme le plus ancien texte écrit dans une langue romane annonçant le français. En **1539**, l'**ordonnance de Villers-Cotterêts** de **François Ier** impose le français dans les actes officiels à la place du latin.",
+        "En **1635**, le cardinal de **Richelieu** fonde l'**Académie française**, chargée de veiller sur la langue et de rédiger son **dictionnaire**. Elle compte **40 membres**, surnommés les « **Immortels** »."
+      ],
+      keys: ["Le français vient surtout du latin populaire", "Mots gaulois : chêne, ruche ; mots francs : jardin, guerre", "Serments de Strasbourg (842) ; Villers-Cotterêts (1539)", "Académie française : 1635, Richelieu, 40 Immortels"],
+      cards: [
+        { q: "De quelle langue vient surtout le français ?", a: "Du latin", d: ["Du gaulois", "Du grec", "Du francique"] },
+        { q: "Lequel de ces mots vient du gaulois ?", a: "Chêne", d: ["Fenêtre", "Château", "Jardin"] },
+        { q: "Lequel de ces mots vient des Francs ?", a: "Jardin", d: ["Chêne", "Église", "Fleur"] },
+        { q: "Quel texte de 842 est considéré comme l'ancêtre écrit du français ?", a: "Les Serments de Strasbourg", d: ["La Chanson de Roland", "Le Code civil", "Le serment de Reims"] },
+        { q: "Quel roi impose le français dans les actes officiels en 1539 ?", a: "François Ier", d: ["Louis XIV", "Henri IV", "Charlemagne"] },
+        { q: "Qui fonde l'Académie française en 1635 ?", a: "Le cardinal de Richelieu", d: ["Louis XIV", "Mazarin", "Colbert"] },
+        { q: "Combien de membres compte l'Académie française ?", a: "40", d: ["12", "30", "100"] },
+        { q: "Comment surnomme-t-on les membres de l'Académie française ?", a: "Les Immortels", d: ["Les Sages", "Les Lettrés", "Les Gardiens"] }
+      ] },
+    { id: "lf2", title: "Des mots venus d'ailleurs", when: "",
+      text: [
+        "L'**arabe** a transmis au Moyen Âge de nombreux mots de science et de commerce : **algèbre**, **chiffre**, **zéro**, **alcool**, **sucre**, **magasin**. À la **Renaissance**, l'**italien** apporte des mots d'art, de guerre et de banque : **balcon**, **concert**, **banque**, **soldat**.",
+        "Par l'**espagnol** arrivent des mots venus d'Amérique, comme **chocolat** et **tomate**, empruntés à la langue des Aztèques (le **nahuatl**). Le **néerlandais** a donné des mots de la mer ; **boulevard** vient lui aussi d'un mot néerlandais qui désignait un rempart.",
+        "Depuis le XIXe siècle, l'**anglais** fournit beaucoup d'emprunts (**week-end**, **parking**, **football**). Mais l'anglais a lui-même emprunté énormément au français après la conquête de l'Angleterre par **Guillaume le Conquérant** en **1066**."
+      ],
+      keys: ["Arabe : algèbre, chiffre, zéro, alcool, sucre, magasin", "Italien (Renaissance) : balcon, concert, banque", "Chocolat, tomate : du nahuatl par l'espagnol", "L'anglais doit beaucoup au français depuis 1066"],
+      cards: [
+        { q: "De quelle langue vient le mot « algèbre » ?", a: "De l'arabe", d: ["Du grec", "Du latin", "De l'italien"] },
+        { q: "De quelle langue vient le mot « magasin » ?", a: "De l'arabe", d: ["De l'anglais", "De l'italien", "Du néerlandais"] },
+        { q: "Quelle langue a donné « balcon », « concert » et « banque » ?", a: "L'italien", d: ["L'espagnol", "L'arabe", "L'anglais"] },
+        { q: "Le mot « chocolat » vient de la langue…", a: "Des Aztèques (le nahuatl)", d: ["Des Incas", "Des Arabes", "Des Portugais"] },
+        { q: "Par quelle langue les mots « chocolat » et « tomate » sont-ils arrivés en français ?", a: "L'espagnol", d: ["L'anglais", "L'italien", "Le portugais"] },
+        { q: "Que désignait à l'origine le mot néerlandais qui a donné « boulevard » ?", a: "Un rempart", d: ["Une route", "Un canal", "Un marché"] },
+        { q: "Quel événement de 1066 a fait entrer beaucoup de mots français dans l'anglais ?", a: "La conquête de l'Angleterre par Guillaume le Conquérant", d: ["La guerre de Cent Ans", "Le mariage d'Aliénor d'Aquitaine", "La bataille de Waterloo"] },
+        { q: "Lequel de ces mots est un emprunt à l'anglais ?", a: "Week-end", d: ["Balcon", "Sucre", "Chiffre"] }
+      ] },
+    { id: "lf3", title: "Expressions venues de l'histoire", when: "",
+      text: [
+        "Une **victoire à la Pyrrhus** est une victoire trop chèrement payée, comme celles du roi **Pyrrhus** d'Épire contre Rome. Le **supplice de Tantale**, personnage de la mythologie grecque condamné à avoir faim et soif devant l'eau et les fruits qui lui échappent, désigne une tentation qu'on ne peut satisfaire.",
+        "**Passer sous les fourches Caudines** veut dire subir une humiliation : en **321 av. J.-C.**, une armée romaine vaincue dut passer sous un joug de lances. **Tirer les marrons du feu**, c'est prendre des risques pour le profit d'un autre, comme le chat de la fable de **La Fontaine** *Le Singe et le Chat*.",
+        "Le **quart d'heure de Rabelais** est le moment désagréable où il faut payer l'addition, d'après une anecdote prêtée à l'écrivain. Une **épée de Damoclès** est un danger qui menace à tout moment, comme l'épée suspendue par un crin de cheval au-dessus de la tête de Damoclès."
+      ],
+      keys: ["Victoire à la Pyrrhus : victoire trop coûteuse", "Supplice de Tantale : tentation impossible à satisfaire", "Fourches Caudines : humiliation ; marrons du feu : La Fontaine", "Quart d'heure de Rabelais : payer ; épée de Damoclès : menace"],
+      cards: [
+        { q: "Que désigne une « victoire à la Pyrrhus » ?", a: "Une victoire trop chèrement payée", d: ["Une victoire facile", "Une victoire par ruse", "Une victoire au dernier moment"] },
+        { q: "Que désigne le « supplice de Tantale » ?", a: "Une tentation qu'on ne peut jamais satisfaire", d: ["Une douleur physique terrible", "Un travail sans fin", "Une trahison"] },
+        { q: "Que signifie « passer sous les fourches Caudines » ?", a: "Subir une humiliation", d: ["Échapper à un danger", "Gagner une bataille", "Changer d'avis"] },
+        { q: "Quel auteur est à l'origine de l'expression « tirer les marrons du feu » ?", a: "La Fontaine", d: ["Molière", "Rabelais", "Perrault"] },
+        { q: "Que désigne le « quart d'heure de Rabelais » ?", a: "Le moment où il faut payer", d: ["Une courte sieste", "Le moment du dessert", "Un retard de quinze minutes"] },
+        { q: "Que désigne une « épée de Damoclès » ?", a: "Un danger qui menace à tout moment", d: ["Une arme invincible", "Une décision injuste", "Un cadeau empoisonné"] },
+        { q: "Contre qui le roi Pyrrhus a-t-il remporté ses victoires coûteuses ?", a: "Rome", d: ["Carthage", "Athènes", "La Perse"] },
+        { q: "Dans la fable de La Fontaine, qui tire les marrons du feu ?", a: "Le chat", d: ["Le singe", "Le renard", "Le loup"] }
+      ] },
+    { id: "lf4", title: "Pièges de la langue", when: "",
+      text: [
+        "Avec l'auxiliaire **avoir**, le participe passé s'accorde avec le **complément d'objet direct** seulement s'il est placé **avant** : « les fleurs que j'ai **cueillies** », mais « j'ai **cueilli** des fleurs ». **Où** (lieu) est le seul mot français qui porte un accent grave sur le u.",
+        "On dit **pallier un problème** (sans « à »), **se rappeler quelque chose** (sans « de »), et **après qu'il est parti** (à l'indicatif, car l'action est réelle). « **Malgré que** » est à éviter : on dit « **bien que** ».",
+        "La **réforme de l'orthographe de 1990** autorise des graphies simplifiées : **ognon** à côté d'**oignon**, **nénufar** à côté de **nénuphar**, et la disparition de l'accent circonflexe sur le **i** et le **u** dans beaucoup de mots (**connaitre**, **cout**). Les deux orthographes sont correctes."
+      ],
+      keys: ["Participe passé avec avoir : accord avec le COD placé avant", "Où : seul mot avec un ù", "Pallier un problème ; se rappeler quelque chose ; après que + indicatif", "Réforme de 1990 : ognon, nénufar, connaitre (les deux sont justes)"],
+      cards: [
+        { q: "Quelle phrase est correcte ?", a: "Les fleurs que j'ai cueillies", d: ["Les fleurs que j'ai cueilli", "J'ai cueillies des fleurs", "Les fleurs que j'ai cueillis"] },
+        { q: "Avec avoir, quand le participe passé s'accorde-t-il avec le COD ?", a: "Quand le COD est placé avant le verbe", d: ["Toujours", "Jamais", "Quand le COD est après le verbe"] },
+        { q: "Quel est le seul mot français qui porte un accent grave sur le u ?", a: "Où", d: ["Sûr", "Dû", "Goût"] },
+        { q: "Quelle forme est correcte ?", a: "Pallier un problème", d: ["Pallier à un problème", "Pallier au problème", "Pallier de un problème"] },
+        { q: "Quelle forme est correcte ?", a: "Je me rappelle cette histoire", d: ["Je me rappelle de cette histoire", "Je me rappelle à cette histoire", "Je me rappelle sur cette histoire"] },
+        { q: "Quel mode suit « après que » ?", a: "L'indicatif", d: ["Le subjonctif", "Le conditionnel", "L'infinitif"] },
+        { q: "Par quoi vaut-il mieux remplacer « malgré que » ?", a: "Bien que", d: ["Parce que", "Alors que", "Pour que"] },
+        { q: "Depuis la réforme de 1990, quelle graphie est admise à côté d'« oignon » ?", a: "Ognon", d: ["Oignion", "Ognion", "Onion"] }
+      ] },
+    { id: "lf5", title: "Figures de style et poésie", when: "",
+      text: [
+        "La **comparaison** rapproche deux éléments avec un outil (**comme**, tel) : « fort comme un lion ». La **métaphore** le fait sans outil : « cet homme est un lion ». La **personnification** donne des traits humains à une chose ; l'**hyperbole** exagère (« je meurs de faim »).",
+        "L'**oxymore** associe deux mots contraires : « cette **obscure clarté** qui tombe des étoiles » (Corneille, *Le Cid*). La **litote** dit moins pour suggérer plus : « Va, je ne te hais point » dit Chimène à Rodrigue, dans *Le Cid*. L'**anaphore** répète un mot en début de phrase ou de vers.",
+        "L'**alexandrin** est un vers de **12 syllabes**. Le **sonnet** compte **14 vers** : deux quatrains et deux tercets. Les rimes peuvent être **plates** (AABB), **croisées** (ABAB) ou **embrassées** (ABBA)."
+      ],
+      keys: ["Comparaison : avec « comme » ; métaphore : sans outil", "Oxymore : « obscure clarté » ; litote : « je ne te hais point » (Le Cid)", "Alexandrin : 12 syllabes ; sonnet : 14 vers", "Rimes plates AABB, croisées ABAB, embrassées ABBA"],
+      cards: [
+        { q: "Quelle figure de style rapproche deux éléments avec « comme » ?", a: "La comparaison", d: ["La métaphore", "L'oxymore", "La litote"] },
+        { q: "« Cet homme est un lion » : quelle figure de style ?", a: "Une métaphore", d: ["Une comparaison", "Une hyperbole", "Une anaphore"] },
+        { q: "« Cette obscure clarté » : quelle figure de style ?", a: "Un oxymore", d: ["Une litote", "Une personnification", "Une hyperbole"] },
+        { q: "« Va, je ne te hais point » : quelle figure de style ?", a: "Une litote", d: ["Un oxymore", "Une métaphore", "Une anaphore"] },
+        { q: "« Je meurs de faim » : quelle figure de style ?", a: "Une hyperbole", d: ["Une litote", "Une métaphore", "Un euphémisme"] },
+        { q: "Combien de syllabes compte un alexandrin ?", a: "12", d: ["8", "10", "14"] },
+        { q: "Combien de vers compte un sonnet ?", a: "14", d: ["12", "10", "16"] },
+        { q: "Comment appelle-t-on des rimes ABBA ?", a: "Des rimes embrassées", d: ["Des rimes croisées", "Des rimes plates", "Des rimes suivies"] }
+      ] },
+    { id: "lf6", title: "La francophonie", when: "",
+      text: [
+        "Le français est parlé par environ **320 millions de personnes** dans le monde ; c'est l'une des cinq langues les plus parlées. Il est **langue officielle** dans une trentaine de pays, sur tous les continents, et c'est l'une des langues officielles de l'**ONU** et des **Jeux olympiques**.",
+        "L'**Organisation internationale de la Francophonie** (OIF) est née en **1970**, à Niamey (Niger). La **Journée internationale de la Francophonie** est fêtée le **20 mars**. Le pays francophone le plus peuplé est la **République démocratique du Congo**, et **Kinshasa** est la plus grande ville francophone du monde.",
+        "Le français varie selon les pays : en **Belgique** et en **Suisse**, on dit **septante** (70) et **nonante** (90) ; certains cantons suisses disent aussi **huitante** (80). Au **Québec**, on écrit **courriel** pour e-mail et on « magasine » (on fait les magasins)."
+      ],
+      keys: ["Environ 320 millions de francophones", "OIF : 1970 ; Journée de la Francophonie : 20 mars", "Plus grand pays francophone : RD Congo ; plus grande ville : Kinshasa", "Belgique et Suisse : septante, nonante ; Québec : courriel"],
+      cards: [
+        { q: "Combien de personnes parlent français dans le monde, environ ?", a: "320 millions", d: ["80 millions", "1 milliard", "150 millions"] },
+        { q: "Quel jour est la Journée internationale de la Francophonie ?", a: "Le 20 mars", d: ["Le 14 juillet", "Le 21 juin", "Le 1er octobre"] },
+        { q: "Quel est le pays francophone le plus peuplé ?", a: "La République démocratique du Congo", d: ["La France", "Le Canada", "L'Algérie"] },
+        { q: "Quelle est la plus grande ville francophone du monde ?", a: "Kinshasa", d: ["Paris", "Montréal", "Abidjan"] },
+        { q: "Comment dit-on 90 en Belgique et en Suisse ?", a: "Nonante", d: ["Huitante", "Septante", "Octante"] },
+        { q: "Comment les Québécois appellent-ils un e-mail ?", a: "Un courriel", d: ["Un mél", "Un pli", "Un télégramme"] },
+        { q: "En quelle année naît l'Organisation internationale de la Francophonie ?", a: "1970", d: ["1945", "1958", "1992"] },
+        { q: "Dans quelles grandes organisations le français est-il langue officielle ?", a: "L'ONU et les Jeux olympiques", d: ["Seulement l'Union européenne", "Seulement l'UNESCO", "Aucune"] }
+      ] }
+  ]
+});
+
 /* Frise chronologique. Une ligne par élément, reliée à une fiche :
    ["e", année, null, libellé, détail, fiche]                 évènement (année < 0 = av. J.-C.)
    ["s", début, fin, libellé, détail, fiche]                  période
@@ -2841,7 +2950,12 @@ CG.frise = [
   ["p", 1906, 1975, "Hannah Arendt", "La « banalité du mal ».", "ph5", "Hannah_Arendt"],
   ["p", 1908, 1986, "Simone de Beauvoir", "Le Deuxième Sexe (1949).", "ph5", "Simone_de_Beauvoir"],
   ["e", 1751, null, "Début de l'Encyclopédie", "Dirigée par Diderot et d'Alembert.", "ph2"],
-  ["e", 1759, null, "Candide de Voltaire", "« Il faut cultiver notre jardin. »", "ph2"]
+  ["e", 1759, null, "Candide de Voltaire", "« Il faut cultiver notre jardin. »", "ph2"],
+  /* ---------------- Langue française */
+  ["e", 842, null, "Serments de Strasbourg", "Plus ancien texte annonçant le français.", "lf1"],
+  ["e", 1066, null, "Guillaume le Conquérant en Angleterre", "Le français entre en masse dans la langue anglaise.", "lf2"],
+  ["e", 1635, null, "Fondation de l'Académie française", "Par le cardinal de Richelieu.", "lf1"],
+  ["e", 1970, null, "Naissance de la Francophonie", "À Niamey, au Niger.", "lf6"]
 ];
 
 /* Aide à la lecture des fiches : un titre par paragraphe (h) et une astuce pour retenir (memo).
@@ -3034,7 +3148,19 @@ CG.lecture = {
   ph5: { h: ["Nietzsche et Freud", "Sartre et Beauvoir", "Camus et Arendt"],
     memo: "Sartre et Beauvoir formaient un couple célèbre du Paris intellectuel d'après-guerre." },
   ph6: { h: ["Confucius", "Le taoïsme", "Le Bouddha et le zen"],
-    memo: "Confucius : l'ordre et le devoir ; Lao-tseu : la nature et le lâcher-prise." }
+    memo: "Confucius : l'ordre et le devoir ; Lao-tseu : la nature et le lâcher-prise." },
+  lf1: { h: ["Du latin au français", "Les premiers textes et Villers-Cotterêts", "L'Académie française"],
+    memo: "842, 1539, 1635 : le premier texte, la langue officielle, l'Académie." },
+  lf2: { h: ["L'arabe et l'italien", "L'espagnol et le néerlandais", "L'anglais, dans les deux sens"],
+    memo: "Avant 1066, l'anglais ne disait pas « beef » ni « pork » : ces mots viennent du français « bœuf » et « porc »." },
+  lf3: { h: ["Pyrrhus et Tantale", "Fourches Caudines et marrons du feu", "Rabelais et Damoclès"],
+    memo: "Beaucoup d'expressions viennent de l'Antiquité : Pyrrhus, Tantale, Damoclès, les fourches Caudines." },
+  lf4: { h: ["Le participe passé et « où »", "Les constructions à connaître", "La réforme de 1990"],
+    memo: "« Que » placé avant le verbe annonce souvent un accord : la lettre que j'ai écrite." },
+  lf5: { h: ["Comparaison, métaphore, hyperbole", "Oxymore, litote, anaphore", "Les vers et les rimes"],
+    memo: "Comparaison = « comme » ; métaphore = sans « comme »." },
+  lf6: { h: ["Le français dans le monde", "La Francophonie", "Un français, des accents"],
+    memo: "Le 20 mars, c'est la fête de la langue française dans le monde entier." }
 };
 
 /* Fiches racontées (0.23) : une accroche en tête, « pourquoi c'est important » et une anecdote « le saviez-vous ? ».
@@ -3328,7 +3454,25 @@ CG.story = {
     fun: 'Sartre et Beauvoir écrivaient souvent au café de Flore et aux Deux Magots, à Saint-Germain-des-Prés.' },
   ph6: { hook: 'Bien avant les philosophes grecs, des sages d\'Asie s\'interrogeaient déjà sur la vie bonne.',
     why: 'Ces sagesses inspirent encore des milliards de personnes, et en Occident la méditation et le zen.',
-    fun: 'Le Bouddha, Confucius et Socrate ont vécu à peu près à la même époque, entre le VIe et le Ve siècle av. J.-C., sans jamais se connaître.' }
+    fun: 'Le Bouddha, Confucius et Socrate ont vécu à peu près à la même époque, entre le VIe et le Ve siècle av. J.-C., sans jamais se connaître.' },
+  lf1: { hook: 'Tu parles chaque jour une langue née du latin des soldats romains, mêlée de gaulois et de mots germaniques.',
+    why: 'Connaître l\'origine des mots aide à les comprendre, à les orthographier et à en deviner de nouveaux.',
+    fun: 'La 9e édition du Dictionnaire de l\'Académie française, commencée en 1986, n\'a été achevée qu\'en 2024.' },
+  lf2: { hook: 'Algèbre, chocolat, balcon, week-end : beaucoup de mots « bien français » viennent d\'ailleurs.',
+    why: 'Les emprunts racontent l\'histoire des échanges entre les peuples : sciences arabes, art italien, produits d\'Amérique.',
+    fun: 'Une bonne partie du vocabulaire anglais vient du français : après 1066, la cour d\'Angleterre parla français pendant près de trois siècles.' },
+  lf3: { hook: 'Quand tu dis « une victoire à la Pyrrhus », tu cites un roi grec qui vivait il y a plus de 2 000 ans.',
+    why: 'Ces expressions sont des raccourcis : elles résument une histoire entière en quelques mots.',
+    fun: 'Après une victoire très coûteuse contre Rome, Pyrrhus aurait dit : « Encore une victoire comme celle-ci, et je suis perdu. »' },
+  lf4: { hook: 'Même les plus grands écrivains hésitent parfois devant un participe passé.',
+    why: 'Bien écrire compte à l\'école, dans un CV, une lettre ou un message professionnel.',
+    fun: 'Chaque année, la dictée la plus célèbre de France rassemblait des milliers de candidats : les « Dicos d\'or » de Bernard Pivot.' },
+  lf5: { hook: 'Sans le savoir, tu utilises des figures de style tous les jours : « je meurs de faim » est une hyperbole.',
+    why: 'Repérer les figures de style aide à comprendre un texte, un discours ou une publicité, et à mieux écrire.',
+    fun: 'Le Cid de Corneille (1637) a fait un tel succès qu\'on disait « beau comme Le Cid » pour parler d\'une chose magnifique.' },
+  lf6: { hook: 'Le français se parle à Paris, mais aussi à Kinshasa, Montréal, Dakar, Bruxelles et Genève.',
+    why: 'La francophonie est une communauté de langue et de culture sur les cinq continents.',
+    fun: 'Selon l\'OIF, plus de la moitié des personnes qui parlent français chaque jour vivent en Afrique.' }
 };
 
 /* Pays pour « Où se trouve… ? » (Natural Earth 1:50m, domaine public, simplifié par source-culture/gen_carte.js) : n nom, c continent, cap capitale, p contours (x = (lon+180)*5, y = (90-lat)*5) */
