@@ -395,11 +395,14 @@ body[data-mode="quiz"] .paris-tile { top: 12px; }
 
 /* numéro de version (lu dans __init__.py au build) */
 .ver { display: inline-block; margin-left: 7px; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.18); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: middle; white-space: nowrap; }
+
+/* nom de ce qui a été touché par erreur */
+.qz-banner.bad b.was { background: #fff; color: #b8352e !important; padding: 1px 7px; border-radius: 6px; }
 </style>
 </head>
 <body data-mode="explore">
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><h1>France Explorer<span class="ver" title="SY Culture 0.23.3 · build du 12/12 à 12:03">v0.23.3</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><h1>France Explorer<span class="ver" title="SY Culture 0.23.4 · build du 12/12 à 12:11">v0.23.4</span></h1></div>
   <div class="top-right">
     <button class="link" id="reload" type="button" title="Supprimer les frontières enregistrées et les télécharger à nouveau">Recharger les frontières</button>
     <div class="modes" role="tablist" aria-label="Mode">
@@ -2373,11 +2376,20 @@ const QUIZ = (() => {
       MAP.highlight(s.layer, s.id, s.cls || 'target');
       if (!focus && s.layer === 'dept') focus = MAP.boxOf(s.layer, s.id);   /* les points (préfecture, appellation) ne déclenchent pas de zoom */
     });
-    viewFor(focus);
+    /* question à cliquer sur la carte : on garde le zoom de la question précédente (plus fluide) ; seule la 1re part de la France entière */
+    if (!(session.q.kind === 'click' && session.i > 0 && !focus)) viewFor(focus);
     renderQuestion();
   }
 
   /* France entière, sauf pour un sujet minuscule : zoom doux dessus */
+  function clickedName(layer, id) {
+    if (layer === 'dept') return D[id] ? D[id].code + ' ' + D[id].name : '';
+    if (layer === 'pref') return D[id] ? D[id].pref + ' (' + D[id].name + ')' : '';
+    if (layer === 'region') return FR.REGIONS[id] ? FR.REGIONS[id].name : '';
+    if (layer === 'river') { const r = (FR.RIVERS || []).find(x => x.id === id); return r ? r.name : ''; }
+    if (layer === 'wine') { const w = (FR.WINES || []).find(x => x.id === id); return w ? w.name : ''; }
+    return '';
+  }
   function viewFor(box) {
     const tiny = box && (box.x1 - box.x0) < MAP.homeW() * 0.05 && (box.y1 - box.y0) < MAP.homeW() * 0.05;
     if (tiny) MAP.flyTo(box, { gentle: true, fresh: true, zoom: 0.45 });
@@ -2449,7 +2461,10 @@ const QUIZ = (() => {
       '<p class="fact">' + q.fact + '</p>';
     $('qz-skip').disabled = true;
     const nb = $('qz-next'); nb.disabled = false; nb.focus({ preventScroll: true });
+    /* erreur sur la carte : on nomme ce qui a été touché (on apprend aussi de l'erreur) */
+    const wrong = !ok && via === 'click' ? clickedName(q.clickLayer, raw) : '';
     banner(ok ? '<span class="mark">✓</span> Bonne réponse : <b>' + q.answerLabel + '</b>'
+              : wrong ? '<span class="mark">✗</span> Tu as touché <b class="was">' + esc(wrong) + '</b> · c\'était <b>' + q.answerLabel + '</b>'
               : '<span class="mark">✗</span> ' + (via === 'skip' ? 'Passée' : 'Raté') + ' : c\'était <b>' + q.answerLabel + '</b>', ok ? 'ok' : 'bad');
     /* bonne réponse : on enchaîne tout seul ; erreur : on laisse le temps de lire (Entrée ou Suivant) */
     if (ok && store.opts.auto !== false) s.auto = setTimeout(() => { if (session === s && s.answered) goNext(); }, 1300);
@@ -2799,7 +2814,7 @@ const QUIZ = (() => {
   .stage.qzon .qz-choice{padding:9px 8px !important;font-size:14px !important;gap:6px !important;min-height:44px}
   .stage.qzon .qz-choice kbd{display:none}
   .stage.qzon .qz-form input{font-size:16px}
-  .stage.qzon .qz-feedback:empty{display:block;min-height:40px}
+  .stage.qzon .qz-feedback{min-height:56px}
   .stage.qzon .qz-feedback .fb{margin:2px 0 !important;font-size:14px}
   .stage.qzon .qz-feedback .fact{margin:0 0 4px !important;font-size:13px;line-height:1.35}
   .stage.qzon .qz-actions{display:grid !important;grid-template-columns:1.4fr 1fr 1fr;gap:6px !important;margin:2px 0 0 !important}
