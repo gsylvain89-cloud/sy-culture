@@ -542,11 +542,20 @@ body.playing .rd-nav { bottom: 88px; }
   .qcard .next:not([hidden]) .btn, .ou-fb.on .btn { min-height: 46px; }
   .qcard .next:not([hidden]) { display: flex; gap: 8px; justify-content: flex-end; }
 }
+
+/* niveaux */
+.lvl-h { margin: 18px 0 8px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.lvl-h small { color: var(--muted); font-weight: 500; }
+.lvl-h.lvl2 { color: #2457a8; } .lvl-h.lvl3 { color: #6b3fa0; }
+.frow.locked { opacity: .65; }
+.badge.lock { background: #eef0f3; color: #5d6b78; }
+.lvl-tag { padding: 1px 7px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+.lvl-tag.lvl2 { background: #e3ecfa; color: #2457a8; } .lvl-tag.lvl3 { background: #efe6f8; color: #6b3fa0; }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.29.0 · build du 12/12 à 14:10">v0.29.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.30.0 · build du 12/12 à 15:09">v0.30.0</span></h1></div>
   <span class="sync" id="sync" hidden></span>
   <button type="button" class="syncbtn" data-act="sync-box" title="Synchroniser la progression entre le PC et l'iPhone" aria-label="Synchro">🔄<span class="lbl"> Synchro</span></button>
   <nav class="nav" aria-label="Sections">
@@ -2606,6 +2615,159 @@ CG.themes.push({
   ]
 });
 
+/* Culture générale : fiches de niveau 2 (« Pour briller ») et 3 (« Expert ») ajoutées aux thèmes existants (0.30). */
+(() => {
+  const T = id => CG.themes.find(t => t.id === id);
+
+  T('hf').fiches.push(
+    { id: 'hf10', lvl: 2, title: 'Les rois qui ont marqué la France', when: 'Ve – XVIIIe siècle',
+      text: [
+        '**Philippe Auguste** agrandit le royaume et bat une coalition menée par l\'empereur germanique à **Bouvines**, en **1214**. Son petit-fils **Louis IX**, dit **Saint Louis**, rend la justice sous un chêne selon la tradition, part en croisade et meurt devant **Tunis** en **1270**.',
+        '**Philippe le Bel** fait arrêter les **Templiers** en **1307** et s\'oppose au pape. **Henri IV**, protestant devenu catholique (« Paris vaut bien une messe », phrase qu\'on lui prête), signe l\'**édit de Nantes** en **1598**, qui accorde la liberté de culte aux protestants ; il est assassiné par **Ravaillac** en **1610**.',
+        '**Louis XIII** gouverne avec le cardinal de **Richelieu**. **Louis XIV**, le Roi-Soleil, règne **72 ans** (1643-1715) et révoque l\'édit de Nantes en **1685**. **Louis XV** perd une grande partie de l\'empire colonial au traité de Paris (**1763**).'
+      ],
+      keys: ['Philippe Auguste : Bouvines (1214)', 'Saint Louis : croisades, meurt devant Tunis (1270)', 'Henri IV : édit de Nantes (1598), assassiné par Ravaillac (1610)', 'Louis XIV : 72 ans de règne, révoque l\'édit de Nantes (1685)'],
+      cards: [
+        { q: 'Quel roi remporte la bataille de Bouvines en 1214 ?', a: 'Philippe Auguste', d: ['Saint Louis', 'Philippe le Bel', 'Charles VII'] },
+        { q: 'Sous quel nom connaît-on Louis IX ?', a: 'Saint Louis', d: ['Le Roi-Soleil', 'Le Bien-Aimé', 'Le Bel'] },
+        { q: 'Où meurt Saint Louis lors de sa dernière croisade ?', a: 'Devant Tunis', d: ['À Jérusalem', 'En Égypte', 'À Constantinople'] },
+        { q: 'Quel roi fait arrêter les Templiers en 1307 ?', a: 'Philippe le Bel', d: ['Philippe Auguste', 'Louis XI', 'Henri IV'] },
+        { q: 'Quel roi signe l\'édit de Nantes en 1598 ?', a: 'Henri IV', d: ['Louis XIII', 'François Ier', 'Louis XIV'] },
+        { q: 'Que garantit l\'édit de Nantes ?', a: 'La liberté de culte pour les protestants', d: ['La fin des impôts', 'L\'union avec l\'Angleterre', 'Le droit de vote'] },
+        { q: 'Qui assassine Henri IV en 1610 ?', a: 'Ravaillac', d: ['Damiens', 'Cadoudal', 'Charlotte Corday'] },
+        { q: 'Quel roi révoque l\'édit de Nantes en 1685 ?', a: 'Louis XIV', d: ['Louis XIII', 'Louis XV', 'Henri III'] }
+      ] },
+    { id: 'hf11', lvl: 3, title: 'De Waterloo à Sedan : la valse des régimes', when: '1815 – 1870',
+      text: [
+        'Après la chute de Napoléon, la **Restauration** ramène les Bourbons : **Louis XVIII** (jusqu\'en 1824), puis **Charles X**. Les **Trois Glorieuses**, trois jours d\'émeutes à Paris en **juillet 1830**, le renversent : c\'est la **monarchie de Juillet** de **Louis-Philippe**, le « roi des Français ».',
+        'La révolution de **février 1848** proclame la **IIe République** : **suffrage universel masculin**, abolition de l\'esclavage. En décembre 1848, **Louis-Napoléon Bonaparte**, neveu de Napoléon, est élu **premier président de la République** au suffrage universel.',
+        'Par le **coup d\'État du 2 décembre 1851**, il prend tous les pouvoirs, puis devient l\'empereur **Napoléon III** (**Second Empire**, 1852). Le baron **Haussmann** transforme Paris. Battu et fait prisonnier par les Prussiens à **Sedan** le **2 septembre 1870**, l\'empereur tombe : la **IIIe République** est proclamée le **4 septembre 1870**.'
+      ],
+      keys: ['Restauration : Louis XVIII, Charles X (1815-1830)', 'Trois Glorieuses (1830) : monarchie de Juillet, Louis-Philippe', '1848 : IIe République, Louis-Napoléon premier président', 'Coup d\'État (1851), Second Empire, Sedan (1870)'],
+      cards: [
+        { q: 'Comment appelle-t-on le retour des Bourbons après Napoléon ?', a: 'La Restauration', d: ['La Régence', 'Le Directoire', 'Le Consulat'] },
+        { q: 'Comment appelle-t-on les trois journées révolutionnaires de juillet 1830 ?', a: 'Les Trois Glorieuses', d: ['Les Trois Jours', 'La Commune', 'Les Journées de Juin'] },
+        { q: 'Quel roi règne pendant la monarchie de Juillet ?', a: 'Louis-Philippe', d: ['Charles X', 'Louis XVIII', 'Napoléon III'] },
+        { q: 'Qui est le premier président de la République française élu au suffrage universel ?', a: 'Louis-Napoléon Bonaparte', d: ['Adolphe Thiers', 'Lamartine', 'Jules Grévy'] },
+        { q: 'Quelle date marque le coup d\'État de Louis-Napoléon Bonaparte ?', a: 'Le 2 décembre 1851', d: ['Le 18 brumaire 1799', 'Le 14 juillet 1848', 'Le 4 septembre 1870'] },
+        { q: 'Qui transforme Paris sous le Second Empire ?', a: 'Le baron Haussmann', d: ['Gustave Eiffel', 'Viollet-le-Duc', 'Le Corbusier'] },
+        { q: 'Dans quelle bataille Napoléon III est-il fait prisonnier en 1870 ?', a: 'Sedan', d: ['Waterloo', 'Verdun', 'Austerlitz'] },
+        { q: 'Quel régime est proclamé le 4 septembre 1870 ?', a: 'La IIIe République', d: ['La IIe République', 'Le Second Empire', 'La Commune'] }
+      ] }
+  );
+
+  T('hm').fiches.push(
+    { id: 'hm10', lvl: 2, title: 'Les grands empires', when: 'de l\'Antiquité au XXe siècle',
+      text: [
+        'L\'**Empire perse** de **Cyrus** et **Darius** domine le Moyen-Orient au VIe siècle av. J.-C. **Alexandre le Grand** le conquiert et pousse jusqu\'à l\'**Indus**, avant de mourir à **Babylone** en **323 av. J.-C.**, à 32 ans.',
+        'Au XIIIe siècle, **Gengis Khan** fonde l\'**Empire mongol**, le plus vaste empire d\'un seul tenant de l\'histoire. En **1453**, le sultan **Mehmed II** prend **Constantinople** : l\'**Empire ottoman** durera jusqu\'en **1922**. En Amérique du Sud, l\'**Empire inca**, centré sur **Cuzco**, est conquis par l\'Espagnol **Pizarro** à partir de **1532**.',
+        'Vers **1920**, l\'**Empire britannique** couvre environ un quart des terres émergées : on disait que « le soleil ne s\'y couche jamais », car il avait des territoires sur tous les fuseaux horaires.'
+      ],
+      keys: ['Perse : Cyrus, Darius ; Alexandre meurt à Babylone (323 av. J.-C.)', 'Empire mongol : Gengis Khan, le plus vaste d\'un seul tenant', 'Ottomans : Constantinople (1453) à 1922 ; Incas : Cuzco, Pizarro', 'Empire britannique : un quart des terres vers 1920'],
+      cards: [
+        { q: 'Où meurt Alexandre le Grand ?', a: 'À Babylone', d: ['À Athènes', 'À Alexandrie', 'À Persépolis'] },
+        { q: 'Jusqu\'à quel fleuve Alexandre le Grand pousse-t-il ses conquêtes ?', a: 'L\'Indus', d: ['Le Gange', 'Le Danube', 'Le Nil'] },
+        { q: 'Qui fonde l\'Empire mongol ?', a: 'Gengis Khan', d: ['Tamerlan', 'Attila', 'Kubilai Khan'] },
+        { q: 'Quel est le plus vaste empire d\'un seul tenant de l\'histoire ?', a: 'L\'Empire mongol', d: ['L\'Empire romain', 'L\'Empire perse', 'L\'Empire ottoman'] },
+        { q: 'Quel sultan prend Constantinople en 1453 ?', a: 'Mehmed II', d: ['Soliman le Magnifique', 'Saladin', 'Osman Ier'] },
+        { q: 'Jusqu\'à quand dure l\'Empire ottoman ?', a: '1922', d: ['1453', '1815', '1945'] },
+        { q: 'Quelle ville est le centre de l\'Empire inca ?', a: 'Cuzco', d: ['Tenochtitlan', 'Lima', 'Machu Picchu'] },
+        { q: 'De quel empire disait-on que « le soleil ne s\'y couche jamais » ?', a: 'L\'Empire britannique', d: ['L\'Empire romain', 'L\'Empire ottoman', 'L\'Empire mongol'] }
+      ] },
+    { id: 'hm11', lvl: 3, title: 'La guerre froide, étape par étape', when: '1946 – 1991',
+      text: [
+        'En **1946**, **Churchill** dénonce le « **rideau de fer** » qui coupe l\'Europe en deux. Les États-Unis lancent le **plan Marshall** (**1947**) pour reconstruire l\'Europe de l\'Ouest. Les Soviétiques organisent le **blocus de Berlin** (1948-1949), auquel répond un pont aérien. L\'**OTAN** naît en 1949, le **pacte de Varsovie** en **1955**.',
+        'La guerre devient « chaude » ailleurs : guerre de **Corée** (1950-1953). Le **mur de Berlin** est construit en **août 1961**. En **octobre 1962**, la **crise de Cuba**, provoquée par des missiles soviétiques installés sur l\'île, fait craindre une guerre nucléaire. La course à l\'espace oppose **Spoutnik** (1957) et **Gagarine** (1961) à **Apollo 11** (1969).',
+        'En **1985**, **Mikhaïl Gorbatchev** lance la **perestroïka** (réformes) et la glasnost (transparence). Le **mur de Berlin tombe le 9 novembre 1989**, l\'Allemagne est réunifiée en 1990, et l\'**URSS disparaît en décembre 1991**.'
+      ],
+      keys: ['Rideau de fer (Churchill, 1946) ; plan Marshall (1947)', 'Blocus de Berlin (1948-49) ; OTAN (1949) ; pacte de Varsovie (1955)', 'Mur de Berlin (1961) ; crise de Cuba (1962)', 'Gorbatchev (1985) ; chute du mur (1989) ; fin de l\'URSS (1991)'],
+      cards: [
+        { q: 'Qui dénonce le « rideau de fer » en 1946 ?', a: 'Winston Churchill', d: ['Harry Truman', 'Charles de Gaulle', 'Joseph Staline'] },
+        { q: 'Quel plan américain aide à reconstruire l\'Europe de l\'Ouest à partir de 1947 ?', a: 'Le plan Marshall', d: ['Le plan Schuman', 'Le New Deal', 'Le plan Monnet'] },
+        { q: 'Quelle alliance militaire est créée par les Soviétiques en 1955 ?', a: 'Le pacte de Varsovie', d: ['L\'OTAN', 'Le Comecon', 'Le Kominform'] },
+        { q: 'En quelle année est construit le mur de Berlin ?', a: '1961', d: ['1948', '1953', '1968'] },
+        { q: 'Quelle crise de 1962 fait craindre une guerre nucléaire ?', a: 'La crise de Cuba', d: ['Le blocus de Berlin', 'La guerre de Corée', 'La crise de Suez'] },
+        { q: 'Quel est le premier satellite artificiel, lancé en 1957 ?', a: 'Spoutnik', d: ['Apollo', 'Vostok', 'Explorer'] },
+        { q: 'Qui lance la perestroïka en URSS ?', a: 'Mikhaïl Gorbatchev', d: ['Boris Eltsine', 'Leonid Brejnev', 'Nikita Khrouchtchev'] },
+        { q: 'Quand l\'URSS disparaît-elle ?', a: 'En décembre 1991', d: ['En novembre 1989', 'En 1985', 'En 1993'] }
+      ] }
+  );
+
+  T('sc').fiches.push(
+    { id: 'sc10', lvl: 2, title: 'Les grandes découvertes scientifiques', when: 'XVIe – XXe siècle',
+      text: [
+        'En **1543**, **Copernic** affirme que la Terre tourne autour du Soleil (l\'**héliocentrisme**). Vers **1610**, **Galilée** observe avec sa lunette les satellites de **Jupiter**. En **1687**, **Isaac Newton** explique la **gravitation universelle** : la même force fait tomber une pomme et tourner la Lune.',
+        '**Lavoisier** montre que la masse se conserve dans les réactions chimiques : « Rien ne se perd, rien ne se crée, tout se transforme » (formule qu\'on lui attribue). En **1869**, **Mendeleïev** range les éléments dans le **tableau périodique**.',
+        '**Marie Curie** étudie la **radioactivité** et découvre le **polonium** et le **radium** ; elle reçoit deux prix Nobel (physique **1903**, chimie **1911**). En **1905**, **Albert Einstein** publie la **relativité restreinte** (E = mc²). En **1953**, **Watson** et **Crick** décrivent la **double hélice** de l\'**ADN**, grâce notamment aux images de **Rosalind Franklin**.'
+      ],
+      keys: ['Copernic (1543) : héliocentrisme ; Galilée : lunette', 'Newton (1687) : gravitation universelle', 'Lavoisier : conservation de la masse ; Mendeleïev (1869) : tableau périodique', 'Marie Curie : 2 Nobel ; Einstein (1905) ; ADN (1953)'],
+      cards: [
+        { q: 'Qui affirme en 1543 que la Terre tourne autour du Soleil ?', a: 'Copernic', d: ['Galilée', 'Ptolémée', 'Kepler'] },
+        { q: 'Qu\'observe Galilée autour de Jupiter avec sa lunette ?', a: 'Des satellites', d: ['Des anneaux', 'Une tache rouge', 'Des comètes'] },
+        { q: 'Qui explique la gravitation universelle en 1687 ?', a: 'Isaac Newton', d: ['Albert Einstein', 'Galilée', 'Blaise Pascal'] },
+        { q: 'À qui attribue-t-on « Rien ne se perd, rien ne se crée, tout se transforme » ?', a: 'Lavoisier', d: ['Pasteur', 'Newton', 'Darwin'] },
+        { q: 'Qui invente le tableau périodique des éléments en 1869 ?', a: 'Mendeleïev', d: ['Lavoisier', 'Marie Curie', 'Dalton'] },
+        { q: 'Quels éléments Marie Curie a-t-elle découverts ?', a: 'Le polonium et le radium', d: ['L\'uranium et le plutonium', 'Le radon et le thorium', 'L\'hélium et le néon'] },
+        { q: 'Combien de prix Nobel Marie Curie a-t-elle reçus ?', a: 'Deux', d: ['Un', 'Trois', 'Aucun'] },
+        { q: 'Qu\'ont décrit Watson et Crick en 1953 ?', a: 'La double hélice de l\'ADN', d: ['La structure de l\'atome', 'Le vaccin contre la polio', 'La relativité'] }
+      ] },
+    { id: 'sc11', lvl: 3, title: 'De l\'atome à l\'Univers', when: '',
+      text: [
+        'Un **atome** est formé d\'un **noyau** (des **protons**, chargés positivement, et des **neutrons**, neutres) entouré d\'**électrons**, chargés négativement. Le nombre de protons, appelé **numéro atomique**, définit l\'élément : 1 pour l\'hydrogène, 6 pour le carbone, 8 pour l\'oxygène. Des atomes d\'un même élément avec un nombre de neutrons différent sont des **isotopes**.',
+        'Les centrales nucléaires utilisent la **fission** : on casse de gros noyaux (uranium). Le **Soleil** brille grâce à la **fusion** : des noyaux d\'hydrogène s\'unissent pour former de l\'hélium.',
+        'L\'Univers est né du **Big Bang** il y a environ **13,8 milliards d\'années**. Notre galaxie, la **Voie lactée**, compte des centaines de milliards d\'étoiles. Une **année-lumière** est la distance parcourue par la lumière en un an : environ **9 460 milliards de km**. L\'étoile la plus proche après le Soleil, **Proxima du Centaure**, est à environ **4,2 années-lumière**.'
+      ],
+      keys: ['Atome : noyau (protons, neutrons) + électrons', 'Numéro atomique = nombre de protons ; isotopes : neutrons différents', 'Fission (centrales) ; fusion (Soleil)', 'Big Bang : 13,8 milliards d\'années ; année-lumière ≈ 9 460 milliards de km'],
+      cards: [
+        { q: 'Quelles particules forment le noyau d\'un atome ?', a: 'Des protons et des neutrons', d: ['Des électrons et des protons', 'Des neutrons seulement', 'Des photons'] },
+        { q: 'Quelle particule porte une charge négative ?', a: 'L\'électron', d: ['Le proton', 'Le neutron', 'Le noyau'] },
+        { q: 'Que représente le numéro atomique ?', a: 'Le nombre de protons', d: ['Le nombre de neutrons', 'La masse de l\'atome', 'Le nombre de couches'] },
+        { q: 'Comment appelle-t-on des atomes d\'un même élément qui ont un nombre de neutrons différent ?', a: 'Des isotopes', d: ['Des ions', 'Des molécules', 'Des polymères'] },
+        { q: 'Quelle réaction fait briller le Soleil ?', a: 'La fusion nucléaire', d: ['La fission nucléaire', 'La combustion', 'La photosynthèse'] },
+        { q: 'Quelle réaction utilisent les centrales nucléaires ?', a: 'La fission', d: ['La fusion', 'La combustion', 'L\'électrolyse'] },
+        { q: 'Quel est l\'âge de l\'Univers, environ ?', a: '13,8 milliards d\'années', d: ['4,5 milliards d\'années', '1 milliard d\'années', '100 milliards d\'années'] },
+        { q: 'Quelle est l\'étoile la plus proche après le Soleil ?', a: 'Proxima du Centaure', d: ['Sirius', 'L\'étoile Polaire', 'Bételgeuse'] }
+      ] }
+  );
+
+  T('ar').fiches.push(
+    { id: 'ar10', lvl: 2, title: 'Les grands mouvements littéraires', when: 'XVIe – XXe siècle',
+      text: [
+        'Au XVIe siècle, l\'**humanisme** redécouvre les auteurs antiques (**Rabelais**, **Montaigne**) et les poètes de la **Pléiade** (**Ronsard**, **Du Bellay**) veulent enrichir la langue française. Au XVIIe siècle, le **classicisme** recherche l\'ordre et la mesure ; la tragédie suit la règle des **trois unités** (temps, lieu, action) : **Corneille**, **Racine**, et **Molière** pour la comédie.',
+        'Au XIXe siècle, le **romantisme** met en avant les sentiments et la liberté : **Victor Hugo** en est le chef de file ; la première d\'*Hernani* en **1830** provoque une « bataille » au théâtre. Le **réalisme** puis le **naturalisme** décrivent la société telle qu\'elle est : **Balzac** (*La Comédie humaine*), **Flaubert**, **Zola** (les 20 romans des *Rougon-Macquart*).',
+        'Avec *Les Fleurs du mal* (**1857**), **Baudelaire** ouvre la voie au **symbolisme** de **Verlaine** et **Rimbaud**. En **1924**, **André Breton** publie le *Manifeste du surréalisme*, qui fait appel au rêve et à l\'inconscient.'
+      ],
+      keys: ['Humanisme et Pléiade (XVIe) : Rabelais, Montaigne, Ronsard', 'Classicisme (XVIIe) : trois unités ; Corneille, Racine, Molière', 'Romantisme : Hugo, bataille d\'Hernani (1830) ; réalisme et naturalisme : Balzac, Zola', 'Baudelaire (1857), symbolisme ; surréalisme : Breton (1924)'],
+      cards: [
+        { q: 'Quels poètes du XVIe siècle forment la Pléiade ?', a: 'Ronsard et Du Bellay, notamment', d: ['Racine et Corneille', 'Hugo et Lamartine', 'Verlaine et Rimbaud'] },
+        { q: 'Quelle règle du théâtre classique impose une seule intrigue, en un lieu, en un jour ?', a: 'La règle des trois unités', d: ['La règle de bienséance', 'La règle des trois actes', 'La règle du vraisemblable'] },
+        { q: 'Quelle pièce de Victor Hugo provoque une « bataille » en 1830 ?', a: 'Hernani', d: ['Ruy Blas', 'Le Cid', 'Cyrano de Bergerac'] },
+        { q: 'Qui est le chef de file du romantisme français ?', a: 'Victor Hugo', d: ['Émile Zola', 'Honoré de Balzac', 'Charles Baudelaire'] },
+        { q: 'Comment Balzac a-t-il appelé l\'ensemble de ses romans ?', a: 'La Comédie humaine', d: ['Les Rougon-Macquart', 'À la recherche du temps perdu', 'Les Misérables'] },
+        { q: 'Quel cycle de 20 romans Zola a-t-il écrit ?', a: 'Les Rougon-Macquart', d: ['La Comédie humaine', 'Les Thibault', 'Les Hommes de bonne volonté'] },
+        { q: 'Quel recueil de Baudelaire paraît en 1857 ?', a: 'Les Fleurs du mal', d: ['Les Contemplations', 'Alcools', 'Une saison en enfer'] },
+        { q: 'Qui publie le Manifeste du surréalisme en 1924 ?', a: 'André Breton', d: ['Louis Aragon', 'Paul Éluard', 'Guillaume Apollinaire'] }
+      ] },
+    { id: 'ar11', lvl: 3, title: 'Prix, pseudonymes et Panthéon littéraire', when: '',
+      text: [
+        'Le **prix Goncourt**, créé par le testament d\'**Edmond de Goncourt**, est remis pour la première fois en **1903** ; le lauréat reçoit un chèque symbolique de **10 euros**. Les autres grands prix d\'automne sont le **Renaudot**, le **Femina** et le **Médicis**. La **France** est le pays qui compte le plus de **prix Nobel de littérature**, à commencer par le tout premier, **Sully Prudhomme**, en **1901**.',
+        'Beaucoup d\'écrivains ont pris un **pseudonyme** : **Molière** s\'appelait Jean-Baptiste **Poquelin**, **Voltaire** François-Marie **Arouet**, **George Sand** Aurore **Dupin**, **Stendhal** Henri **Beyle**.',
+        'Au **Panthéon** reposent notamment **Voltaire**, **Rousseau**, **Victor Hugo**, **Émile Zola**, **André Malraux** et **Alexandre Dumas** (transféré en **2002**). Être publié dans la **Bibliothèque de la Pléiade** (Gallimard) est une consécration : les œuvres y paraissent sur papier bible.'
+      ],
+      keys: ['Goncourt : depuis 1903, chèque de 10 euros', 'France : record de prix Nobel de littérature (Sully Prudhomme, 1901)', 'Pseudonymes : Poquelin (Molière), Arouet (Voltaire), Dupin (George Sand), Beyle (Stendhal)', 'Panthéon : Voltaire, Hugo, Zola, Dumas (2002)'],
+      cards: [
+        { q: 'Quel est le montant du chèque remis au lauréat du prix Goncourt ?', a: '10 euros', d: ['10 000 euros', '1 000 euros', '100 000 euros'] },
+        { q: 'En quelle année le prix Goncourt est-il remis pour la première fois ?', a: '1903', d: ['1850', '1921', '1945'] },
+        { q: 'Qui reçoit le tout premier prix Nobel de littérature, en 1901 ?', a: 'Sully Prudhomme', d: ['Victor Hugo', 'Émile Zola', 'Frédéric Mistral'] },
+        { q: 'Quel était le vrai nom de Molière ?', a: 'Jean-Baptiste Poquelin', d: ['François-Marie Arouet', 'Henri Beyle', 'Jean Racine'] },
+        { q: 'Quel écrivain s\'appelait en réalité Aurore Dupin ?', a: 'George Sand', d: ['Colette', 'Madame de Staël', 'Marguerite Duras'] },
+        { q: 'Quel était le vrai nom de Stendhal ?', a: 'Henri Beyle', d: ['Gustave Flaubert', 'Prosper Mérimée', 'Jean-Baptiste Poquelin'] },
+        { q: 'Quel écrivain est entré au Panthéon en 2002 ?', a: 'Alexandre Dumas', d: ['Victor Hugo', 'Émile Zola', 'Albert Camus'] },
+        { q: 'Dans quelle prestigieuse collection de Gallimard les œuvres paraissent-elles sur papier bible ?', a: 'La Bibliothèque de la Pléiade', d: ['Folio', 'La Blanche', 'Le Livre de poche'] }
+      ] }
+  );
+})();
+
 /* Frise chronologique. Une ligne par élément, reliée à une fiche :
    ["e", année, null, libellé, détail, fiche]                 évènement (année < 0 = av. J.-C.)
    ["s", début, fin, libellé, détail, fiche]                  période
@@ -3160,7 +3322,23 @@ CG.lecture = {
   lf5: { h: ["Comparaison, métaphore, hyperbole", "Oxymore, litote, anaphore", "Les vers et les rimes"],
     memo: "Comparaison = « comme » ; métaphore = sans « comme »." },
   lf6: { h: ["Le français dans le monde", "La Francophonie", "Un français, des accents"],
-    memo: "Le 20 mars, c'est la fête de la langue française dans le monde entier." }
+    memo: "Le 20 mars, c'est la fête de la langue française dans le monde entier." },
+  hf10: { h: ["Philippe Auguste et Saint Louis", "Philippe le Bel et Henri IV", "De Louis XIII à Louis XV"],
+    memo: "Henri IV signe l'édit de Nantes (1598), son petit-fils Louis XIV le révoque (1685)." },
+  hf11: { h: ["Restauration et monarchie de Juillet", "La IIe République", "Le Second Empire"],
+    memo: "Deux rois, un roi, une république, un empereur : 1815, 1830, 1848, 1852, puis la IIIe République en 1870." },
+  hm10: { h: ["Perses et Alexandre", "Mongols, Ottomans et Incas", "L'Empire britannique"],
+    memo: "1453 : chute de Constantinople, une date souvent choisie pour marquer la fin du Moyen Âge." },
+  hm11: { h: ["Les débuts de la guerre froide", "Des crises et une course à l'espace", "La fin de l'URSS"],
+    memo: "Le mur de Berlin : construit en 1961, tombé en 1989, soit 28 ans." },
+  sc10: { h: ["Copernic, Galilée, Newton", "Lavoisier et Mendeleïev", "Curie, Einstein et l'ADN"],
+    memo: "Marie Curie est la seule personne récompensée par un prix Nobel dans deux sciences différentes." },
+  sc11: { h: ["L'atome", "Fission et fusion", "L'Univers"],
+    memo: "Fission = casser (centrales) ; fusion = unir (étoiles)." },
+  ar10: { h: ["Humanisme et classicisme", "Romantisme, réalisme, naturalisme", "Symbolisme et surréalisme"],
+    memo: "XVIe humanisme, XVIIe classicisme, XVIIIe Lumières, XIXe romantisme puis réalisme, XXe surréalisme." },
+  ar11: { h: ["Les grands prix littéraires", "Les pseudonymes", "Panthéon et Pléiade"],
+    memo: "Le Goncourt rapporte 10 euros… mais des centaines de milliers d'exemplaires vendus." }
 };
 
 /* Fiches racontées (0.23) : une accroche en tête, « pourquoi c'est important » et une anecdote « le saviez-vous ? ».
@@ -3472,7 +3650,31 @@ CG.story = {
     fun: 'Le Cid de Corneille (1637) a fait un tel succès qu\'on disait « beau comme Le Cid » pour parler d\'une chose magnifique.' },
   lf6: { hook: 'Le français se parle à Paris, mais aussi à Kinshasa, Montréal, Dakar, Bruxelles et Genève.',
     why: 'La francophonie est une communauté de langue et de culture sur les cinq continents.',
-    fun: 'Selon l\'OIF, plus de la moitié des personnes qui parlent français chaque jour vivent en Afrique.' }
+    fun: 'Selon l\'OIF, plus de la moitié des personnes qui parlent français chaque jour vivent en Afrique.' },
+  hf10: { hook: 'Un vainqueur de bataille, un saint, un roi assassiné, un Roi-Soleil : quelques règnes ont façonné la France.',
+    why: 'Ces rois expliquent la formation du territoire, le rôle de la religion et la naissance de la monarchie absolue.',
+    fun: 'Louis XIV est monté sur le trône à 4 ans ; son règne de 72 ans reste le plus long de l\'histoire de France.' },
+  hf11: { hook: 'Entre 1815 et 1870, la France change cinq fois de régime en 55 ans.',
+    why: 'Cette période installe le suffrage universel masculin et prépare la République durable qui suivra.',
+    fun: 'Louis-Napoléon Bonaparte, premier président élu au suffrage universel, s\'est ensuite fait empereur : la Constitution lui interdisait d\'être réélu.' },
+  hm10: { hook: 'Certains empires ont dominé des continents entiers, parfois pendant des siècles.',
+    why: 'Les frontières, les langues et les religions d\'aujourd\'hui portent encore la trace de ces empires.',
+    fun: 'Les Incas n\'utilisaient pas d\'écriture connue : ils tenaient leurs comptes avec des cordelettes à nœuds, les quipus.' },
+  hm11: { hook: 'Pendant 45 ans, deux superpuissances se sont affrontées sans jamais se faire directement la guerre.',
+    why: 'La guerre froide explique la division de l\'Europe, l\'OTAN, la course à l\'espace et beaucoup de conflits du XXe siècle.',
+    fun: 'Après la crise de Cuba, un « téléphone rouge » a été installé entre Washington et Moscou ; c\'était en fait une liaison par téléscripteur, pas un téléphone.' },
+  sc10: { hook: 'En quelques siècles, la science a déplacé la Terre du centre de l\'Univers et découvert les secrets de la matière et du vivant.',
+    why: 'Ces découvertes sont à la base de la médecine, de l\'énergie et des technologies d\'aujourd\'hui.',
+    fun: 'Les carnets de laboratoire de Marie Curie sont encore radioactifs : on les consulte avec des protections.' },
+  sc11: { hook: 'Tu es fait d\'atomes dont une partie a été fabriquée au cœur d\'étoiles disparues.',
+    why: 'Comprendre l\'atome et l\'Univers aide à suivre les débats sur l\'énergie nucléaire et l\'exploration spatiale.',
+    fun: 'Si un atome avait la taille d\'un stade de football, son noyau aurait à peu près la taille d\'une bille au centre.' },
+  ar10: { hook: 'Chaque siècle a sa façon d\'écrire : la mesure classique, la passion romantique, le rêve surréaliste.',
+    why: 'Connaître les mouvements permet de situer un auteur et de comprendre ce qu\'il cherchait à faire.',
+    fun: 'Pour la première d\'Hernani, les jeunes romantiques sont venus soutenir Hugo ; Théophile Gautier portait un gilet rouge resté célèbre.' },
+  ar11: { hook: 'Molière, Voltaire, George Sand, Stendhal : aucun de ces noms célèbres n\'est un vrai nom.',
+    why: 'Prix, pseudonymes et grandes collections font partie de la vie littéraire française, très suivie chaque automne.',
+    fun: 'Le prix Goncourt est décerné au restaurant Drouant, à Paris, où les jurés se réunissent depuis 1914.' }
 };
 
 /* Pays pour « Où se trouve… ? » (Natural Earth 1:50m, domaine public, simplifié par source-culture/gen_carte.js) : n nom, c continent, cap capitale, p contours (x = (lon+180)*5, y = (90-lat)*5) */
@@ -3496,7 +3698,12 @@ THEMES.forEach(t => {
   });
 });
 /* ordre d'apprentissage : 1re fiche de chaque thème, puis 2e de chaque thème, etc. */
-const ORDER = []; for (let i = 0; i < 12; i++) THEMES.forEach(t => { if (t.fiches[i]) ORDER.push(t.fiches[i]); });
+/* niveaux : 1 = les bases, 2 = pour briller, 3 = expert. Les bases d'abord (1re fiche de chaque thème, puis 2e…), puis briller, puis expert. */
+const LVL = f => f.lvl || 1;
+const LVLS = { 1: { name: 'Les bases', icon: '🟢' }, 2: { name: 'Pour briller', icon: '🔵' }, 3: { name: 'Expert', icon: '🟣' } };
+const ORDER = []; [1, 2, 3].forEach(L => { for (let i = 0; i < 40; i++) THEMES.forEach(t => { const f = t.fiches[i]; if (f && LVL(f) === L) ORDER.push(f); }); });
+/* une fiche « briller » est proposée quand toutes les bases du thème sont commencées ou lues (idem expert après briller) */
+const unlocked = f => LVL(f) === 1 || f.theme.fiches.every(g => LVL(g) >= LVL(f) || ficheStarted(g) || isRead(g));
 
 /* ---------------------------------------------------------------- répétition espacée */
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60, 120];   /* jours d'attente selon la boîte */
@@ -3528,10 +3735,10 @@ function dueCards() {
   const t = today();
   return Object.keys(S.cards).filter(id => CARDS[id] && S.cards[id].due <= t).sort((a, b) => S.cards[a].due - S.cards[b].due || S.cards[a].b - S.cards[b].b);
 }
-function nextNewFiche() { return ORDER.find(f => !ficheStarted(f)) || null; }
+function nextNewFiche() { return ORDER.find(f => !ficheStarted(f) && unlocked(f)) || null; }
 /* fiches nouvelles du jour : de quoi remplir une séance de 10-15 min (≈ 18 cartes), au plus 2 fiches */
 function plannedLessons(nReviews, extra) {
-  const out = [], todo = ORDER.filter(f => !ficheStarted(f) && (S.lu || {})[f.id] !== today());   /* « lire seulement » aujourd'hui : pas reproposée avant demain */
+  const out = [], todo = ORDER.filter(f => !ficheStarted(f) && unlocked(f) && (S.lu || {})[f.id] !== today());   /* « lire seulement » aujourd'hui : pas reproposée avant demain */
   let cards = nReviews;
   for (const f of todo) {
     if (out.length >= 2) break;
@@ -3665,7 +3872,11 @@ function library() {
   return '<h1 class="pt">Toutes les fiches <small class="muted">' + FICHES.filter(isRead).length + ' / ' + FICHES.length + ' lues</small></h1><p class="muted lib-tip">Touche une fiche pour la lire. Les cartes ne commencent que si tu choisis « Me tester ».</p>' + THEMES.map(t => '<section class="lib" style="--t:' + t.color + '"><h2><span class="ti sm">' + t.icon + '</span>' + esc(t.name) + '</h2>' + ficheList(t) + '</section>').join('');
 }
 function ficheList(t) {
-  return '<div class="flist">' + t.fiches.map(f => { const s = ficheStatus(f); return '<button class="frow" data-fiche="' + f.id + '"><span class="fnum">' + (f.index + 1) + '</span><span class="ft"><b>' + esc(f.title) + '</b><small>' + esc(f.when || '') + (f.when ? ' · ' : '') + plural(f.cards.length, 'carte') + '</small></span><span class="badge ' + s.cls + '">' + s.label + '</span></button>'; }).join('') + '</div>';
+  const row = f => { const s = ficheStatus(f), lock = !unlocked(f) && s.cls === 'new'; return '<button class="frow' + (lock ? ' locked' : '') + '" data-fiche="' + f.id + '"><span class="fnum">' + (f.index + 1) + '</span><span class="ft"><b>' + esc(f.title) + '</b><small>' + esc(f.when || '') + (f.when ? ' · ' : '') + plural(f.cards.length, 'carte') + '</small></span><span class="badge ' + (lock ? 'lock' : s.cls) + '">' + (lock ? '🔒 Après ' + (LVL(f) === 2 ? 'les bases' : 'briller') : s.label) + '</span></button>'; };
+  const lv = [1, 2, 3].filter(L => t.fiches.some(f => LVL(f) === L));
+  if (lv.length < 2) return '<div class="flist">' + t.fiches.map(row).join('') + '</div>';
+  return lv.map(L => { const fs = t.fiches.filter(f => LVL(f) === L), dn = fs.filter(f => ficheStarted(f) || isRead(f)).length;
+    return '<h3 class="lvl-h lvl' + L + '">' + LVLS[L].icon + ' ' + LVLS[L].name + ' <small>' + dn + ' / ' + fs.length + '</small></h3><div class="flist">' + fs.map(row).join('') + '</div>'; }).join('');
 }
 function theme(id) {
   const t = TBY[id];
@@ -3704,7 +3915,7 @@ function fiche(arg) {
     (next ? '<button class="btn primary" data-act="rd-next" title="Fiche suivante (flèche droite)">Suivante →<small>' + esc(next.title) + '</small></button>'
           : '<button class="btn primary" data-act="rd-done">✓ J\'ai tout lu</button>') + '</div>';
   return '<div class="reader">' + top +
-    '<article class="lesson" style="--t:' + t.color + '"><p class="eyebrow">' + t.icon + ' ' + esc(t.name) + (f.when ? ' · ' + esc(f.when) : '') + (isRead(f) ? ' · <span class="readtag">✓ lue</span>' : '') + '</p><h1>' + esc(f.title) + '</h1>' +
+    '<article class="lesson" style="--t:' + t.color + '"><p class="eyebrow">' + t.icon + ' ' + esc(t.name) + (LVL(f) > 1 ? ' · <span class="lvl-tag lvl' + LVL(f) + '">' + LVLS[LVL(f)].name + '</span>' : '') + (f.when ? ' · ' + esc(f.when) : '') + (isRead(f) ? ' · <span class="readtag">✓ lue</span>' : '') + '</p><h1>' + esc(f.title) + '</h1>' +
     lessonBody(f, false) + nav +
     '<div class="actions rd-more"><button class="btn sm" data-act="learn" data-id="' + f.id + '">' + learn + '</button>' + (FRISE.some(x => x.f === f) ? '<button class="btn sm" data-act="frise-fiche" data-id="' + f.id + '">🕰️ Voir sur la frise</button>' : '') + '<span class="badge ' + s.cls + '">' + s.label + '</span></div></article></div>';
 }
@@ -4795,7 +5006,7 @@ if (typeof audioBtn === 'function') { const _ab = audioBtn; audioBtn = function 
 function matinFiche() {
   const t = today();
   if (S.matin && S.matin.day === t && FBY[S.matin.fid]) return FBY[S.matin.fid];
-  const f = ORDER.find(x => !isRead(x) && !ficheStarted(x)) || ORDER.find(x => !ficheStarted(x)) || FICHES[(t * 7) % FICHES.length];
+  const f = ORDER.find(x => !isRead(x) && !ficheStarted(x) && unlocked(x)) || ORDER.find(x => !ficheStarted(x) && unlocked(x)) || FICHES[(t * 7) % FICHES.length];
   S.matin = { day: t, fid: f.id, done: 0 }; save();
   return f;
 }
