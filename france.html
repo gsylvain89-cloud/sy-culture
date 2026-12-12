@@ -402,7 +402,7 @@ body[data-mode="quiz"] .paris-tile { top: 12px; }
 </head>
 <body data-mode="explore">
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><h1>France Explorer<span class="ver" title="SY Culture 0.30.1 · build du 12/12 à 18:22">v0.30.1</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><h1>France Explorer<span class="ver" title="SY Culture 0.31.0 · build du 12/12 à 18:33">v0.31.0</span></h1></div>
   <div class="top-right">
     <button class="link" id="reload" type="button" title="Supprimer les frontières enregistrées et les télécharger à nouveau">Recharger les frontières</button>
     <div class="modes" role="tablist" aria-label="Mode">
@@ -2885,6 +2885,9 @@ const QUIZ = (() => {
   .stage.lrn .lr-nav.col{grid-template-columns:1fr 1fr}
   .stage.lrn .lr-nav .btn,.stage.lrn .lr-nav .link{min-height:42px;padding:8px !important;font-size:14px !important}
   .stage.lrn .lr-end p.muted{display:none}
+  .stage.lrn .u-fun{display:none}.stage.lrn .facts dt:nth-of-type(n+5),.stage.lrn .facts dd:nth-of-type(n+5){display:none}
+  .stage.lrn .u-text{font-size:13.5px;margin-top:6px;line-height:1.4}.stage.lrn .card-head .orb{width:30px;height:30px}
+  .stage.lrn .lr-dots button{width:32px;height:32px}
   .stage.qzon .sheet-handle,.stage.qzon .qz-cat,.stage.qzon .qz-hint{display:none !important}
   .stage.qzon #quiz{padding:8px 12px calc(8px + env(safe-area-inset-bottom)) !important;gap:6px !important}
   .stage.qzon #qz-play:has(.qz-hint) .qz-prompt{display:none}
@@ -2905,8 +2908,8 @@ const QUIZ = (() => {
 <script>(function(){
   var u=location.protocol; if(u==='file:' && !/[?&]tabs=1/.test(location.search)) return;
   var p=location.pathname, sv=/\/svenska\/?(index\.html)?$/.test(p), base=sv?'../':'';
-  var cur=sv?'sv':/france\.html$/.test(p)?'fr':/world\.html$/.test(p)?'wo':'cu';
-  var T=[['cu','📚','Culture générale',base+'index.html'],['fr','🗺️','Carte de France',base+'france.html'],['wo','🌍','Carte du monde',base+'world.html'],['sv','🇸🇪','Svenska',sv?'./':'svenska/']];
+  var cur=sv?'sv':/france\.html$/.test(p)?'fr':/world\.html$/.test(p)?'wo':/univers\.html$/.test(p)?'un':'cu';
+  var T=[['cu','📚','Culture générale',base+'index.html'],['fr','🗺️','Carte de France',base+'france.html'],['wo','🌍','Carte du monde',base+'world.html'],['un','🪐','Univers',base+'univers.html'],['sv','🇸🇪','Svenska',sv?'./':'svenska/']];
   var brand=document.querySelector('.brand')||document.querySelector('header h1'); if(!brand) return;
   var mq=matchMedia('(max-width:900px)'), H=document.documentElement;
   var m=document.createElement('nav'); m.className='sy-sw'; m.setAttribute('aria-label','Applications');

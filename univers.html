@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Univers</title>
+<style>:root {
+  --band: #0e6a7a;
+  --sea: #d7e4ec;
+  --land: #ebede7;
+  --ink: #16222e;
+  --muted: #5a6876;
+  --line: #d2dae0;
+  --panel: #fbfbf9;
+  --card: #ffffff;
+  --plate: #0b3f94;
+  --signal: #f2b705;
+  --ok: #1e8a4c;
+  --bad: #c43a2f;
+  --river: #1f6fb4;
+  --font: Bahnschrift, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; display: grid; grid-template-rows: auto 1fr; overflow: hidden;
+  font: 14px/1.45 var(--font); color: var(--ink); background: var(--panel);
+}
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--plate); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; height: 52px; border-bottom: 1px solid var(--line); background: var(--card); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--plate); color: #fff; font-weight: 700; font-size: 15px; }
+.brand h1 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: .005em; }
+.top-right { display: flex; align-items: center; gap: 14px; }
+.modes { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.modes button { border: 0; background: transparent; padding: 7px 18px; font-weight: 600; }
+.modes button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.link { background: none; border: 0; padding: 0; color: var(--plate); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ----------------------------------------------------------------- stage */
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: 0; }
+.mapwrap { position: relative; overflow: hidden; background: var(--sea); min-height: 0; }
+svg.map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.mapwrap.panning svg.map { cursor: grabbing; }
+
+/* map shapes */
+.map .dept, .inset-svg .dept { fill: var(--c, var(--land)); stroke: #fff; stroke-width: .8px; cursor: pointer; fill-rule: evenodd; }
+.mapwrap:not(.l-fill) .dept { fill: var(--land); }
+body[data-mode="explore"] .mapwrap.l-deptLines .map .dept:hover { filter: brightness(.92); }
+.map .dept.rh { filter: brightness(.9); }
+.map .region-line.hot { stroke: #111c26; stroke-width: 3px; }
+.map .region-line.hot-sel, .map .region-line.hot-target { stroke: #111c26; stroke-width: 3px; }
+.map .region-line.hot-ok { stroke: var(--ok); stroke-width: 3.5px; }
+.map .region-line.hot-bad { stroke: var(--bad); stroke-width: 3.5px; }
+.mapwrap:not(.l-deptLines) .map .dept { stroke: none; }
+.map .neigh-land { fill: var(--land); }
+.map .neigh-border { fill: none; stroke: #b9c3c6; stroke-width: 1px; stroke-dasharray: 4 3; }
+.map .cname { fill: #6f7c82; font-style: italic; letter-spacing: .12em; text-transform: uppercase; stroke: rgba(255,255,255,.4); stroke-width: .15em; }
+.g-neigh { pointer-events: none; }
+.map .river.major { stroke-width: 3.4px; }
+.map .region-line { fill: none; stroke: #3b4957; stroke-width: 1.5px; stroke-linejoin: round; pointer-events: none; }
+.map .wine-zone { fill: var(--wc); fill-opacity: .36; stroke: var(--wc); stroke-width: 1.6px; stroke-dasharray: 6 3; vector-effect: non-scaling-stroke; cursor: pointer; }
+.map .wine-zone:hover { fill-opacity: .55; }
+.map .river { fill: none; stroke: var(--river); stroke-width: 1.9px; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.map .river-hit { fill: none; stroke: transparent; stroke-width: 12px; pointer-events: stroke; cursor: pointer; vector-effect: non-scaling-stroke; }
+.map .pref-dot { fill: #fff; stroke: var(--ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; cursor: pointer; }
+.map .pref-dot.cap { fill: var(--signal); stroke-width: 2px; }
+.map .app-dot { fill: var(--wc); stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; cursor: pointer; }
+
+.map text { pointer-events: none; paint-order: stroke; stroke-linejoin: round; font-family: var(--font); }
+.map .num { fill: #1c2a37; font-weight: 650; stroke: rgba(255,255,255,.7); stroke-width: .24em; }
+.map .pname { fill: #1b2733; stroke: rgba(255,255,255,.85); stroke-width: .28em; }
+.map .pname.cap { font-weight: 700; }
+.map .aname { fill: #4a1527; stroke: rgba(255,255,255,.85); stroke-width: .28em; }
+.map .wname { fill: var(--wc); font-weight: 700; stroke: rgba(255,255,255,.9); stroke-width: .32em; }
+.map .rname { fill: #12456f; font-style: italic; stroke: rgba(255,255,255,.85); stroke-width: .28em; }
+
+/* layer switches */
+.mapwrap:not(.l-regionLines) .g-regionLines,
+.mapwrap:not(.l-nums) .g-nums,
+.mapwrap:not(.l-prefs) .g-prefs,
+.mapwrap:not(.l-prefNames) .g-prefNames,
+.mapwrap:not(.l-rivers) .g-rivers,
+.mapwrap:not(.l-riverNames) .g-riverNames,
+.mapwrap:not(.l-wines) .g-wines,
+.mapwrap:not(.l-wineNames) .g-wineNames,
+.mapwrap:not(.l-apps) .g-apps,
+.mapwrap:not(.l-appNames) .g-appNames { display: none; }
+
+/* highlights */
+.map .hl { fill: none; fill-rule: evenodd; pointer-events: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.map .hl-sel { stroke: var(--ink); stroke-width: 3px; fill: rgba(242,183,5,.30); }
+.map .hl-regsel { stroke: var(--ink); stroke-width: 1.6px; fill: rgba(242,183,5,.26); }
+.map .hl-target { stroke: var(--ink); stroke-width: 3px; fill: rgba(242,183,5,.62); }
+.map .hl-regtarget { stroke: rgba(17,28,38,.35); stroke-width: 1px; fill: rgba(242,183,5,.55); }
+.map .hl-regok { stroke: rgba(30,138,76,.5); stroke-width: 1px; fill: rgba(30,138,76,.40); }
+.map .hl-regbad { stroke: rgba(196,58,47,.5); stroke-width: 1px; fill: rgba(196,58,47,.38); }
+.mapwrap:not(.l-deptLines) .hl-regsel { stroke: none; }
+.map .hl-dot.hl-reticle { fill: rgba(217,72,15,.18); stroke: #d9480f; stroke-width: 3px; stroke-dasharray: 5 3; }
+.map .hl-ok { stroke: var(--ok); stroke-width: 3.5px; fill: rgba(30,138,76,.38); }
+.map .hl-bad { stroke: var(--bad); stroke-width: 3.5px; fill: rgba(196,58,47,.36); }
+.map .hl-river { fill: none; stroke-width: 8px; }
+.map .hl-river.hl-sel, .map .hl-river.hl-target { stroke: rgba(242,183,5,.7); }
+.map .hl-river.hl-ok { stroke: rgba(30,138,76,.7); }
+.map .hl-river.hl-bad { stroke: rgba(196,58,47,.7); }
+.map .hl-dot.hl-sel { fill: none; stroke-width: 2.5px; }
+.map .hl-dot.hl-target { stroke-width: 2.5px; }
+
+/* overlays on the map */
+.toolbar { position: absolute; top: 12px; left: 12px; right: 64px; display: flex; flex-wrap: wrap; gap: 6px; }
+.toolbar button { border: 1px solid rgba(22,34,46,.25); background: rgba(255,255,255,.93); border-radius: 6px; padding: 6px 12px; font-weight: 600; }
+.toolbar button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.zoombtns { position: absolute; right: 12px; top: 12px; display: grid; gap: 4px; }
+.zoombtns button { width: 38px; height: 38px; border: 1px solid rgba(22,34,46,.25); background: rgba(255,255,255,.95); border-radius: 6px; font-size: 20px; line-height: 1; }
+.zoombtns button:hover, .toolbar button:not([aria-pressed="true"]):hover { background: #fff; }
+.toolbar button[aria-pressed="true"]:hover { background: #24313d; }
+.zoombtns button#zhome { font-size: 13px; font-weight: 700; }
+.insets { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; max-width: calc(100% - 24px); flex-wrap: wrap; }
+body[data-mode="quiz"] .insets { display: none; }
+.inset-tile { width: 92px; background: rgba(255,255,255,.82); border: 1px solid rgba(22,34,46,.2); border-radius: 6px; padding: 4px; }
+.inset-svg { width: 100%; height: 56px; display: block; }
+.inset-svg .dept:hover { filter: brightness(.92); }
+.inset-svg .dept.hl-sel, .inset-svg .dept.hl-target { stroke: var(--ink); stroke-width: 2.5px; }
+.inset-svg .dept.hl-ok { stroke: var(--ok); stroke-width: 3px; }
+.inset-svg .dept.hl-bad { stroke: var(--bad); stroke-width: 3px; }
+.inset-cap { font-size: 10.5px; line-height: 1.2; color: var(--ink); text-align: center; }
+.inset-num { font-weight: 700; }
+.tip { position: absolute; z-index: 5; pointer-events: none; background: var(--ink); color: #fff; border-radius: 6px; padding: 5px 9px; font-size: 13px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.tip .dim { opacity: .75; font-size: 12px; margin-top: 1px; }
+
+.banner { position: absolute; z-index: 6; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(540px, calc(100% - 32px)); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: 0 10px 40px rgba(22,34,46,.22); }
+.banner h3 { margin: 0 0 8px; font-size: 18px; }
+.banner p { margin: 0 0 10px; }
+.banner code { font-size: 12.5px; background: #eef1f4; padding: 1px 5px; border-radius: 4px; }
+.banner.busy { top: 16px; transform: translateX(-50%); width: auto; padding: 8px 16px; border-radius: 999px; }
+.banner.busy p { margin: 0; }
+.banner-actions { display: flex; gap: 8px; margin: 14px 0 6px; }
+.banner pre { white-space: pre-wrap; word-break: break-all; font-size: 11px; max-height: 120px; overflow: auto; background: #f3f5f7; padding: 8px; border-radius: 6px; }
+.bad-note { color: var(--bad); font-size: 13px; }
+.banner-inline { background: #fff4d6; border: 1px solid #ecd48a; border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; }
+
+/* ------------------------------------------------------------------ panel */
+.panel { border-left: 1px solid var(--line); background: var(--panel); min-height: 0; display: flex; flex-direction: column; }
+#explore, #quiz { display: flex; flex-direction: column; min-height: 0; flex: 1; padding: 14px 16px 10px; gap: 12px; }
+#quiz { overflow-y: auto; }
+.search input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font: inherit; }
+.search input:focus { border-color: var(--plate); outline: 2px solid rgba(11,63,148,.2); }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.card.intro-card { background: transparent; border-style: dashed; }
+.card h2, .intro h2 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 650; }
+.card .sub { margin: 2px 0 0; color: var(--muted); }
+.card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.intro p { margin: 6px 0 0; color: var(--muted); }
+.facts { display: grid; grid-template-columns: 124px 1fr; gap: 5px 10px; margin: 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.note { margin: 10px 0 0; color: var(--muted); }
+.tag { display: inline-block; font-size: 12px; padding: 0 6px; border-radius: 4px; background: #fdf1c4; border: 1px solid #ecd48a; }
+.swatch { width: 26px; height: 26px; border-radius: 6px; flex: none; border: 1px solid rgba(0,0,0,.12); }
+.swatch.sm { width: 14px; height: 14px; border-radius: 4px; }
+.swatch.river-sw { background: linear-gradient(135deg, #fff 0 38%, var(--river) 38% 62%, #fff 62%); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chip-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 4px 8px; }
+.chip-btn:hover { border-color: var(--plate); }
+.chip-btn.plain { border: 0; padding: 0; background: none; color: var(--plate); text-decoration: underline; text-underline-offset: 2px; }
+.chip-btn.static { background: #f4f5f6; }
+
+/* département number, styled like the strip on a French licence plate */
+.plate { display: inline-flex; align-items: stretch; border: 2px solid #111; border-radius: 6px; overflow: hidden; background: #fff; line-height: 1; font-family: var(--font); flex: none; }
+.plate-eu { background: var(--plate); color: #fff; font-size: 10px; font-weight: 700; padding: 0 5px 3px; display: flex; align-items: flex-end; }
+.plate-n { font-weight: 700; font-size: 26px; padding: 4px 10px; min-width: 2.1ch; text-align: center; color: #111; letter-spacing: .02em; }
+.plate.sm { border-width: 1.5px; border-radius: 4px; }
+.plate.sm .plate-eu { font-size: 7px; padding: 0 3px 2px; }
+.plate.sm .plate-n { font-size: 14px; padding: 2px 6px; min-width: 2.4ch; }
+
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); }
+.tabs button { border: 0; background: none; padding: 7px 10px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; font-weight: 600; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--plate); }
+.list { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -6px; padding: 0 6px; }
+.li { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #ecf0f2; padding: 7px 8px; }
+.li:hover { background: #f1f4f6; }
+.li.on { background: #e8eff8; box-shadow: inset 3px 0 0 var(--plate); }
+.li-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.li-sub { color: var(--muted); font-size: 13px; text-align: right; }
+.kind { font-size: 12px; color: var(--muted); min-width: 84px; }
+.empty { color: var(--muted); padding: 12px 4px; }
+.credit { margin: 0; font-size: 12px; color: var(--muted); }
+
+/* ------------------------------------------------------------------- quiz */
+#quiz h3 { margin: 14px 0 6px; font-size: 14px; font-weight: 650; }
+.qz-opts { display: grid; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.qz-opts .lbl { display: block; color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: #fff; }
+.seg button { border: 0; background: none; padding: 5px 14px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.chk { display: flex; gap: 8px; align-items: center; }
+.qz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.qz-card { position: relative; display: grid; align-content: start; gap: 3px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 11px; }
+.qz-card:hover:not(:disabled) { border-color: var(--plate); }
+.qz-card:disabled { opacity: .5; cursor: not-allowed; }
+.qz-card b { font-weight: 650; }
+.qz-card span { color: var(--muted); font-size: 12.5px; line-height: 1.3; }
+.qz-card small { color: var(--muted); font-size: 12px; }
+.mastery { display: block; height: 4px; border-radius: 2px; background: #e6eaed; overflow: hidden; margin-top: 4px; }
+.mastery i { display: block; height: 100%; background: var(--ok); }
+.qz-foot { color: var(--muted); font-size: 12.5px; margin: 14px 0 0; }
+
+#qz-play, #qz-end { display: flex; flex-direction: column; gap: 12px; }
+.qz-head { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+.qz-bar { height: 4px; background: #e6eaed; border-radius: 2px; overflow: hidden; }
+.qz-bar i { display: block; height: 100%; background: var(--plate); transition: width .25s; }
+.qz-prompt { font-size: 19px; line-height: 1.5; margin: 6px 0 2px; }
+.qz-prompt .plate { vertical-align: middle; margin: 0 2px; }
+.qz-prompt b { font-weight: 700; }
+.qz-hint { color: var(--muted); margin: 0; }
+.qz-answers { display: grid; gap: 8px; }
+.qz-choice { display: flex; align-items: center; gap: 12px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+.qz-choice:hover:not(:disabled) { border-color: var(--plate); background: #f5f8fc; }
+.qz-choice kbd { font: 600 12px var(--font); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; background: #f4f6f8; }
+.qz-choice.correct { background: #e5f4ea; border-color: var(--ok); }
+.qz-choice.wrong { background: #fbe8e6; border-color: var(--bad); }
+.qz-choice:disabled { cursor: default; color: var(--ink); }
+.qz-form { display: flex; gap: 8px; }
+.qz-form input { flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 15px; }
+.qz-form input.correct { border-color: var(--ok); background: #e5f4ea; }
+.qz-form input.wrong { border-color: var(--bad); background: #fbe8e6; }
+.qz-feedback { min-height: 64px; }
+.fb { margin: 0 0 6px; font-weight: 650; }
+.fb.ok { color: var(--ok); }
+.fb.bad { color: var(--bad); font-weight: 500; }
+.fb.bad b { font-weight: 700; }
+.fact { margin: 0; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.qz-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 16px; font-weight: 600; }
+.btn:hover:not(:disabled) { border-color: var(--plate); }
+.btn.primary { background: var(--plate); border-color: var(--plate); color: #fff; }
+.btn.primary:hover:not(:disabled) { background: #08306f; }
+.btn.ghost { border-color: transparent; background: none; color: var(--muted); }
+.btn:disabled { opacity: .45; cursor: default; }
+#qz-end h2 { margin: 0; font-size: 22px; }
+.big { font-size: 56px; font-weight: 700; line-height: 1; margin: 0; }
+.big span { font-size: 20px; font-weight: 500; color: var(--muted); }
+.qz-sum { margin: 0; color: var(--muted); }
+.missed { margin: 0; padding-left: 18px; columns: 2; }
+
+/* ---------------------------------------------------------------- small */
+@media (max-width: 900px) {
+  body { overflow: auto; }
+  .stage { grid-template-columns: 1fr; grid-template-rows: 62vh auto; }
+  .panel { border-left: 0; border-top: 1px solid var(--line); }
+  .list { max-height: 50vh; }
+}
+@media (prefers-reduced-motion: reduce) { .qz-bar i { transition: none; } }
+
+.grapes { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.grape { color: var(--plate, inherit); text-decoration: underline; text-underline-offset: 2px; }
+.grape:hover { text-decoration-thickness: 2px; }
+.sub-h { font-size: 13px; margin: 14px 0 0; color: var(--muted); font-weight: 600; }
+.chips.tight { margin-top: 6px; }
+
+/* quiz : catégories bien visibles */
+.qz-group { margin-top: 18px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--g) 30%, #fff); background: color-mix(in srgb, var(--g) 6%, #fff); overflow: hidden; }
+.qz-ghead { display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: var(--g); color: #fff; }
+.qz-ghead h3 { margin: 0; font-size: 17px; letter-spacing: .01em; color: #fff; }
+.qz-ghead small { display: block; opacity: .85; font-size: 12.5px; }
+.qz-gicon { font-size: 24px; line-height: 1; }
+.qz-gcount { margin-left: auto; font-size: 12px; background: rgba(255,255,255,.2); border-radius: 999px; padding: 2px 10px; }
+.qz-group .qz-grid { padding: 10px; }
+.qz-group .qz-card { border-left: 4px solid var(--g); }
+.qz-group .qz-card:hover:not(:disabled) { border-color: var(--g); }
+.qz-group .mastery i { background: var(--g); }
+.qz-tag { position: absolute; top: 8px; right: 8px; font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); background: #f1f3f5; border-radius: 4px; padding: 1px 6px; }
+.qz-tag.map { color: #fff; background: var(--g); }
+.qz-card b { padding-right: 52px; }
+.qz-cat { align-self: flex-start; font-size: 13px; font-weight: 600; color: #fff; background: var(--g); border-radius: 999px; padding: 4px 12px; }
+.qz-cat em { font-style: normal; opacity: .85; font-weight: 500; }
+.qz-aside { font-size: 13px; font-weight: 500; color: #d9480f; }
+body[data-mode="quiz"] .map .pref-dot { stroke-width: 12px; stroke: rgba(11,63,148,.22); paint-order: stroke; }
+
+/* ---------- quiz : carte neutre, mises en évidence franches ---------- */
+body[data-mode="quiz"] .map .dept, body[data-mode="quiz"] .paris-svg .dept { fill: #e8e3d8; }
+body[data-mode="quiz"] .map .dept:hover, body[data-mode="quiz"] .paris-svg .dept:hover { fill: #d6cfbf; }
+body[data-mode="quiz"] .map .dept.rh { fill: #d6cfbf; filter: none; }
+body[data-mode="quiz"] .map .region-line { stroke: #6b7782; }
+.map .hl-target { stroke: #111c26; stroke-width: 3px; fill: rgba(255,196,0,.88); }
+.map .hl-regtarget { stroke: rgba(17,28,38,.3); stroke-width: 1px; fill: rgba(255,196,0,.88); }
+.map .hl-ok { stroke: #11603a; stroke-width: 3px; fill: rgba(39,160,95,.85); }
+.map .hl-bad { stroke: #8f1d16; stroke-width: 3px; fill: rgba(214,69,62,.85); }
+.map .hl-regok { stroke: rgba(17,96,58,.4); stroke-width: 1px; fill: rgba(39,160,95,.85); }
+.map .hl-regbad { stroke: rgba(143,29,22,.4); stroke-width: 1px; fill: rgba(214,69,62,.85); }
+.map .hl-river.hl-ok { stroke: rgba(39,160,95,.85); fill: none; }
+.map .hl-river.hl-bad { stroke: rgba(214,69,62,.85); fill: none; }
+.map .hl-river.hl-target, .map .hl-river.hl-sel { stroke: rgba(255,196,0,.9); fill: none; }
+.map .hl-dot.hl-ok { fill: #27a05f; stroke: #fff; stroke-width: 2px; }
+.map .hl-dot.hl-bad { fill: #d6453e; stroke: #fff; stroke-width: 2px; }
+.map .hl-dot.hl-reticle { fill: rgba(214,69,62,.22); stroke: #d6453e; stroke-width: 3px; stroke-dasharray: none; }
+
+/* bandeau de question / résultat au-dessus de la carte */
+.qz-banner { position: absolute; z-index: 4; top: 12px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 150px);
+  background: #111c26; color: #fff; border-radius: 999px; padding: 9px 20px; font-size: 17px; line-height: 1.3; text-align: center;
+  box-shadow: 0 6px 20px rgba(17,28,38,.25); pointer-events: none; }
+.qz-banner b { color: #ffd23f; }
+.qz-banner .plate { vertical-align: middle; }
+.qz-banner.ok { background: #1d7f4b; } .qz-banner.ok b { color: #fff; }
+.qz-banner.bad { background: #b8352e; } .qz-banner.bad b { color: #fff; }
+.qz-banner .mark { font-weight: 800; margin-right: 4px; }
+body[data-mode="explore"] .qz-banner { display: none; }
+
+/* Paris et petite couronne, agrandis */
+.paris-tile { position: absolute; z-index: 3; left: 12px; top: 60px; width: 132px; background: rgba(255,255,255,.9); border: 1px solid rgba(22,34,46,.2); border-radius: 8px; padding: 6px 6px 4px; box-shadow: 0 2px 10px rgba(17,28,38,.12); }
+.paris-svg { display: block; width: 100%; height: 100px; }
+.paris-svg .dept { fill: var(--c); stroke: #fff; stroke-width: 1.5px; cursor: pointer; }
+.paris-svg .dept:hover { filter: brightness(.92); }
+.paris-svg .dept.rh { filter: brightness(.9); }
+.paris-svg .pnum { font-weight: 700; font-family: var(--font); fill: #111c26; pointer-events: none; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: .25px; }
+.paris-svg .dept.hl-sel, .paris-svg .dept.hl-target, .paris-svg .dept.hl-regsel, .paris-svg .dept.hl-regtarget { fill: rgba(255,196,0,.9); }
+.paris-svg .dept.hl-ok, .paris-svg .dept.hl-regok { fill: #27a05f; }
+.paris-svg .dept.hl-bad, .paris-svg .dept.hl-regbad { fill: #d6453e; }
+.paris-cap { font-size: 11.5px; color: #4a5a68; text-align: center; margin-top: 2px; }
+.mapwrap:not(.l-paris) .paris-tile { display: none; }
+body[data-mode="quiz"] .paris-svg .pnum { display: none; }
+
+/* vignobles dessinés par départements */
+.map .wine-zone.from-depts { stroke: none; }
+.map .wine-line { fill: none; stroke: var(--wc); stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.mapwrap:not(.l-wines) .wine-line { display: none; }
+body[data-mode="quiz"] .paris-tile { top: 12px; }
+.map .hl.hl-fillonly { stroke: none; }
+.map .hl-wine-line { fill: none; }
+
+/* ======================= Carte du monde ======================= */
+.map .sea { fill: var(--sea); }
+.map .grat { fill: none; stroke: rgba(255,255,255,.55); stroke-width: .6px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.map .country { fill: #e6e2d6; stroke: none; cursor: pointer; }
+.mapwrap.l-cont .map .country { fill: var(--c); }
+.map .country.terr { fill: #ece9e0; }
+.mapwrap.l-cont .map .country.terr { fill: color-mix(in srgb, var(--c) 45%, #f1efe8); }
+body[data-mode="explore"] .map .country:hover, body[data-mode="quiz"] .map .country:hover { filter: brightness(.9); }
+.map .country.hot, .map .tiny.hot { filter: brightness(.86); }
+.map .border { fill: none; stroke: #ffffff; stroke-width: .9px; stroke-linejoin: round; pointer-events: none; }
+.mapwrap:not(.l-borders) .g-borders { display: none; }
+.mapwrap.l-borders:not(.l-cont) .map .border { stroke: #9aa3a3; stroke-width: .7px; }
+.map .lake { fill: var(--sea); stroke: none; pointer-events: none; }
+.map .tiny { fill: var(--c, #cfd6cc); stroke: #33414d; stroke-width: 1px; cursor: pointer; }
+.mapwrap:not(.l-cont) .map .tiny { fill: #e6e2d6; }
+.map .tiny.terr { stroke: #8b97a1; }
+.map .cap { fill: #fff; stroke: #16222e; stroke-width: 1.4px; cursor: pointer; }
+.mapwrap:not(.l-caps) .g-caps, .mapwrap:not(.l-capNames) .g-capNames, .mapwrap:not(.l-names) .g-names,
+.mapwrap:not(.l-rivers) .g-rivers, .mapwrap:not(.l-riverNames) .g-riverNames { display: none; }
+.map .river { fill: none; stroke: var(--river); stroke-width: 1.7px; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.map .river-hit { fill: none; stroke: transparent; stroke-width: 12px; pointer-events: stroke; cursor: pointer; }
+.map .cname { fill: #2d3a46; font-weight: 600; paint-order: stroke; stroke: rgba(255,255,255,.75); stroke-width: .28em; stroke-linejoin: round; pointer-events: none; font-family: var(--font); }
+.map .capname { fill: #16222e; font-weight: 500; font-style: italic; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: .3em; pointer-events: none; font-family: var(--font); }
+.map .rname { fill: var(--river); font-style: italic; font-weight: 600; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: .3em; pointer-events: none; font-family: var(--font); }
+body[data-mode="quiz"] .map .country { fill: #e8e3d8; }
+body[data-mode="quiz"] .mapwrap.l-cont .map .country { fill: var(--c); }
+body[data-mode="quiz"] .map .country.terr { fill: #f0ede5; }
+body[data-mode="quiz"] .map .country:hover { filter: brightness(.88); }
+body[data-mode="quiz"] .map .cap { stroke-width: 10px; stroke: rgba(11,63,148,.22); paint-order: stroke; fill: #16222e; }
+/* mises en évidence */
+.map .hl-ring { fill: none; stroke-width: 2.5px; }
+.map .hl-ring.hl-sel, .map .hl-ring.hl-target { stroke: #111c26; }
+.map .hl-ring.hl-ok { stroke: #11603a; fill: none; }
+.map .hl-ring.hl-bad { stroke: #8f1d16; fill: none; }
+.map .hl-csel { stroke: rgba(17,28,38,.35); stroke-width: 1px; fill: rgba(242,183,5,.35); }
+.map .hl-ctarget { stroke: rgba(17,28,38,.3); stroke-width: 1px; fill: rgba(255,196,0,.88); }
+.map .hl-cok { stroke: rgba(17,96,58,.35); stroke-width: 1px; fill: rgba(39,160,95,.85); }
+.map .hl-cbad { stroke: rgba(143,29,22,.35); stroke-width: 1px; fill: rgba(214,69,62,.85); }
+.map .hl-sel { stroke: #111c26; stroke-width: 2.5px; fill: rgba(242,183,5,.55); }
+/* panneau */
+.flag { width: 64px; height: auto; border-radius: 4px; border: 1px solid rgba(0,0,0,.15); flex: none; }
+.flag-sm { width: 22px; height: auto; border-radius: 2px; border: 1px solid rgba(0,0,0,.12); margin-right: 2px; }
+.li-main { display: inline-flex; align-items: center; gap: 8px; }
+.muted { color: var(--muted); }
+.listfilter { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 2px; }
+.listfilter button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; }
+.listfilter button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.qz-flagwrap { display: block; margin-bottom: 8px; }
+.qz-flag { height: 84px; width: auto; border-radius: 6px; border: 1px solid rgba(0,0,0,.15); box-shadow: 0 2px 8px rgba(0,0,0,.08); vertical-align: middle; }
+.qz-flag.sm { height: 46px; }
+.qz-answers.flags { grid-template-columns: 1fr 1fr; }
+.qz-answers.flags .qz-choice { justify-content: center; }
+.qz-banner .qz-flagwrap { display: inline; margin: 0 8px 0 0; }
+.qz-banner .qz-flag { height: 30px; }
+.qz-opts .seg { flex-wrap: wrap; }
+
+/* fleuve mis en évidence : liseré sombre + trait vif, lisible sur toutes les couleurs */
+.map .hl-river-case { fill: none; stroke: #111c26; stroke-width: 8px; stroke-linecap: round; stroke-linejoin: round; }
+.map .hl.hl-river { fill: none; stroke-width: 4px; stroke-linecap: round; stroke-linejoin: round; }
+.map .hl-river.hl-sel, .map .hl-river.hl-target { stroke: #ffd23f; }
+.map .hl-river.hl-ok { stroke: #3ddc84; }
+.map .hl-river.hl-bad { stroke: #ff6b5e; }
+/* les petits pays (ronds) suivent les calques Continents / Frontières : tout désactivé = plus de points */
+.mapwrap:not(.l-cont):not(.l-borders) .g-tinies { display: none; }
+
+/* ---------------------------------------------------------------- en-tête en bandeau (même style que SY Svenska) */
+.top { background: var(--band); color: #fff; border-bottom: 0; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+.brand h1 { color: #fff; }
+.brand-mark { background: #fff; color: var(--band); }
+.modes { display: flex; gap: 4px; background: none; border: 0; border-radius: 0; padding: 0; overflow: visible; }
+.modes button { background: none; border: 0; color: rgba(255,255,255,.82); padding: 7px 14px; border-radius: 8px; font-weight: 600; box-shadow: none; }
+.modes button:hover { background: rgba(255,255,255,.14); color: #fff; }
+.modes button[aria-selected="true"] { background: #fff; color: var(--band); box-shadow: none; }
+.modes button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.top { position: sticky; top: 0; z-index: 10; }
+.top #reload { color: rgba(255,255,255,.85); }
+.top #reload:hover { color: #fff; }
+
+/* numéro de version (lu dans __init__.py au build) */
+.ver { display: inline-block; margin-left: 7px; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.18); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: middle; white-space: nowrap; }
+
+/* nom de ce qui a été touché par erreur */
+.qz-banner.bad b.was { background: #fff; color: #b8352e !important; padding: 1px 7px; border-radius: 6px; }
+.qz-feedback .was-t { color: #b8352e; }
+
+/* ---------------------------------------------------------------- Univers */
+:root { --plate: #3b3f9e; --band: #1c1f4a; }
+.brand-mark { background: #ffd24a; color: #1c1f4a; }
+.ver { margin-left: 8px; font-size: 11px; font-weight: 600; color: var(--muted); background: #eef0f6; border-radius: 6px; padding: 2px 6px; vertical-align: middle; }
+.mapwrap.space { background: radial-gradient(ellipse at 50% 50%, #141a3a 0%, #070a1a 70%); }
+.mapwrap.space svg.map { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; display: block; }
+.space .orbit { fill: none; stroke: rgba(170,190,255,.22); }
+.space .orbit.dwarf { stroke-dasharray: 6 6; stroke: rgba(170,190,255,.15); }
+.space .belt .dots { fill: none; stroke: #9a907e; stroke-linecap: round; opacity: .6; }
+.space .belt[data-id="kuiper"] .dots { stroke: #8596b8; opacity: .45; }
+.space .belt .belt-hit { fill: none; stroke: transparent; pointer-events: stroke; cursor: pointer; }
+.space .belt.on .dots { opacity: 1; }
+.space .body { cursor: pointer; }
+.space .body .hit { fill: transparent; }
+.space .rings { fill: none; stroke: #d8c08a; stroke-width: 3.2; opacity: .85; }
+.space .rings.front { stroke-width: 3.2; }
+.space .name { fill: #e8ecff; font-weight: 600; paint-order: stroke; stroke: rgba(7,10,26,.85); stroke-width: .25em; pointer-events: none; }
+.space .name.star { fill: #ffd98a; }
+.space .name.moon, .space .name.dwarf { fill: #b9c3e6; font-weight: 500; }
+.space .gu-names .name.moon { display: none; }
+.space .gu-names.moonnames .name.moon { display: block; }
+.space.no-orbits .gu-orbits, .space.no-names .gu-names, .space.no-moons .gu-moons { display: none; }
+.space .sel-ring { fill: none; stroke: #ffd24a; }
+.scale-note { position: absolute; left: 12px; bottom: 8px; margin: 0; max-width: 60%; font-size: 11.5px; color: rgba(220,228,255,.55); pointer-events: none; }
+.orb { width: 22px; height: 22px; border-radius: 50%; flex: none; background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.7), var(--c) 45%, color-mix(in srgb, var(--c) 70%, #000)); box-shadow: 0 0 0 1px rgba(0,0,0,.12); display: inline-block; }
+.card-head .orb { width: 38px; height: 38px; }
+.li .orb, .chip-btn .orb { width: 16px; height: 16px; }
+.u-text { margin: 10px 0 0; line-height: 1.5; }
+.u-fun { margin: 10px 0 0; padding: 9px 11px; background: #fff6dd; border: 1px solid #f1dc9a; border-radius: 8px; line-height: 1.45; }
+.facts { grid-template-columns: 132px 1fr; }
+/* Apprendre */
+#learn { display: flex; flex-direction: column; min-height: 0; flex: 1; padding: 14px 16px 10px; gap: 12px; overflow-y: auto; }
+.lr-intro h2 { margin: 0 0 6px; font-size: 20px; }
+.lr-intro p { margin: 0 0 8px; color: var(--muted); }
+.lr-bar { height: 6px; background: #e6e9f0; border-radius: 99px; overflow: hidden; }
+.lr-bar i { display: block; height: 100%; background: var(--plate); }
+.muted { color: var(--muted); }
+.lr-steps { display: grid; gap: 8px; }
+.lr-step { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.lr-step:hover { border-color: var(--plate); }
+.lr-step.done { border-color: var(--ok); background: #f1faf4; }
+.lr-no { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #e9eaf6; color: var(--plate); font-weight: 700; flex: none; }
+.lr-step.done .lr-no { background: var(--ok); color: #fff; }
+.lr-st { flex: 1; min-width: 0; } .lr-st b { display: block; } .lr-st small { color: var(--muted); }
+.lr-go { color: var(--muted); font-size: 20px; }
+.lr-top { display: flex; align-items: center; gap: 10px; }
+.lr-ttl { font-weight: 650; }
+.lr-note { margin: 0; color: var(--muted); }
+.lr-dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.lr-dots button { width: 36px; height: 36px; border-radius: 50%; border: 2px solid transparent; background: #fff; display: grid; place-items: center; padding: 0; }
+.lr-dots button.cur { border-color: var(--plate); }
+.lr-dots button.ok::after { content: '✓'; position: absolute; transform: translate(12px, 12px); font-size: 11px; color: var(--ok); font-weight: 800; }
+.lr-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 9px 14px; font-weight: 600; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.primary { background: var(--plate); border-color: var(--plate); color: #fff; }
+.btn.ok { background: #e8f6ee; border-color: var(--ok); color: var(--ok); }
+@media (max-width: 700px) { .scale-note { display: none; } .lr-nav { display: grid !important; grid-template-columns: 1fr 1.3fr 1fr !important; } }
+</style>
+</head>
+<body data-mode="explore">
+<header class="top">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">U</span><h1>Univers<span class="ver" title="SY Culture 0.31.0 · build du 12/12 à 18:33">v0.31.0</span></h1></div>
+  <div class="top-right">
+    <div class="modes" role="tablist" aria-label="Mode">
+      <button role="tab" id="tab-explore" aria-selected="true" type="button">Explorer</button>
+      <button role="tab" id="tab-learn" aria-selected="false" type="button">Apprendre</button>
+    </div>
+  </div>
+</header>
+<main class="stage">
+  <section class="mapwrap space" id="mapwrap" aria-label="Système solaire">
+    <div class="toolbar" id="chips" role="group" aria-label="Affichage">
+      <button type="button" data-chip="orbits" aria-pressed="true">Orbites</button>
+      <button type="button" data-chip="names" aria-pressed="true">Noms</button>
+      <button type="button" data-chip="moons" aria-pressed="true">Lunes</button>
+      <button type="button" data-chip="anim" aria-pressed="true">Mouvement</button>
+    </div>
+    <div class="zoombtns">
+      <button type="button" id="zin" aria-label="Zoom avant">+</button>
+      <button type="button" id="zout" aria-label="Zoom arrière">−</button>
+      <button type="button" id="zhome" aria-label="Voir tout le système solaire">Tout</button>
+    </div>
+    <svg class="map" id="sky" role="img" aria-label="Le Soleil et les planètes"></svg>
+    <p class="scale-note">Distances et tailles ne sont pas à l'échelle : sinon le Soleil serait un point et Neptune hors de l'écran.</p>
+  </section>
+  <aside class="panel" id="panel">
+    <div id="explore">
+      <label class="search"><span class="sr">Rechercher</span>
+        <input id="q" type="search" placeholder="Rechercher : Mars, Titan, Pluton…" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="card" id="card"></div>
+      <div class="tabs" id="listtabs" role="tablist" aria-label="Parcourir">
+        <button type="button" role="tab" data-tab="planet" aria-selected="true">Planètes</button>
+        <button type="button" role="tab" data-tab="moon" aria-selected="false">Lunes</button>
+        <button type="button" role="tab" data-tab="other" aria-selected="false">Soleil et ceintures</button>
+      </div>
+      <div class="list" id="list"></div>
+      <p class="credit">Valeurs arrondies d'après la NASA, l'ESA et l'IMCCE. Schéma dessiné dans l'app, pas à l'échelle.</p>
+    </div>
+    <div id="learn" hidden></div>
+  </aside>
+</main>
+<script>/* SY Univers : données du système solaire. Valeurs arrondies (sources : NASA, ESA, IMCCE). UA = unité astronomique = distance moyenne Terre–Soleil (≈ 149,6 millions de km).
+   kind : star | planet | dwarf | moon | belt. au : distance moyenne au Soleil (planètes) ; per : année en jours terrestres ; d : diamètre en km. */
+const U = {};
+U.bodies = [
+  { id: 'soleil', kind: 'star', name: 'Soleil', sub: 'Notre étoile', color: '#ffb22e', d: 1392700,
+    facts: [['Type', 'Étoile naine jaune'], ['Diamètre', '1,39 million de km (109 Terres)'], ['Masse', '99,86 % de la masse du système solaire'], ['Température', '5 500 °C en surface, 15 millions °C au cœur'], ['Âge', 'environ 4,6 milliards d\'années']],
+    text: 'Le Soleil est une boule de gaz (surtout de l\'hydrogène et de l\'hélium) qui produit son énergie par **fusion nucléaire** en son cœur. Sa lumière met environ **8 minutes et 20 secondes** pour arriver jusqu\'à la Terre.',
+    fun: 'On pourrait faire entrer environ 1,3 million de Terres dans le Soleil.' },
+  { id: 'mercure', kind: 'planet', name: 'Mercure', sub: 'Planète tellurique · la plus proche du Soleil', color: '#9c948c', au: 0.39, per: 88, d: 4879, moons: 0,
+    facts: [['Distance au Soleil', '58 millions de km (0,39 UA)'], ['Diamètre', '4 879 km (0,38 Terre)'], ['Une année', '88 jours'], ['Rotation', '59 jours'], ['Lunes', 'aucune'], ['Température', '−180 °C la nuit, +430 °C le jour']],
+    text: 'La plus **petite** planète et la plus **proche du Soleil**. Presque sans atmosphère, elle ne garde pas la chaleur : ses nuits sont glaciales et ses jours brûlants. Sa surface couverte de cratères ressemble à celle de la Lune.',
+    fun: 'Sur Mercure, une journée complète (du lever au lever du Soleil) dure 176 jours terrestres : plus longtemps que son année de 88 jours.' },
+  { id: 'venus', kind: 'planet', name: 'Vénus', sub: 'Planète tellurique · la plus chaude', color: '#e6c27a', au: 0.72, per: 225, d: 12104, moons: 0,
+    facts: [['Distance au Soleil', '108 millions de km (0,72 UA)'], ['Diamètre', '12 104 km (0,95 Terre)'], ['Une année', '225 jours'], ['Rotation', '243 jours, à l\'envers'], ['Lunes', 'aucune'], ['Température', 'environ 465 °C']],
+    text: 'Presque aussi grande que la Terre, mais couverte d\'une épaisse atmosphère de **gaz carbonique** et de nuages d\'acide : l\'**effet de serre** en fait la planète **la plus chaude**, plus que Mercure. Elle tourne sur elle-même **à l\'envers** des autres planètes.',
+    fun: 'Après la Lune, Vénus est l\'astre le plus brillant du ciel nocturne : on l\'appelle « l\'étoile du Berger », alors que ce n\'est pas une étoile.' },
+  { id: 'terre', kind: 'planet', name: 'Terre', sub: 'Planète tellurique · notre planète', color: '#3a7fd5', au: 1, per: 365.25, d: 12742, moons: 1,
+    facts: [['Distance au Soleil', '150 millions de km (1 UA)'], ['Diamètre', '12 742 km'], ['Une année', '365,25 jours'], ['Rotation', '23 h 56 min'], ['Lunes', '1 (la Lune)'], ['Température moyenne', 'environ 15 °C']],
+    text: 'La seule planète connue qui abrite la **vie**. Elle a de l\'**eau liquide** en surface (environ 71 % de sa surface) et une atmosphère d\'azote et d\'oxygène. Son axe incliné d\'environ **23°** explique les **saisons**.',
+    fun: 'Le quart de jour en plus chaque année (365,25 jours) explique les années bissextiles : on ajoute un 29 février tous les quatre ans.' },
+  { id: 'mars', kind: 'planet', name: 'Mars', sub: 'Planète tellurique · la planète rouge', color: '#c8553a', au: 1.52, per: 687, d: 6779, moons: 2,
+    facts: [['Distance au Soleil', '228 millions de km (1,52 UA)'], ['Diamètre', '6 779 km (0,53 Terre)'], ['Une année', '687 jours'], ['Rotation', '24 h 37 min'], ['Lunes', '2 (Phobos et Déimos)'], ['Température moyenne', 'environ −63 °C']],
+    text: 'Sa couleur rouge vient de l\'**oxyde de fer** (la rouille) de ses roches. Elle abrite **Olympus Mons**, le plus haut volcan connu du système solaire (environ 22 km). Des robots comme **Curiosity** et **Perseverance** l\'explorent.',
+    fun: 'Une journée martienne dure à peine 40 minutes de plus qu\'une journée terrestre.' },
+  { id: 'ceinture', kind: 'belt', name: 'Ceinture d\'astéroïdes', sub: 'Entre Mars et Jupiter', color: '#8b8173', au: 2.7,
+    facts: [['Position', 'entre Mars et Jupiter'], ['Plus gros objet', 'Cérès (environ 940 km), planète naine']],
+    text: 'Des millions de roches de toutes tailles tournent entre Mars et Jupiter. Contrairement aux films, elles sont très espacées : les sondes la traversent sans difficulté.',
+    fun: 'Toute la ceinture réunie pèserait moins que notre Lune.' },
+  { id: 'jupiter', kind: 'planet', name: 'Jupiter', sub: 'Géante gazeuse · la plus grande planète', color: '#d1a374', au: 5.2, per: 4333, d: 139820, moons: 95,
+    facts: [['Distance au Soleil', '778 millions de km (5,2 UA)'], ['Diamètre', '139 820 km (11 Terres)'], ['Une année', '11,9 ans'], ['Rotation', '9 h 56 min (la plus rapide)'], ['Lunes', 'plus de 90 ; les 4 grandes : Io, Europe, Ganymède, Callisto']],
+    text: 'La **plus grande** planète : plus de 1 300 Terres tiendraient à l\'intérieur. C\'est une **géante gazeuse**, surtout faite d\'hydrogène et d\'hélium. Sa **Grande Tache rouge** est une tempête plus grande que la Terre, observée depuis au moins deux siècles.',
+    fun: 'Galilée a découvert ses quatre plus grandes lunes en 1610 : la preuve que tout ne tourne pas autour de la Terre.' },
+  { id: 'saturne', kind: 'planet', name: 'Saturne', sub: 'Géante gazeuse · la planète aux anneaux', color: '#e3c88f', au: 9.54, per: 10759, d: 116460, moons: 274, rings: true,
+    facts: [['Distance au Soleil', '1,43 milliard de km (9,5 UA)'], ['Diamètre', '116 460 km (9 Terres)'], ['Une année', '29,5 ans'], ['Rotation', '10 h 33 min'], ['Lunes', 'plus de 200 (record) ; la plus grande : Titan']],
+    text: 'Célèbre pour ses **anneaux**, faits de milliards de morceaux de **glace** et de roche. Très large, ils ne font que quelques dizaines de mètres d\'épaisseur par endroits. Sa grande lune **Titan** a une atmosphère épaisse et des lacs de méthane.',
+    fun: 'Saturne est si peu dense (moins que l\'eau) qu\'elle flotterait dans une baignoire assez grande.' },
+  { id: 'uranus', kind: 'planet', name: 'Uranus', sub: 'Géante de glaces · la planète couchée', color: '#9fd8df', au: 19.2, per: 30687, d: 50724, moons: 28,
+    facts: [['Distance au Soleil', '2,87 milliards de km (19,2 UA)'], ['Diamètre', '50 724 km (4 Terres)'], ['Une année', '84 ans'], ['Rotation', '17 h 14 min'], ['Lunes', 'près de 30 ; noms tirés de Shakespeare (Titania, Obéron, Miranda…)'], ['Découverte', '1781, par William Herschel']],
+    text: 'Une **géante de glaces** (eau, ammoniac, méthane) à la couleur bleu-vert. Son axe est incliné de **98°** : elle tourne « **couchée** » sur le côté. Première planète découverte au télescope, en **1781**.',
+    fun: 'À cause de son axe couché, chaque pôle d\'Uranus connaît environ 42 ans de jour, puis 42 ans de nuit.' },
+  { id: 'neptune', kind: 'planet', name: 'Neptune', sub: 'Géante de glaces · la plus lointaine', color: '#3f63d6', au: 30.1, per: 60190, d: 49244, moons: 16,
+    facts: [['Distance au Soleil', '4,5 milliards de km (30 UA)'], ['Diamètre', '49 244 km (3,9 Terres)'], ['Une année', '165 ans'], ['Rotation', '16 h 06 min'], ['Lunes', '16 ; la plus grande : Triton'], ['Découverte', '1846, prévue par le calcul (Le Verrier)']],
+    text: 'La planète **la plus éloignée** du Soleil. Ses **vents** sont les plus rapides du système solaire, jusqu\'à environ **2 000 km/h**. Le Français **Urbain Le Verrier** a calculé sa position avant qu\'on l\'observe, en **1846**.',
+    fun: 'Depuis sa découverte en 1846, Neptune n\'a fait qu\'un seul tour complet du Soleil, achevé en 2011.' },
+  { id: 'pluton', kind: 'dwarf', name: 'Pluton', sub: 'Planète naine · ceinture de Kuiper', color: '#c9a98a', au: 39.5, per: 90560, d: 2377, moons: 5,
+    facts: [['Distance au Soleil', '5,9 milliards de km en moyenne (39,5 UA)'], ['Diamètre', '2 377 km (plus petite que la Lune)'], ['Une année', '248 ans'], ['Lunes', '5 ; la plus grande : Charon'], ['Découverte', '1930, par Clyde Tombaugh'], ['Statut', 'planète naine depuis 2006']],
+    text: 'Considérée comme la 9e planète jusqu\'en **2006**, Pluton est depuis classée **planète naine** par l\'Union astronomique internationale. Elle fait partie de la **ceinture de Kuiper**, au-delà de Neptune. La sonde **New Horizons** l\'a survolée en **2015**.',
+    fun: 'New Horizons a photographié sur Pluton une grande plaine glacée en forme de cœur.' },
+  { id: 'kuiper', kind: 'belt', name: 'Ceinture de Kuiper', sub: 'Au-delà de Neptune', color: '#7d8ba3', au: 44,
+    facts: [['Position', 'au-delà de Neptune, entre 30 et 50 UA environ'], ['Habitants', 'Pluton, Éris, Makémaké, Haumea et des milliers de corps glacés']],
+    text: 'Un immense anneau de petits corps **glacés** au-delà de Neptune. C\'est de là que viennent beaucoup de **comètes** à courte période.',
+    fun: 'La planète naine Éris, découverte en 2005 dans cette région, a relancé le débat qui a fait perdre à Pluton son statut de planète.' },
+  /* lunes remarquables */
+  { id: 'lune', kind: 'moon', of: 'terre', name: 'La Lune', sub: 'Satellite de la Terre', color: '#bdbab4', d: 3474,
+    facts: [['Distance à la Terre', '384 400 km'], ['Diamètre', '3 474 km (un quart de la Terre)'], ['Tour de la Terre', '27,3 jours'], ['Premiers pas', '21 juillet 1969 (heure française), Neil Armstrong']],
+    text: 'La Lune montre **toujours la même face** à la Terre : elle tourne sur elle-même en autant de temps qu\'elle tourne autour de nous. Elle provoque les **marées**. **Douze** astronautes y ont marché, entre 1969 et 1972.',
+    fun: 'La Lune s\'éloigne de la Terre d\'environ 3,8 cm par an.' },
+  { id: 'phobos', kind: 'moon', of: 'mars', name: 'Phobos', sub: 'Lune de Mars', color: '#8c7b6b', d: 22,
+    facts: [['Planète', 'Mars'], ['Taille', 'environ 22 km']],
+    text: 'Phobos (« la peur ») et Déimos (« la terreur ») sont deux petites lunes de forme irrégulière, peut-être des astéroïdes capturés. Phobos tourne si près de Mars qu\'elle en fait le tour trois fois par jour martien.',
+    fun: 'Phobos se rapproche lentement de Mars : dans des dizaines de millions d\'années, elle se brisera ou s\'écrasera.' },
+  { id: 'io', kind: 'moon', of: 'jupiter', name: 'Io', sub: 'Lune de Jupiter', color: '#e8d25a', d: 3643,
+    facts: [['Planète', 'Jupiter'], ['Diamètre', '3 643 km'], ['Particularité', 'l\'astre le plus volcanique connu']],
+    text: 'Étirée par l\'attraction de Jupiter, Io est l\'astre le plus **volcanique** du système solaire, avec des centaines de volcans actifs.',
+    fun: 'Certains panaches volcaniques d\'Io montent à plus de 300 km de haut.' },
+  { id: 'europe', kind: 'moon', of: 'jupiter', name: 'Europe', sub: 'Lune de Jupiter', color: '#d9cbb0', d: 3122,
+    facts: [['Planète', 'Jupiter'], ['Diamètre', '3 122 km'], ['Particularité', 'un océan d\'eau liquide sous la glace']],
+    text: 'Sous sa croûte de **glace** se cache probablement un **océan d\'eau salée** plus vaste que tous ceux de la Terre : un des endroits où l\'on cherche des traces de vie.',
+    fun: 'La sonde Europa Clipper, lancée en 2024, doit l\'étudier à partir de 2030.' },
+  { id: 'ganymede', kind: 'moon', of: 'jupiter', name: 'Ganymède', sub: 'Lune de Jupiter', color: '#a59a8c', d: 5268,
+    facts: [['Planète', 'Jupiter'], ['Diamètre', '5 268 km'], ['Particularité', 'la plus grande lune du système solaire']],
+    text: 'La **plus grande lune** du système solaire : elle est même plus grande que la planète Mercure. C\'est la seule lune connue qui possède son propre champ magnétique.',
+    fun: 'Si Ganymède tournait autour du Soleil, on la classerait sans doute parmi les planètes.' },
+  { id: 'titan', kind: 'moon', of: 'saturne', name: 'Titan', sub: 'Lune de Saturne', color: '#d9a14a', d: 5150,
+    facts: [['Planète', 'Saturne'], ['Diamètre', '5 150 km'], ['Particularité', 'atmosphère épaisse, lacs de méthane']],
+    text: 'La seule lune avec une **atmosphère épaisse**. À sa surface, il pleut du **méthane** qui forme des rivières et des lacs. La sonde européenne **Huygens** s\'y est posée en **2005**.',
+    fun: 'L\'atmosphère de Titan est si dense et sa gravité si faible qu\'un humain pourrait y voler en battant des ailes attachées à ses bras.' },
+  { id: 'triton', kind: 'moon', of: 'neptune', name: 'Triton', sub: 'Lune de Neptune', color: '#c7d1d6', d: 2707,
+    facts: [['Planète', 'Neptune'], ['Diamètre', '2 707 km'], ['Particularité', 'tourne à l\'envers de la rotation de Neptune']],
+    text: 'Triton tourne autour de Neptune **dans le sens inverse** de sa rotation : c\'est probablement un objet de la ceinture de Kuiper capturé par la planète. Des geysers d\'azote jaillissent de sa surface.',
+    fun: 'Avec environ −235 °C, Triton est l\'un des endroits les plus froids jamais mesurés dans le système solaire.' },
+  { id: 'charon', kind: 'moon', of: 'pluton', name: 'Charon', sub: 'Lune de Pluton', color: '#9a9590', d: 1212,
+    facts: [['Planète naine', 'Pluton'], ['Diamètre', '1 212 km (la moitié de Pluton)']],
+    text: 'Charon est si grande par rapport à Pluton que les deux tournent autour d\'un point situé **entre eux** : on parle parfois de « planète double ».',
+    fun: 'Pluton et Charon se montrent toujours la même face, l\'une à l\'autre.' }
+];
+U.BY = {}; U.bodies.forEach(b => { U.BY[b.id] = b; });
+
+/* parcours Apprendre */
+U.steps = [
+  { id: 's1', name: 'Le Soleil, la Terre et la Lune', intro: 'On part de chez nous : notre étoile, notre planète et son satellite.', ids: ['soleil', 'terre', 'lune'] },
+  { id: 's2', name: 'Les planètes rocheuses', intro: 'Les quatre planètes les plus proches du Soleil sont petites et rocheuses : on les dit telluriques.', ids: ['mercure', 'venus', 'terre', 'mars', 'phobos'] },
+  { id: 's3', name: 'Les géantes gazeuses', intro: 'Au-delà de la ceinture d\'astéroïdes : deux géantes faites surtout de gaz.', ids: ['ceinture', 'jupiter', 'saturne'] },
+  { id: 's4', name: 'Les géantes de glaces', intro: 'Les deux planètes les plus lointaines, découvertes au télescope.', ids: ['uranus', 'neptune'] },
+  { id: 's5', name: 'Les lunes extraordinaires', intro: 'Volcans, océans cachés, lacs de méthane : les lunes sont des mondes à part entière.', ids: ['io', 'europe', 'ganymede', 'titan', 'triton'] },
+  { id: 's6', name: 'Aux confins du système solaire', intro: 'Au-delà de Neptune : Pluton, ses lunes et la ceinture de Kuiper.', ids: ['pluton', 'charon', 'kuiper'] }
+];
+
+/* SY Univers : système solaire interactif (Explorer) et parcours (Apprendre). */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const NS = 'http://www.w3.org/2000/svg';
+  const KEY = 'sy-univers.v1';
+  let store = {}; try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { store = {}; }
+  store.known = store.known || {};
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* ignoré */ } };
+
+  /* ------------------------------------------------------------ géométrie (pas à l'échelle) */
+  const orbitR = au => 70 + 128 * Math.sqrt(au);                         /* distances comprimées */
+  const bodyR = b => b.kind === 'star' ? 44 : b.kind === 'moon' ? 2.6 : Math.max(4.2, 4 + 3.3 * Math.log2(b.d / 2000));
+  const A0 = { mercure: 0.3, venus: 2.2, terre: 4.1, mars: 5.6, jupiter: 1.2, saturne: 3.3, uranus: 5.0, neptune: 0.6, pluton: 2.7 };
+  const planets = U.bodies.filter(b => b.kind === 'planet' || b.kind === 'dwarf');
+  const moonsOf = id => U.bodies.filter(b => b.of === id);
+  const DAYS_PER_SEC = 18;                                                 /* la Terre fait un tour en 20 secondes */
+  let t0 = performance.now(), simDays = 0, anim = true, last = t0;
+  const pos = {};                                                          /* position actuelle de chaque corps */
+  function compute() {
+    pos.soleil = [0, 0];
+    planets.forEach(p => { const a = A0[p.id] + 2 * Math.PI * simDays / p.per, r = orbitR(p.au); pos[p.id] = [r * Math.cos(a), -r * Math.sin(a)]; });
+    planets.forEach(p => moonsOf(p.id).forEach((m, i) => { const pr = bodyR(p), rr = pr + 7 + i * 5.5, a = i * 1.9 + simDays / (6 + i * 3); pos[m.id] = [pos[p.id][0] + rr * Math.cos(a), pos[p.id][1] - rr * Math.sin(a)]; }));
+    ['ceinture', 'kuiper'].forEach(id => { const r = orbitR(U.BY[id].au); pos[id] = [r * Math.cos(-0.9), r * Math.sin(-0.9)]; });
+  }
+
+  /* ------------------------------------------------------------ dessin */
+  const svg = $('sky'), wrap = $('mapwrap');
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const gOrb = el('g', { class: 'gu-orbits' }, svg), gBelt = el('g', { class: 'gu-belts' }, svg), gBod = el('g', { class: 'gu-bodies' }, svg), gMoon = el('g', { class: 'gu-moons' }, svg), gNames = el('g', { class: 'gu-names' }, svg), gSel = el('g', { class: 'gu-sel' }, svg);
+  const defs = el('defs', {}, svg);
+  const grad = (id, c) => { const g = el('radialGradient', { id: 'gr-' + id, cx: '35%', cy: '35%', r: '70%' }, defs); el('stop', { offset: '0%', 'stop-color': '#fff', 'stop-opacity': '.55' }, g); el('stop', { offset: '35%', 'stop-color': c }, g); el('stop', { offset: '100%', 'stop-color': c, 'stop-opacity': '.75' }, g); };
+  U.bodies.forEach(b => grad(b.id, b.color));
+  const sunGlow = el('radialGradient', { id: 'sun-glow' }, defs); el('stop', { offset: '0%', 'stop-color': '#ffd25e', 'stop-opacity': '.55' }, sunGlow); el('stop', { offset: '100%', 'stop-color': '#ff9b1f', 'stop-opacity': '0' }, sunGlow);
+  planets.forEach(p => el('circle', { cx: 0, cy: 0, r: orbitR(p.au), class: 'orbit' + (p.kind === 'dwarf' ? ' dwarf' : '') }, gOrb));
+  /* ceintures : points fixes, tirés une fois */
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  [['ceinture', 2.15, 3.3, 420], ['kuiper', 33, 50, 650]].forEach(([id, a1, a2, n]) => {
+    const g = el('g', { class: 'belt', 'data-id': id }, gBelt);
+    let d = ''; for (let i = 0; i < n; i++) { const r = orbitR(a1 + (a2 - a1) * rnd()), a = rnd() * 2 * Math.PI; d += 'M' + (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1) + 'h0'; }
+    el('path', { d, class: 'dots' }, g);   /* points de taille fixe à l'écran (épaisseur du trait réglée au zoom) */
+    el('circle', { cx: 0, cy: 0, r: orbitR((a1 + a2) / 2), class: 'belt-hit', 'stroke-width': orbitR(a2) - orbitR(a1), 'data-id': id }, g);
+  });
+  const nodes = {};
+  el('circle', { cx: 0, cy: 0, r: 120, fill: 'url(#sun-glow)', class: 'glow' }, gBod);
+  U.bodies.forEach(b => {
+    if (b.kind === 'belt') return;
+    const g = el('g', { class: 'body ' + b.kind, 'data-id': b.id }, b.kind === 'moon' ? gMoon : gBod);
+    if (b.rings) el('ellipse', { cx: 0, cy: 0, rx: bodyR(b) * 2.1, ry: bodyR(b) * 0.62, class: 'rings' }, g);
+    el('circle', { cx: 0, cy: 0, r: bodyR(b), fill: 'url(#gr-' + b.id + ')' }, g);
+    if (b.rings) el('path', { d: 'M' + (-bodyR(b) * 2.1) + ' 0 A' + bodyR(b) * 2.1 + ' ' + bodyR(b) * 0.62 + ' 0 0 0 ' + bodyR(b) * 2.1 + ' 0', class: 'rings front' }, g);
+    el('circle', { cx: 0, cy: 0, r: Math.max(bodyR(b) + 6, 14), class: 'hit' }, g);
+    const t = el('text', { class: 'name ' + b.kind, 'text-anchor': 'middle' }, gNames); t.textContent = b.name.replace(/^La /, '');
+    nodes[b.id] = { g, t };
+  });
+  const ring = el('circle', { r: 20, class: 'sel-ring' }, gSel);
+
+  /* ------------------------------------------------------------ vue (zoom / déplacement) */
+  const HOME = { cx: 0, cy: 0, w: 1900 };
+  let view = Object.assign({}, HOME), follow = null, target = null;
+  function aspect() { const r = svg.getBoundingClientRect(); return r.height > 0 ? r.width / r.height : 1.5; }
+  function applyView() {
+    const a = aspect(); let w = view.w, h = w / a; if (a < 1) { h = view.w; w = h * a; }
+    svg.setAttribute('viewBox', (view.cx - w / 2) + ' ' + (view.cy - h / 2) + ' ' + w + ' ' + h);
+    const k = w / Math.max(1, svg.getBoundingClientRect().width);                 /* unités par pixel écran */
+    svg.style.setProperty('--k', k);
+    nodes && Object.keys(nodes).forEach(id => { const n = nodes[id]; n.t.setAttribute('font-size', (U.BY[id].kind === 'moon' ? 10.5 : 12.5) * k); });
+    svg.querySelectorAll('.orbit').forEach(o => o.setAttribute('stroke-width', 1 * k));
+    ring.setAttribute('stroke-width', 2 * k);
+    svg.querySelectorAll('.belt .dots').forEach(p => p.setAttribute('stroke-width', 2.2 * k));
+    const showMoonNames = w < 260; gNames.classList.toggle('moonnames', showMoonNames);
+  }
+  function flyTo(v, follow_) {
+    target = Object.assign({}, v); follow = follow_ || null;
+  }
+  function focusOn(id) {
+    const b = U.BY[id]; if (!b) return;
+    if (b.kind === 'star') return flyTo({ cx: 0, cy: 0, w: 520 });
+    if (b.kind === 'belt') { const r = orbitR(b.au); return flyTo({ cx: 0, cy: 0, w: r * 2.5 }); }
+    const host = b.kind === 'moon' ? b.of : id, pr = bodyR(U.BY[host]);
+    flyTo({ cx: pos[host][0], cy: pos[host][1], w: b.kind === 'moon' || moonsOf(host).length ? Math.max(120, pr * 9) : Math.max(110, pr * 12) }, host);
+  }
+
+  /* ------------------------------------------------------------ boucle d'animation */
+  let selected = null;
+  function frame(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (anim) simDays += dt * DAYS_PER_SEC;
+    compute();
+    U.bodies.forEach(b => { const n = nodes[b.id]; if (!n) return; const [x, y] = pos[b.id]; n.g.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')'); const off = b.kind === 'star' ? 58 : bodyR(b) + (b.rings ? 4 : 0) + 6; n.t.setAttribute('x', x.toFixed(1)); n.t.setAttribute('y', (y + off + 10 * (parseFloat(svg.style.getPropertyValue('--k')) || 1)).toFixed(1)); });
+    if (follow && pos[follow]) { const tw = target ? target.w : view.w; target = { cx: pos[follow][0], cy: pos[follow][1], w: tw }; }
+    if (target) { const e = 1 - Math.pow(0.0015, dt); view.cx += (target.cx - view.cx) * e; view.cy += (target.cy - view.cy) * e; view.w *= Math.pow(target.w / view.w, e); if (!follow && Math.abs(target.w - view.w) < 0.5 && Math.abs(target.cx - view.cx) < 0.5) target = null; }
+    if (selected && pos[selected]) { const b = U.BY[selected]; if (b.kind === 'belt') ring.setAttribute('r', 0); else { ring.setAttribute('cx', pos[selected][0]); ring.setAttribute('cy', pos[selected][1]); ring.setAttribute('r', bodyR(b) + (b.rings ? 9 : 5) + 3 * (parseFloat(svg.style.getPropertyValue('--k')) || 1)); } }
+    applyView();
+    requestAnimationFrame(frame);
+  }
+
+  /* ------------------------------------------------------------ interactions carte */
+  const pts = new Map(); let drag = null, moved = false, pinch0 = null;
+  const toWorld = (cx, cy) => { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return [vb.x + (cx - r.left) / r.width * vb.width, vb.y + (cy - r.top) / r.height * vb.height]; };
+  svg.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); svg.setPointerCapture(e.pointerId); moved = false;
+    if (pts.size === 1) drag = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy }; else if (pts.size === 2 && !(e.pointerType === 'touch' && document.querySelector('.sy-sw'))) { const [a, b] = [...pts.values()]; pinch0 = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), w: view.w }; } });
+  svg.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2 && pinch0) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); view.w = Math.max(40, Math.min(4000, pinch0.w * pinch0.d / Math.max(1, d))); target = null; moved = true; return; }
+    if (drag) { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; follow = null; target = null; view.cx = drag.cx - dx * vb.width / r.width; view.cy = drag.cy - dy * vb.height / r.height; } } });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null; if (!pts.size) drag = null; };
+  svg.addEventListener('pointerup', e => { const was = moved; up(e); if (was) return; const hit = e.target.closest('[data-id]'); if (hit) select(hit.getAttribute('data-id'), true); });
+  svg.addEventListener('pointercancel', up);
+  svg.addEventListener('wheel', e => { e.preventDefault(); const f = Math.exp(e.deltaY * 0.0015), [wx, wy] = toWorld(e.clientX, e.clientY), nw = Math.max(40, Math.min(4000, view.w * f)), k = nw / view.w; follow = null; target = null; view.cx = wx + (view.cx - wx) * k; view.cy = wy + (view.cy - wy) * k; view.w = nw; }, { passive: false });
+  svg.addEventListener('dblclick', e => { const [wx, wy] = toWorld(e.clientX, e.clientY); flyTo({ cx: wx, cy: wy, w: view.w / 2.5 }); });
+  /* gestes au doigt de l'iPhone (pincer, double tap) gérés par la couche téléphone : elle appelle ces fonctions */
+  const upp = () => svg.viewBox.baseVal.width / Math.max(1, svg.getBoundingClientRect().width);
+  window.__mapx = {
+    zoomAt: (cx, cy, f) => { const [wx, wy] = toWorld(cx, cy), nw = Math.max(40, Math.min(4000, view.w * f)), kk = nw / view.w; follow = null; target = null; view.cx = wx + (view.cx - wx) * kk; view.cy = wy + (view.cy - wy) * kk; view.w = nw; applyView(); },
+    pan: (dx, dy) => { const k = upp(); follow = null; target = null; view.cx -= dx * k; view.cy -= dy * k; applyView(); },
+    cancel: () => { target = null; follow = null; }
+  };
+  $('zin').onclick = () => flyTo({ cx: view.cx, cy: view.cy, w: view.w / 1.8 }, follow);
+  $('zout').onclick = () => flyTo({ cx: view.cx, cy: view.cy, w: Math.min(4000, view.w * 1.8) }, follow);
+  $('zhome').onclick = () => flyTo(HOME);
+  $('chips').addEventListener('click', e => { const b = e.target.closest('[data-chip]'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); const c = b.dataset.chip;
+    if (c === 'anim') anim = on; else wrap.classList.toggle('no-' + c, !on); store.chips = store.chips || {}; store.chips[c] = on; save(); });
+  Object.keys(store.chips || {}).forEach(c => { const b = document.querySelector('[data-chip="' + c + '"]'); if (b && store.chips[c] === false) b.click(); });
+
+  /* ------------------------------------------------------------ fiche */
+  function swatch(b) { return '<span class="orb" style="--c:' + b.color + '"></span>'; }
+  function cardHtml(b, opts) {
+    opts = opts || {};
+    const ms = moonsOf(b.id), host = b.of ? U.BY[b.of] : null;
+    return '<div class="card-head">' + swatch(b) + '<div><h2>' + esc(b.name) + '</h2><p class="sub">' + esc(b.sub) + '</p></div></div>' +
+      '<dl class="facts">' + b.facts.map(f => '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>').join('') + '</dl>' +
+      '<p class="u-text">' + md(b.text) + '</p>' + (b.fun ? '<p class="u-fun"><b>🤓 Le saviez-vous ?</b> ' + md(b.fun) + '</p>' : '') +
+      (opts.nolinks ? '' : (ms.length ? '<div class="chips">' + ms.map(m => '<button type="button" class="chip-btn" data-go="' + m.id + '">' + swatch(m) + esc(m.name) + '</button>').join('') + '</div>' : '') +
+        (host ? '<div class="chips"><button type="button" class="chip-btn" data-go="' + host.id + '">' + swatch(host) + 'Voir ' + esc(host.name) + '</button></div>' : ''));
+  }
+  function introHtml() {
+    return '<div class="intro"><h2>Le système solaire</h2><p>Le Soleil, 8 planètes, des planètes naines, des centaines de lunes et des millions de petits corps. Touche un astre pour sa fiche, pince pour zoomer.</p></div>';
+  }
+  function select(id, fromMap) {
+    selected = U.BY[id] ? id : null;
+    const card = $('card');
+    if (!selected) { card.className = 'card intro-card'; card.innerHTML = introHtml(); }
+    else { card.className = 'card'; card.innerHTML = cardHtml(U.BY[id]); focusOn(id); }
+    svg.querySelectorAll('.body.on, .belt.on').forEach(n => n.classList.remove('on'));
+    if (selected) { const n = svg.querySelector('[data-id="' + id + '"]'); if (n) n.closest('.body, .belt').classList.add('on'); }
+    renderList();
+    if (document.body.dataset.mode === 'learn' && fromMap) { /* en Apprendre, un tap sur la carte n'ouvre pas la fiche d'Explorer */ }
+  }
+  $('card').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) select(b.dataset.go); });
+
+  /* ------------------------------------------------------------ liste */
+  let tab = 'planet';
+  function renderList() {
+    const q = ($('q').value || '').trim().toLowerCase();
+    const groups = { planet: b => b.kind === 'planet' || b.kind === 'dwarf', moon: b => b.kind === 'moon', other: b => b.kind === 'star' || b.kind === 'belt' };
+    const list = U.bodies.filter(b => q ? b.name.toLowerCase().includes(q) : groups[tab](b));
+    $('list').innerHTML = list.length ? list.map(b => '<button type="button" class="li' + (b.id === selected ? ' on' : '') + '" data-go="' + b.id + '"><span class="li-main">' + swatch(b) + '<b>' + esc(b.name) + '</b></span><span class="li-sub">' + esc(b.kind === 'moon' ? U.BY[b.of].name : b.kind === 'dwarf' ? 'planète naine' : b.au ? b.au.toLocaleString('fr-FR') + ' UA' : '') + '</span></button>').join('') : '<p class="empty">Aucun astre trouvé.</p>';
+  }
+  $('list').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) select(b.dataset.go); });
+  $('listtabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = b.dataset.tab; $('listtabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b)); renderList(); });
+  $('q').addEventListener('input', renderList);
+
+  /* ------------------------------------------------------------ Apprendre */
+  let lr = { step: null, i: 0 };
+  const knownIn = s => s.ids.filter(id => store.known[id]).length;
+  function lrPath() {
+    const tot = new Set(U.steps.flatMap(s => s.ids)), kn = [...tot].filter(id => store.known[id]).length;
+    return '<div class="lr-intro"><h2>Apprendre le système solaire</h2><p>Six étapes, du Soleil aux confins du système solaire. Dans chaque étape, découvre les astres un par un et marque ceux que tu as retenus.</p>' +
+      '<div class="lr-bar"><i style="width:' + Math.round(100 * kn / tot.size) + '%"></i></div><p class="muted">' + kn + ' retenus sur ' + tot.size + '</p></div>' +
+      '<div class="lr-steps">' + U.steps.map((s, i) => { const k = knownIn(s), done = k === s.ids.length;
+        return '<button type="button" class="lr-step' + (done ? ' done' : '') + '" data-lr="open:' + s.id + '"><span class="lr-no">' + (done ? '✓' : i + 1) + '</span><span class="lr-st"><b>' + esc(s.name) + '</b><small>' + s.ids.length + ' astres · ' + k + ' retenus</small></span><span class="lr-go" aria-hidden="true">›</span></button>'; }).join('') + '</div>';
+  }
+  function lrStep() {
+    const s = U.steps.find(x => x.id === lr.step), n = U.steps.indexOf(s) + 1, id = s.ids[lr.i], b = U.BY[id], kn = !!store.known[id];
+    return '<div class="lr-top"><button type="button" class="link" data-lr="path">‹ Parcours</button><span class="lr-ttl">Étape ' + n + '/' + U.steps.length + ' · ' + esc(s.name) + '</span></div>' +
+      '<p class="lr-note">' + esc(s.intro) + '</p>' +
+      '<div class="lr-dots">' + s.ids.map((x, i) => '<button type="button" class="' + (i === lr.i ? 'cur' : '') + (store.known[x] ? ' ok' : '') + '" data-lr="i:' + i + '" aria-label="' + esc(U.BY[x].name) + '">' + swatch(U.BY[x]) + '</button>').join('') + '</div>' +
+      '<div class="card lr-card">' + cardHtml(b, { nolinks: true }) + '</div>' +
+      '<div class="lr-nav"><button type="button" class="btn" data-lr="prev"' + (lr.i === 0 ? ' disabled' : '') + '>‹ Précédent</button>' +
+      '<button type="button" class="btn ' + (kn ? 'ok' : 'primary') + '" data-lr="know">' + (kn ? '✓ Retenu' : 'Je retiens ✓') + '</button>' +
+      (lr.i < s.ids.length - 1 ? '<button type="button" class="btn" data-lr="next">Suivant ›</button>' : '<button type="button" class="btn" data-lr="path">Fin de l\'étape</button>') + '</div>';
+  }
+  function renderLearn() {
+    $('learn').innerHTML = lr.step ? lrStep() : lrPath();
+    if (lr.step) { const s = U.steps.find(x => x.id === lr.step); selected = s.ids[lr.i]; svg.querySelectorAll('.body.on, .belt.on').forEach(n => n.classList.remove('on')); focusOn(selected); }
+    else { selected = null; flyTo(HOME); }
+  }
+  $('learn').addEventListener('click', e => {
+    const b = e.target.closest('[data-lr]'); if (!b) return; const a = b.dataset.lr, s = lr.step && U.steps.find(x => x.id === lr.step);
+    if (a === 'path') lr = { step: null, i: 0 };
+    else if (a.startsWith('open:')) { lr = { step: a.slice(5), i: 0 }; const st = U.steps.find(x => x.id === lr.step), f = st.ids.findIndex(id => !store.known[id]); if (f > 0) lr.i = f; }
+    else if (a.startsWith('i:')) lr.i = +a.slice(2);
+    else if (a === 'prev') lr.i = Math.max(0, lr.i - 1);
+    else if (a === 'next') lr.i = Math.min(s.ids.length - 1, lr.i + 1);
+    else if (a === 'know') { const id = s.ids[lr.i]; if (store.known[id]) delete store.known[id]; else { store.known[id] = Date.now(); if (lr.i < s.ids.length - 1) lr.i++; } save(); }
+    renderLearn();
+  });
+
+  /* ------------------------------------------------------------ modes */
+  function setMode(m) {
+    document.body.dataset.mode = m;
+    $('tab-explore').setAttribute('aria-selected', m === 'explore'); $('tab-learn').setAttribute('aria-selected', m === 'learn');
+    $('explore').hidden = m !== 'explore'; $('learn').hidden = m !== 'learn';
+    if (m === 'learn') renderLearn(); else { select(null); flyTo(HOME); }
+  }
+  $('tab-explore').onclick = () => setMode('explore');
+  $('tab-learn').onclick = () => setMode('learn');
+
+  compute(); applyView(); select(null); requestAnimationFrame(frame);
+  window.addEventListener('resize', applyView);
+})();
+</script>
+<!--sy-tabs-->
+<style>
+.sy-sw,.sy-sw-bg,.sy-caret{display:none}
+@media (max-width:900px){
+  html.sy-has-sw body{padding-bottom:env(safe-area-inset-bottom) !important}
+  html.sy-has-sw{--tabs-h:env(safe-area-inset-bottom);overflow-x:hidden}
+  html.sy-has-sw .maps{display:none !important}
+  html.sy-has-sw .sy-swb{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  .sy-caret{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:2px;border-radius:7px;background:rgba(255,255,255,.18);color:inherit;font-size:12px;line-height:1;transition:transform .2s;flex:none}
+  html.sy-sw-open .sy-caret{transform:rotate(180deg)}
+  .sy-sw{display:block;position:fixed;z-index:2147483000;left:10px;top:var(--sy-swt,64px);min-width:230px;background:#fff;border-radius:16px;box-shadow:0 12px 34px rgba(10,20,30,.28);padding:6px;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity .16s,transform .16s;font-family:-apple-system,system-ui,"Segoe UI",sans-serif}
+  html.sy-sw-open .sy-sw{opacity:1;transform:none;pointer-events:auto}
+  .sy-sw a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;text-decoration:none;color:#1d2733;font-size:16px;font-weight:600;-webkit-tap-highlight-color:transparent}
+  .sy-sw a b{font-size:22px;font-weight:400;width:28px;text-align:center}
+  .sy-sw a[aria-current=page]{background:#e8f0fa;color:#0b3f94}
+  .sy-sw a[aria-current=page]::after{content:'✓';margin-left:auto;font-weight:700}
+  .sy-sw-bg{display:block;position:fixed;inset:0;z-index:2147482999;background:rgba(10,20,30,.18);opacity:0;pointer-events:none;transition:opacity .16s}
+  html.sy-sw-open .sy-sw-bg{opacity:1;pointer-events:auto}
+}
+@media (prefers-reduced-motion:reduce){.sy-sw,.sy-sw-bg,.sy-caret{transition:none}}
+@media (max-width:700px){
+  html,body{height:100%}
+  body{height:100dvh !important;overflow:hidden !important;display:grid;grid-template-rows:auto minmax(0,1fr) !important;padding-bottom:env(safe-area-inset-bottom) !important}
+  .top{height:auto !important;min-height:44px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px !important;flex-wrap:wrap;gap:6px 10px !important}
+  .brand h1{font-size:16px !important;white-space:nowrap}
+  .top-right{display:contents}
+  #reload{margin-left:auto;font-size:0;text-decoration:none;width:34px;height:30px;border-radius:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}#reload::before{content:'↻';font-size:17px;color:#fff;line-height:28px}
+  .modes{width:100%;gap:2px !important;padding:2px !important;border-radius:9px}.modes button{flex:1;padding:5px 4px !important;font-size:13.5px}
+  .stage{display:grid !important;grid-template-columns:minmax(0,1fr) !important;grid-template-rows:minmax(0,1fr) var(--sh,52px) !important;min-height:0;overflow:hidden}
+  .mapwrap{min-height:0}
+  .panel{border-left:0 !important;border-top:0 !important;border-radius:16px 16px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.2);overflow-y:auto;overflow-x:hidden;min-height:0;position:relative;z-index:6;overscroll-behavior:contain}
+  .stage[data-sheet=closed] .panel{overflow:hidden}
+  .list{max-height:none !important}
+  #learn,#quiz{flex:none !important;overflow:visible !important}
+  .sheet-handle{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border:0;background:var(--panel,#fff);border-bottom:1px solid #e3e6ea;font-weight:650;font-size:14px;color:#33414f;flex:none}
+  .sheet-handle i{width:38px;height:5px;border-radius:3px;background:#c3cad2;display:block}
+  .sheet-handle span{display:flex;align-items:center;gap:6px}
+  /* calques : un seul bouton « Calques ▾ » qui ouvre la liste des calques */
+  .toolbar{display:none !important}
+  .mapwrap.lyr-open .toolbar{display:flex !important;flex-direction:column;gap:2px !important;position:absolute;left:8px !important;top:50px !important;right:auto !important;z-index:7;background:#fff;border:1px solid #dfe4ea;border-radius:12px;padding:6px !important;box-shadow:0 8px 24px rgba(0,0,0,.18);min-width:190px}
+  .mapwrap.lyr-open .toolbar button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none !important;color:#16222e !important;border:0 !important;box-shadow:none !important;border-radius:8px;padding:10px 10px !important;font-size:15px !important;font-weight:500}
+  .mapwrap.lyr-open .toolbar button::before{content:'';width:20px;height:20px;border-radius:6px;border:2px solid #9aa6b2;flex:none;box-sizing:border-box}
+  .mapwrap.lyr-open .toolbar button[aria-pressed=true]::before{content:'✓';background:#0b3f94;border-color:#0b3f94;color:#fff;font-size:13px;line-height:16px;text-align:center}
+  .sy-pill{position:absolute;z-index:6;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;border:1px solid #d5dbe2;background:rgba(255,255,255,.96);color:#16222e;font:600 14px/1 system-ui,-apple-system,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.12)}
+  .sy-lyr{left:8px;top:8px}
+  .sy-ins{left:8px;bottom:10px}
+  .mapwrap.ins-open .sy-ins{bottom:112px}
+  body[data-mode=quiz] .sy-pill,body[data-mode=learn] .sy-lyr{display:none}
+  /* zoom : on pince ; il reste un petit bouton rond pour recentrer */
+  .zoombtns{top:auto !important;bottom:10px !important;right:8px !important}
+  .zoombtns #zin,.zoombtns #zout{display:none !important}
+  .zoombtns #zhome{width:38px !important;height:38px !important;border-radius:50% !important;font-size:0 !important;padding:0 !important;box-shadow:0 1px 5px rgba(0,0,0,.15)}
+  .zoombtns #zhome::before{content:'⤢';font-size:19px;line-height:38px}
+  body[data-mode=quiz] .zoombtns{top:8px !important;bottom:auto !important}
+  .mapwrap.ins-open .zoombtns{bottom:112px !important}
+  /* outre-mer et Paris : cachés, puis une bande compacte en bas de la carte */
+  .insets{display:none !important}
+  .mapwrap.ins-open .insets:not([hidden]){display:flex !important;flex-wrap:nowrap !important;left:0 !important;right:0 !important;bottom:0 !important;max-width:none !important;overflow-x:auto;gap:6px !important;padding:8px !important;background:rgba(245,246,248,.97);border-top:1px solid #dfe4ea;z-index:5;-webkit-overflow-scrolling:touch}
+  .mapwrap.ins-open .insets > *{flex:none !important;width:92px !important;height:86px !important;transform:none !important;font-size:11px !important}
+  .mapwrap.ins-open .insets svg{max-height:58px}
+  .paris-tile{width:104px !important;top:52px !important;left:8px !important;padding:4px !important}
+  .paris-svg{height:76px !important}
+  .paris-cap{font-size:10.5px !important;line-height:1.2}
+  body[data-mode=explore] .mapwrap:not(.ins-open) .paris-tile{display:none !important}
+  body[data-mode=learn] .mapwrap:not(.ins-open) .paris-tile:not(:has(.hl-target,.hl-learnset)){display:none !important}
+  /* Apprendre : panneau plus compact */
+  body[data-mode=learn] .lr-note{display:none}
+  .lr-top{display:flex;align-items:center;gap:10px;font-size:14px;margin:0 0 8px !important}
+  .lr-top .lr-ttl{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .lr-ph{margin:0 0 10px !important}.lr-ph button{padding:7px 6px !important;font-size:14px !important}
+  .lr-card{padding:12px 14px !important;margin:0 0 10px !important}
+  .lr-card .card-head h2{font-size:19px !important}.lr-card .card-head .sub{font-size:13.5px !important}
+  .lr-card dl.facts{font-size:14px !important;margin-top:8px !important}
+  .lr-dots{gap:4px !important;margin:6px 0 !important}.lr-dots button{min-width:30px !important;height:30px !important;font-size:12px !important;padding:0 4px !important}
+  .lr-nav{position:sticky;bottom:0;background:var(--panel,#fafafa);padding:8px 0 calc(6px + env(safe-area-inset-bottom)) !important;margin:0 !important;z-index:2}
+  .lr-intro h2{font-size:18px !important;margin:0 0 4px !important}.lr-intro p:not(.muted){display:none}
+  .lr-intro{margin:0 0 6px !important}.lr-home{font-size:14px}.lr-steps{gap:6px !important}
+  .lr-step{padding:8px 10px !important;gap:10px !important}.lr-step b{font-size:14.5px}.lr-step small{font-size:12px}
+  .lr-no{width:28px !important;height:28px !important;font-size:13px !important}
+  /* menu des quiz : réglages et cartes compacts */
+  .qz-opts{gap:6px !important;padding:0 0 8px !important;font-size:13.5px}
+  .qz-opts .lbl{font-size:12px !important;margin:0 0 3px !important;display:block}
+  .qz-opts .seg button,.qz-opts [role=radiogroup] button{padding:5px 10px !important;font-size:13.5px !important}
+  .qz-opts .chk{font-size:13px !important;margin:2px 0 !important}
+  .qz-group{margin:0 0 10px !important;border-radius:12px !important}
+  .qz-ghead{padding:8px 12px !important;gap:10px !important}.qz-ghead h3{font-size:15px !important;margin:0 !important}.qz-ghead small{display:none !important}.qz-gicon{font-size:18px !important}
+  .qz-grid{grid-template-columns:1fr !important;gap:6px !important;padding:6px !important}
+  .qz-card{display:grid !important;grid-template-columns:1fr auto;align-items:center;column-gap:8px;row-gap:3px;padding:9px 12px !important;min-height:0 !important}
+  .qz-card b{grid-column:1;grid-row:1;font-size:14.5px !important;margin:0 !important}
+  .qz-card .qz-tag{grid-column:2;grid-row:1;position:static !important}
+  .qz-card > span:not(.mastery){display:none !important}
+  .qz-card .mastery{grid-column:1/3;grid-row:2;margin:0 !important}
+  .qz-card small{grid-column:1/3;grid-row:3;font-size:11.5px !important}
+  /* panneau en grand : la bande de carte reste propre */
+  .stage[data-sheet=full]:not(.qzon):not(.lrn) .sy-pill,.stage[data-sheet=full]:not(.qzon):not(.lrn) .zoombtns,.stage[data-sheet=full]:not(.qzon):not(.lrn) .paris-tile,.stage[data-sheet=full]:not(.qzon):not(.lrn) .insets{display:none !important}
+  /* résultats du quiz plus serrés */
+  #qz-end h2{font-size:19px !important;margin:0 0 4px !important}
+  /* fiche en bas : une seule ligne quand rien n'est ouvert */
+  .sheet-handle.peek{height:64px;justify-content:space-between;padding:0 14px;gap:12px;text-align:left}
+  .sheet-handle .pk{display:flex;align-items:center;gap:10px;min-width:0}
+  .sheet-handle .pk b{display:block;font-size:16px;color:#16222e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet-handle .pk small{display:block;font-size:12.5px;font-weight:500;color:#5d6b78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet-handle .pk .plate,.sheet-handle .pk .swatch,.sheet-handle .pk img{flex:none;transform:scale(.8);transform-origin:left center}
+  .sheet-handle .pk > span:last-child{display:block !important}
+  .sheet-handle .pk-more{flex:none;color:#0b3f94;font-size:14px}
+  .credit{font-size:11px !important;opacity:.7;margin-top:18px !important}
+  .top .sy-find ~ #reload{margin-left:0 !important}
+  .top .sy-find{margin-left:auto;width:34px;height:30px;border-radius:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:16px;line-height:1;padding:0}
+  .tip{display:none !important}
+  .qz-hint{font-size:13px !important;margin:6px 0 !important}
+  .qz-cat{margin-bottom:6px !important}
+  .panel{overflow-anchor:none}
+  .qz-banner{font-size:15px !important;left:8px !important;right:62px !important;transform:none !important;max-width:none !important;width:auto !important;text-align:center;box-sizing:border-box}
+  h2,h3{overflow-wrap:anywhere}
+  .stage.qzon,.stage.lrn{grid-template-rows:minmax(0,1fr) auto !important}
+  .stage.qzon .panel,.stage.lrn .panel{overflow-y:auto !important;max-height:58dvh;border-radius:14px 14px 0 0}
+  .stage.lrn .sheet-handle,.stage.lrn .lr-note{display:none !important}
+  .stage.lrn #learn{padding:8px 12px calc(8px + env(safe-area-inset-bottom)) !important;gap:6px !important}
+  .stage.lrn .lr-top{margin:0 !important;font-size:13px}
+  .stage.lrn .lr-ph{margin:0 !important}.stage.lrn .lr-ph button{padding:6px !important;font-size:13.5px !important}
+  .stage.lrn .lr-card{padding:10px 12px !important;margin:0 !important}
+  .stage.lrn .lr-card .card-head{gap:10px !important;margin:0 !important}
+  .stage.lrn .lr-card .card-head .plate{transform:scale(.82);transform-origin:left center;margin-right:-10px}
+  .stage.lrn .lr-card .card-head h2{font-size:17px !important;margin:0 !important}
+  .stage.lrn .lr-card dl.facts{margin:6px 0 0 !important;row-gap:2px !important;font-size:13.5px !important}
+  .stage.lrn .lr-card dl.facts dd,.stage.lrn .lr-card dl.facts dt{margin:0 !important;padding:2px 0 !important}
+  .stage.lrn .lr-dots{flex-wrap:nowrap !important;overflow-x:auto;margin:0 !important;scrollbar-width:none}
+  .stage.lrn .lr-nav{position:static;padding:2px 0 0 !important;display:grid !important;grid-template-columns:1fr 1.4fr;gap:8px}
+  .stage.lrn .lr-nav.col{grid-template-columns:1fr 1fr}
+  .stage.lrn .lr-nav .btn,.stage.lrn .lr-nav .link{min-height:42px;padding:8px !important;font-size:14px !important}
+  .stage.lrn .lr-end p.muted{display:none}
+  .stage.lrn .u-fun{display:none}.stage.lrn .facts dt:nth-of-type(n+5),.stage.lrn .facts dd:nth-of-type(n+5){display:none}
+  .stage.lrn .u-text{font-size:13.5px;margin-top:6px;line-height:1.4}.stage.lrn .card-head .orb{width:30px;height:30px}
+  .stage.lrn .lr-dots button{width:32px;height:32px}
+  .stage.qzon .sheet-handle,.stage.qzon .qz-cat,.stage.qzon .qz-hint{display:none !important}
+  .stage.qzon #quiz{padding:8px 12px calc(8px + env(safe-area-inset-bottom)) !important;gap:6px !important}
+  .stage.qzon #qz-play:has(.qz-hint) .qz-prompt{display:none}
+  .stage.qzon .qz-head{font-size:12px !important;margin:0 !important}
+  .stage.qzon .qz-bar{margin:2px 0 4px !important;height:4px !important}
+  .stage.qzon .qz-prompt{font-size:16px !important;margin:2px 0 6px !important}
+  .stage.qzon .qz-answers{grid-template-columns:1fr 1fr;gap:6px !important}
+  .stage.qzon .qz-choice{padding:9px 8px !important;font-size:14px !important;gap:6px !important;min-height:44px}
+  .stage.qzon .qz-choice kbd{display:none}
+  .stage.qzon .qz-form input{font-size:16px}
+  .stage.qzon .qz-feedback{min-height:56px}
+  .stage.qzon .qz-feedback .fb{margin:2px 0 !important;font-size:14px}
+  .stage.qzon .qz-feedback .fact{margin:0 0 4px !important;font-size:13px;line-height:1.35}
+  .stage.qzon .qz-actions{display:grid !important;grid-template-columns:1.4fr 1fr 1fr;gap:6px !important;margin:2px 0 0 !important}
+  .stage.qzon .qz-actions .btn{padding:10px 6px !important;font-size:14px !important;min-height:44px}
+}
+</style>
+<script>(function(){
+  var u=location.protocol; if(u==='file:' && !/[?&]tabs=1/.test(location.search)) return;
+  var p=location.pathname, sv=/\/svenska\/?(index\.html)?$/.test(p), base=sv?'../':'';
+  var cur=sv?'sv':/france\.html$/.test(p)?'fr':/world\.html$/.test(p)?'wo':/univers\.html$/.test(p)?'un':'cu';
+  var T=[['cu','📚','Culture générale',base+'index.html'],['fr','🗺️','Carte de France',base+'france.html'],['wo','🌍','Carte du monde',base+'world.html'],['un','🪐','Univers',base+'univers.html'],['sv','🇸🇪','Svenska',sv?'./':'svenska/']];
+  var brand=document.querySelector('.brand')||document.querySelector('header h1'); if(!brand) return;
+  var mq=matchMedia('(max-width:900px)'), H=document.documentElement;
+  var m=document.createElement('nav'); m.className='sy-sw'; m.setAttribute('aria-label','Applications');
+  m.innerHTML=T.map(function(t){return '<a href="'+t[3]+'"'+(t[0]===cur?' aria-current="page"':'')+'><b>'+t[1]+'</b>'+t[2]+'</a>';}).join('');
+  var bg=document.createElement('div'); bg.className='sy-sw-bg';
+  var c=document.createElement('span'); c.className='sy-caret'; c.setAttribute('aria-hidden','true'); c.textContent='▾';
+  brand.appendChild(c); brand.classList.add('sy-swb'); brand.setAttribute('role','button'); brand.setAttribute('aria-haspopup','true'); brand.setAttribute('aria-expanded','false');
+  document.body.appendChild(bg); document.body.appendChild(m); H.classList.add('sy-has-sw');
+  function set(o){ if(o&&!mq.matches) return; var r=brand.getBoundingClientRect(); H.style.setProperty('--sy-swt',Math.round(r.bottom+8)+'px'); H.classList.toggle('sy-sw-open',o); brand.setAttribute('aria-expanded',String(o)); }
+  brand.addEventListener('click',function(e){ if(!mq.matches) return; e.preventDefault(); e.stopPropagation(); set(!H.classList.contains('sy-sw-open')); });
+  bg.addEventListener('click',function(){ set(false); });
+  m.addEventListener('click',function(e){ var a=e.target.closest('a'); if(a&&a.getAttribute('aria-current')){ e.preventDefault(); set(false); } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+  window.addEventListener('pageshow',function(){ set(false); });
+})();</script>
+<!--/sy-tabs-->
+<!--sy-maps-->
+<script>(function(){
+  var svg=document.querySelector('svg.map'), panel=document.getElementById('panel')||document.querySelector('aside.panel'), stage=document.querySelector('.stage');
+  if(!svg||!panel||!stage) return;
+  var mq=matchMedia('(max-width:700px)'), HEIGHTS={closed:'52px',half:'50%',full:'88%'}, state='closed', ready=false;
+  var h=document.createElement('button'); h.type='button'; h.className='sheet-handle';
+  h.innerHTML='<span><i></i></span>'; panel.insertBefore(h,panel.firstChild);
+  /* fiche repliée : si quelque chose est choisi en mode Explorer, une ligne (plaque, nom, région) et « Détails › » */
+  function peekHtml(){ var c=document.getElementById('card'); if(document.body.dataset.mode!=='explore'||!c||c.classList.contains('intro-card')) return '';
+    var hd=c.querySelector('.card-head'); if(!hd) return ''; var t=hd.querySelector('h2'), sb=hd.querySelector('.sub'), mk=hd.firstElementChild && hd.firstElementChild.tagName!=='DIV' ? hd.firstElementChild.outerHTML : '';
+    return '<span class="pk">'+mk+'<span style="min-width:0"><b>'+(t?t.textContent:'')+'</b><small>'+(sb?sb.textContent:'')+'</small></span></span><span class="pk-more">Détails ›</span>'; }
+  function label(){ var pk=state==='closed'?peekHtml():''; h.classList.toggle('peek',!!pk);
+    h.innerHTML=pk||('<i></i><span>'+(state==='closed'?'▲ Rechercher et listes':'▼ Replier')+'</span><i></i>'); }
+  function set(s){ if(!mq.matches) return; if(state==='closed'&&s!=='closed') panel.scrollTop=0; state=s; stage.dataset.sheet=s; label(); stage.style.setProperty('--sh',s==='closed'&&h.classList.contains('peek')?'64px':HEIGHTS[s]); setTimeout(function(){window.dispatchEvent(new Event('resize'));},30); }
+  mq.addEventListener&&mq.addEventListener('change',function(){ if(!mq.matches){stage.style.removeProperty('--sh');delete stage.dataset.sheet;} else set('closed'); });
+  set('closed');
+  var ty=null; h.addEventListener('touchstart',function(e){ty=e.touches[0].clientY;},{passive:true});
+  h.addEventListener('touchend',function(e){ if(ty==null) return; var dy=e.changedTouches[0].clientY-ty; ty=null;
+    if(Math.abs(dy)>40){ var o=['closed','half','full'],i=o.indexOf(state); set(o[Math.max(0,Math.min(2,i+(dy<0?1:-1)))]); e.preventDefault(); h.dataset.sw=1; setTimeout(function(){delete h.dataset.sw;},350); } },{passive:false});
+  h.addEventListener('click',function(){ if(h.dataset.sw) return; set(state==='closed'?'full':'closed'); });   /* fiche, listes, menus : panneau en grand, une seule zone qui défile */
+  /* la carte reprend la main : un doigt qui se pose sur la carte replie la fiche */
+  svg.addEventListener('pointerdown',function(){ if(state!=='closed' && !document.body.dataset.playing) set('closed'); });
+  /* ouverture automatique : fiche choisie, quiz, résultats */
+  setTimeout(function(){ready=true;},1500);
+  function watch(id,fn){ var el=document.getElementById(id); if(el) new MutationObserver(fn).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']}); }
+  watch('card',function(){ if(state==='closed') set('closed'); });   /* plus d'ouverture automatique : la ligne du bas se met à jour */
+  /* boutons de la carte : Calques ▾, Outre-mer · Paris ; loupe dans l'en-tête */
+  var mw=document.getElementById('mapwrap'), tb=document.getElementById('chips');
+  if(mw&&tb){ var lb=document.createElement('button'); lb.type='button'; lb.className='sy-pill sy-lyr'; lb.innerHTML='☰ Calques ▾'; mw.appendChild(lb);
+    lb.addEventListener('click',function(e){ e.stopPropagation(); mw.classList.toggle('lyr-open'); });
+    document.addEventListener('click',function(e){ if(mw.classList.contains('lyr-open') && !tb.contains(e.target) && e.target!==lb) mw.classList.remove('lyr-open'); }); }
+  var ins=document.getElementById('insets');
+  if(mw&&ins){ var ib=document.createElement('button'); ib.type='button'; ib.className='sy-pill sy-ins'; mw.appendChild(ib);
+    function ibl(){ ib.textContent=mw.classList.contains('ins-open')?'✕ Outre-mer · Paris':'Outre-mer · Paris'; } ibl();
+    ib.addEventListener('click',function(){ mw.classList.toggle('ins-open'); ibl(); }); }
+  var top=document.querySelector('.top'), q=document.getElementById('q');
+  if(top&&q){ var fb=document.createElement('button'); fb.type='button'; fb.className='sy-find'; fb.setAttribute('aria-label','Rechercher'); fb.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+    var rl=document.getElementById('reload'), md=top.querySelector('.modes'), at=rl||md; if(at) at.parentNode.insertBefore(fb,at); else top.appendChild(fb);
+    fb.addEventListener('click',function(){ var te=document.getElementById('tab-explore'); if(te && document.body.dataset.mode!=='explore') te.click(); set('full'); setTimeout(function(){ q.focus(); },60); }); }
+  /* quiz en cours : barre compacte ancrée en bas (hauteur = son contenu), la carte prend tout le reste */
+  /* Apprendre, dans une étape : même barre compacte ancrée en bas (pas de panneau qui défile) */
+  function lrn(){ var r=document.getElementById('learn'), on=!!(r && !r.hidden && document.body.dataset.mode==='learn' && r.querySelector('.lr-top')); if(stage.classList.contains('lrn')!==on){ stage.classList.toggle('lrn',on); if(!on && document.body.dataset.mode==='learn' && state!=='full') set('full'); setTimeout(function(){window.dispatchEvent(new Event('resize'));},30); } }
+  watch('learn',lrn); new MutationObserver(lrn).observe(document.body,{attributes:true,attributeFilter:['data-mode']});
+  function qzon(){ var p=document.getElementById('qz-play'), en=document.getElementById('qz-end'), vis=function(x){ return !!(x && !x.hidden && x.children.length); }, on=document.body.dataset.mode==='quiz' && (vis(p)||vis(en)); if(stage.classList.contains('qzon')!==on){ stage.classList.toggle('qzon',on); setTimeout(function(){window.dispatchEvent(new Event('resize'));},30); } }
+  watch('qz-play',function(){ qzon(); var p=document.getElementById('qz-play'); if(ready && p && !p.hidden && p.children.length) set('half'); });
+  watch('qz-end',qzon);
+  watch('qz-menu',function(){ qzon(); var p=document.getElementById('qz-menu'); if(ready && document.body.dataset.mode==='quiz' && p && !p.hidden && p.children.length) set('full'); });
+  new MutationObserver(qzon).observe(document.body,{attributes:true,attributeFilter:['data-mode']});
+  new MutationObserver(function(){ if(document.body.dataset.mode==='quiz'||document.body.dataset.mode==='learn') set('full'); else if(ready) set('closed'); }).observe(document.body,{attributes:true,attributeFilter:['data-mode']});
+  /* pincer pour zoomer, deux doigts pour déplacer, double tape pour zoomer */
+  var t0=null, last=null;
+  function inf(e){var a=e.touches[0],b=e.touches[1];return {d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2};}
+  svg.addEventListener('touchstart',function(e){ if(e.touches.length===2){ window.dispatchEvent(new PointerEvent('pointerup',{bubbles:true})); t0=inf(e); if(window.__mapx) window.__mapx.cancel(); e.preventDefault(); } },{passive:false});
+  svg.addEventListener('touchmove',function(e){ if(e.touches.length===2&&t0&&window.__mapx){ var t1=inf(e); window.__mapx.pan(t1.x-t0.x,t1.y-t0.y); window.__mapx.zoomAt(t1.x,t1.y,t0.d/t1.d); t0=t1; e.preventDefault(); } },{passive:false});
+  svg.addEventListener('touchend',function(e){ if(e.touches.length<2) t0=null;
+    if(e.touches.length===0&&e.changedTouches.length===1){ var c=e.changedTouches[0], now=Date.now();
+      if(last&&now-last.t<320&&Math.hypot(c.clientX-last.x,c.clientY-last.y)<28&&window.__mapx){ window.__mapx.cancel(); window.__mapx.zoomAt(c.clientX,c.clientY,0.45); last=null; } else last={t:now,x:c.clientX,y:c.clientY}; } });
+})();</script>
+<!--/sy-maps-->
+</body>
+</html>

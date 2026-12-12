@@ -555,7 +555,7 @@ body.playing .rd-nav { bottom: 88px; }
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.30.1 · build du 12/12 à 18:22">v0.30.1</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.31.0 · build du 12/12 à 18:33">v0.31.0</span></h1></div>
   <span class="sync" id="sync" hidden></span>
   <button type="button" class="syncbtn" data-act="sync-box" title="Synchroniser la progression entre le PC et l'iPhone" aria-label="Synchro">🔄<span class="lbl"> Synchro</span></button>
   <nav class="nav" aria-label="Sections">
@@ -5250,8 +5250,8 @@ window.__cg = { S: () => S, go, startSession, CARDS, FICHES, today, grade, dueCa
 <script>(function(){
   var u=location.protocol; if(u==='file:' && !/[?&]tabs=1/.test(location.search)) return;
   var p=location.pathname, sv=/\/svenska\/?(index\.html)?$/.test(p), base=sv?'../':'';
-  var cur=sv?'sv':/france\.html$/.test(p)?'fr':/world\.html$/.test(p)?'wo':'cu';
-  var T=[['cu','📚','Culture générale',base+'index.html'],['fr','🗺️','Carte de France',base+'france.html'],['wo','🌍','Carte du monde',base+'world.html'],['sv','🇸🇪','Svenska',sv?'./':'svenska/']];
+  var cur=sv?'sv':/france\.html$/.test(p)?'fr':/world\.html$/.test(p)?'wo':/univers\.html$/.test(p)?'un':'cu';
+  var T=[['cu','📚','Culture générale',base+'index.html'],['fr','🗺️','Carte de France',base+'france.html'],['wo','🌍','Carte du monde',base+'world.html'],['un','🪐','Univers',base+'univers.html'],['sv','🇸🇪','Svenska',sv?'./':'svenska/']];
   var brand=document.querySelector('.brand')||document.querySelector('header h1'); if(!brand) return;
   var mq=matchMedia('(max-width:900px)'), H=document.documentElement;
   var m=document.createElement('nav'); m.className='sy-sw'; m.setAttribute('aria-label','Applications');
