@@ -422,7 +422,7 @@ body[data-mode="quiz"] .map .cap { stroke-width: 10px; stroke: rgba(11,63,148,.2
 </head>
 <body data-mode="explore">
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><h1>Carte du monde<span class="ver" title="SY Culture 0.28.1 · build du 12/12 à 13:21">v0.28.1</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><h1>Carte du monde<span class="ver" title="SY Culture 0.28.2 · build du 12/12 à 13:26">v0.28.2</span></h1></div>
   <div class="top-right">
     <div class="modes" role="tablist" aria-label="Mode">
       <button role="tab" id="tab-explore" aria-selected="true" type="button">Explorer</button>
@@ -1337,8 +1337,23 @@ const QUIZ = (() => {
   .panel{overflow-anchor:none}
   .qz-banner{font-size:15px !important;left:8px !important;right:62px !important;transform:none !important;max-width:none !important;width:auto !important;text-align:center;box-sizing:border-box}
   h2,h3{overflow-wrap:anywhere}
-  .stage.qzon{grid-template-rows:minmax(0,1fr) auto !important}
-  .stage.qzon .panel{overflow-y:auto !important;max-height:48dvh;border-radius:14px 14px 0 0}
+  .stage.qzon,.stage.lrn{grid-template-rows:minmax(0,1fr) auto !important}
+  .stage.qzon .panel,.stage.lrn .panel{overflow-y:auto !important;max-height:58dvh;border-radius:14px 14px 0 0}
+  .stage.lrn .sheet-handle,.stage.lrn .lr-note{display:none !important}
+  .stage.lrn #learn{padding:8px 12px calc(8px + env(safe-area-inset-bottom)) !important;gap:6px !important}
+  .stage.lrn .lr-top{margin:0 !important;font-size:13px}
+  .stage.lrn .lr-ph{margin:0 !important}.stage.lrn .lr-ph button{padding:6px !important;font-size:13.5px !important}
+  .stage.lrn .lr-card{padding:10px 12px !important;margin:0 !important}
+  .stage.lrn .lr-card .card-head{gap:10px !important;margin:0 !important}
+  .stage.lrn .lr-card .card-head .plate{transform:scale(.82);transform-origin:left center;margin-right:-10px}
+  .stage.lrn .lr-card .card-head h2{font-size:17px !important;margin:0 !important}
+  .stage.lrn .lr-card dl.facts{margin:6px 0 0 !important;row-gap:2px !important;font-size:13.5px !important}
+  .stage.lrn .lr-card dl.facts dd,.stage.lrn .lr-card dl.facts dt{margin:0 !important;padding:2px 0 !important}
+  .stage.lrn .lr-dots{flex-wrap:nowrap !important;overflow-x:auto;margin:0 !important;scrollbar-width:none}
+  .stage.lrn .lr-nav{position:static;padding:2px 0 0 !important;display:grid !important;grid-template-columns:1fr 1.4fr;gap:8px}
+  .stage.lrn .lr-nav.col{grid-template-columns:1fr 1fr}
+  .stage.lrn .lr-nav .btn,.stage.lrn .lr-nav .link{min-height:42px;padding:8px !important;font-size:14px !important}
+  .stage.lrn .lr-end p.muted{display:none}
   .stage.qzon .sheet-handle,.stage.qzon .qz-cat,.stage.qzon .qz-hint{display:none !important}
   .stage.qzon #quiz{padding:8px 12px calc(8px + env(safe-area-inset-bottom)) !important;gap:6px !important}
   .stage.qzon #qz-play:has(.qz-hint) .qz-prompt{display:none}
@@ -1417,6 +1432,9 @@ const QUIZ = (() => {
     var rl=document.getElementById('reload'), md=top.querySelector('.modes'), at=rl||md; if(at) at.parentNode.insertBefore(fb,at); else top.appendChild(fb);
     fb.addEventListener('click',function(){ var te=document.getElementById('tab-explore'); if(te && document.body.dataset.mode!=='explore') te.click(); set('full'); setTimeout(function(){ q.focus(); },60); }); }
   /* quiz en cours : barre compacte ancrée en bas (hauteur = son contenu), la carte prend tout le reste */
+  /* Apprendre, dans une étape : même barre compacte ancrée en bas (pas de panneau qui défile) */
+  function lrn(){ var r=document.getElementById('learn'), on=!!(r && !r.hidden && document.body.dataset.mode==='learn' && r.querySelector('.lr-top')); if(stage.classList.contains('lrn')!==on){ stage.classList.toggle('lrn',on); setTimeout(function(){window.dispatchEvent(new Event('resize'));},30); } }
+  watch('learn',lrn); new MutationObserver(lrn).observe(document.body,{attributes:true,attributeFilter:['data-mode']});
   function qzon(){ var p=document.getElementById('qz-play'), on=!!(p && !p.hidden && p.children.length && document.body.dataset.mode==='quiz'); if(stage.classList.contains('qzon')!==on){ stage.classList.toggle('qzon',on); setTimeout(function(){window.dispatchEvent(new Event('resize'));},30); } }
   watch('qz-play',function(){ qzon(); var p=document.getElementById('qz-play'); if(ready && p && !p.hidden && p.children.length) set('half'); });
   watch('qz-end',function(){ var p=document.getElementById('qz-end'); if(p && !p.hidden && p.children.length) set('half'); });
