@@ -555,13 +555,12 @@ body.playing .rd-nav { bottom: 88px; }
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.30.0 · build du 12/12 à 15:09">v0.30.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.30.1 · build du 12/12 à 18:22">v0.30.1</span></h1></div>
   <span class="sync" id="sync" hidden></span>
   <button type="button" class="syncbtn" data-act="sync-box" title="Synchroniser la progression entre le PC et l'iPhone" aria-label="Synchro">🔄<span class="lbl"> Synchro</span></button>
   <nav class="nav" aria-label="Sections">
     <button type="button" data-nav="home">Accueil</button>
     <button type="button" data-nav="themes">Thèmes</button>
-    <button type="button" data-nav="library">Fiches</button>
     <button type="button" data-nav="frise">Frise</button>
     <button type="button" data-nav="stats">Progrès</button>
   </nav>
@@ -3818,7 +3817,7 @@ let view = { name: 'home' }, sess = null;
 function go(name, arg) { view = { name, arg }; render(); window.scrollTo(0, 0); const m = $('main'); if (m) m.scrollTop = 0; }
 function render() {
   clearTimer();
-  const navOf = { fiche: view.arg && view.arg.t === '*' ? 'themes' : 'library', theme: 'themes', lire: 'themes', 'game-end': view.arg && view.arg.kind === 'ordre' ? 'frise' : 'home' };
+  const navOf = { fiche: 'themes', library: 'themes', theme: 'themes', lire: 'themes', 'game-end': view.arg && view.arg.kind === 'ordre' ? 'frise' : 'home' };
   document.querySelectorAll('.nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.nav === (navOf[view.name] || view.name))));
   const h = { home: home, library: library, theme: theme, fiche: fiche, lire: lire, themes: themes, session: session, end: end, stats: stats, frise: frise, 'game-end': gameEnd, matin: matin, avap: avap, qsj: qsj, ou: ou }[view.name];
   $('main').className = view.name === 'frise' ? 'wide' : '';
