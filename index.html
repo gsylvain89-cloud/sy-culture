@@ -546,7 +546,7 @@ body.playing .rd-nav { bottom: 88px; }
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.24.0 · build du 12/12 à 12:34">v0.24.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.25.0 · build du 12/12 à 12:39">v0.25.0</span></h1></div>
   <span class="sync" id="sync" hidden></span>
   <button type="button" class="syncbtn" data-act="sync-box" title="Synchroniser la progression entre le PC et l'iPhone" aria-label="Synchro">🔄<span class="lbl"> Synchro</span></button>
   <nav class="nav" aria-label="Sections">
@@ -2170,6 +2170,115 @@ CG.themes.push({
   });
 })();
 
+/* Culture générale : Économie et société (0.25). */
+CG.themes.push({
+  id: "ec", name: "Économie et société", short: "Éco", color: "#3d7a3a", icon: "💶",
+  fiches: [
+    { id: "ec1", title: "L'argent et la monnaie", when: "de l'Antiquité à l'euro",
+      text: [
+        "Avant la monnaie, on pratique le **troc** : on échange directement des biens. Les premières **pièces** sont frappées en **Lydie** (dans l'actuelle Turquie) au **VIIe** ou au **VIe siècle av. J.-C.** ; son roi **Crésus** reste synonyme de richesse. La **Chine** utilise la première du **papier-monnaie**, vers le **XIe siècle**.",
+        "En France, le **franc** apparaît en **1360** sous Jean le Bon. Il est remplacé par l'**euro** : créé en **1999** pour les banques et les marchés, il arrive en billets et en pièces le **1er janvier 2002**, au taux de **1 € = 6,55957 francs**.",
+        "La **Banque centrale européenne** (BCE), à **Francfort**, gère l'euro. Quand les prix montent de façon générale, on parle d'**inflation** : avec la même somme, on peut acheter moins de choses. L'inverse, une baisse générale des prix, s'appelle la **déflation**."
+      ],
+      keys: ["Premières pièces : Lydie, VIIe-VIe s. av. J.-C. (Crésus)", "Franc : 1360 ; euro en poche : 1er janvier 2002", "1 € = 6,55957 francs ; BCE à Francfort", "Inflation : hausse générale des prix"],
+      cards: [
+        { q: "Comment appelle-t-on l'échange direct de biens, sans monnaie ?", a: "Le troc", d: ["Le crédit", "Le prêt", "L'impôt"] },
+        { q: "Dans quel royaume antique a-t-on frappé les premières pièces de monnaie ?", a: "La Lydie", d: ["L'Égypte", "Rome", "Sparte"] },
+        { q: "Quel roi de Lydie est resté synonyme de richesse ?", a: "Crésus", d: ["Midas", "Darius", "Salomon"] },
+        { q: "Quel pays a utilisé le premier du papier-monnaie ?", a: "La Chine", d: ["L'Italie", "L'Angleterre", "L'Inde"] },
+        { q: "En quelle année les billets et pièces en euros sont-ils arrivés dans les porte-monnaie ?", a: "2002", d: ["1992", "1999", "2005"] },
+        { q: "Combien valait 1 euro en francs ?", a: "6,55957 francs", d: ["5 francs", "7,50 francs", "10 francs"] },
+        { q: "Dans quelle ville siège la Banque centrale européenne ?", a: "Francfort", d: ["Bruxelles", "Strasbourg", "Luxembourg"] },
+        { q: "Comment appelle-t-on une hausse générale et durable des prix ?", a: "L'inflation", d: ["La déflation", "La récession", "La croissance"] }
+      ] },
+    { id: "ec2", title: "Les grandes idées de l'économie", when: "XVIIIe – XXe siècle",
+      text: [
+        "Le prix d'un produit dépend de l'**offre** (ce qui est proposé) et de la **demande** (ce que les gens veulent acheter) : si un produit est rare et très demandé, son prix monte. La richesse produite par un pays en un an se mesure par le **PIB** (produit intérieur brut).",
+        "En **1776**, l'Écossais **Adam Smith** publie *La Richesse des nations* : la recherche par chacun de son intérêt, sur un marché libre, profiterait à tous, comme guidée par une « **main invisible** ». En **1867**, **Karl Marx** publie *Le Capital*, une critique du capitalisme.",
+        "Après la crise de 1929, l'Anglais **John Maynard Keynes** (*Théorie générale*, **1936**) défend l'intervention de l'**État** pour relancer l'économie et lutter contre le **chômage**. Quand le PIB baisse pendant deux trimestres de suite, on parle couramment de **récession**."
+      ],
+      keys: ["Offre et demande font le prix", "PIB : richesse produite en un an", "Adam Smith (1776) : la « main invisible » ; Marx : Le Capital (1867)", "Keynes (1936) : l'État relance l'économie"],
+      cards: [
+        { q: "Si un produit est rare et très demandé, que fait en général son prix ?", a: "Il monte", d: ["Il baisse", "Il ne bouge pas", "Il devient gratuit"] },
+        { q: "Que mesure le PIB ?", a: "La richesse produite par un pays en un an", d: ["La dette d'un pays", "Le nombre d'habitants", "L'argent en circulation"] },
+        { q: "Qui a écrit La Richesse des nations (1776) ?", a: "Adam Smith", d: ["Karl Marx", "John Maynard Keynes", "David Ricardo"] },
+        { q: "À quel économiste associe-t-on la « main invisible » du marché ?", a: "Adam Smith", d: ["Karl Marx", "John Maynard Keynes", "Milton Friedman"] },
+        { q: "Qui a écrit Le Capital ?", a: "Karl Marx", d: ["Adam Smith", "Friedrich Engels", "Jean-Jacques Rousseau"] },
+        { q: "Quel économiste défend l'intervention de l'État pour relancer l'économie ?", a: "John Maynard Keynes", d: ["Adam Smith", "Karl Marx", "Friedrich Hayek"] },
+        { q: "Que signifie le sigle PIB ?", a: "Produit intérieur brut", d: ["Prix intérieur de base", "Profit industriel brut", "Produit international bancaire"] },
+        { q: "Comment appelle-t-on une période où le PIB baisse pendant deux trimestres de suite ?", a: "Une récession", d: ["Une inflation", "Une croissance", "Une relance"] }
+      ] },
+    { id: "ec3", title: "Crises et grands tournants", when: "1929 – 2008",
+      text: [
+        "Le **jeudi 24 octobre 1929**, la Bourse de New York (**Wall Street**) s'effondre : c'est le **krach de 1929**. Il ouvre la **Grande Dépression** des années 1930 : faillites, chômage de masse, misère, qui favorisent la montée des extrémismes.",
+        "De **1945 à 1975** environ, la France connaît une forte croissance et le plein emploi : les « **Trente Glorieuses** », expression de l'économiste **Jean Fourastié**. Les **chocs pétroliers** de **1973** et **1979**, quand le prix du pétrole flambe, y mettent fin.",
+        "En **2008**, aux États-Unis, des prêts immobiliers risqués (les **subprimes**) font chuter les banques ; la faillite de **Lehman Brothers**, le **15 septembre 2008**, déclenche une crise financière mondiale."
+      ],
+      keys: ["Krach de Wall Street : jeudi 24 octobre 1929", "Trente Glorieuses : 1945-1975 (Jean Fourastié)", "Chocs pétroliers : 1973 et 1979", "Crise des subprimes : faillite de Lehman Brothers (2008)"],
+      cards: [
+        { q: "En quelle année a eu lieu le krach de Wall Street ?", a: "1929", d: ["1914", "1936", "1945"] },
+        { q: "Comment appelle-t-on la crise économique des années 1930 ?", a: "La Grande Dépression", d: ["La Belle Époque", "Les Trente Glorieuses", "La Grande Récession"] },
+        { q: "Comment appelle-t-on les années de forte croissance en France après 1945 ?", a: "Les Trente Glorieuses", d: ["Les Années folles", "La Belle Époque", "Les Vingt Splendides"] },
+        { q: "Quel économiste a inventé l'expression « Trente Glorieuses » ?", a: "Jean Fourastié", d: ["Jean Monnet", "Raymond Aron", "Thomas Piketty"] },
+        { q: "Quel événement de 1973 met fin aux Trente Glorieuses ?", a: "Le premier choc pétrolier", d: ["Le krach de Wall Street", "La chute du mur de Berlin", "Le passage à l'euro"] },
+        { q: "Comment s'appelaient les prêts immobiliers risqués à l'origine de la crise de 2008 ?", a: "Les subprimes", d: ["Les junk bonds", "Les bitcoins", "Les eurobonds"] },
+        { q: "Quelle banque américaine fait faillite le 15 septembre 2008 ?", a: "Lehman Brothers", d: ["Goldman Sachs", "JP Morgan", "Citibank"] },
+        { q: "Quel jour de la semaine était le 24 octobre 1929, début du krach ?", a: "Un jeudi", d: ["Un lundi", "Un vendredi", "Un mardi"] }
+      ] },
+    { id: "ec4", title: "Le travail et ses droits", when: "XIXe – XXIe siècle",
+      text: [
+        "Au XIXe siècle, les ouvriers obtiennent peu à peu des droits : le **droit de grève** en **1864**, puis le droit de créer des **syndicats** en **1884** (loi **Waldeck-Rousseau**).",
+        "En **1936**, le **Front populaire** de **Léon Blum** accorde **deux semaines de congés payés** et la semaine de **40 heures**. La troisième semaine arrive en 1956, la quatrième en 1969, la **cinquième en 1982**. La durée légale passe à **35 heures** par semaine avec les lois **Aubry** (1998-2000).",
+        "Le salaire minimum s'appelle le **SMIC** (salaire minimum interprofessionnel de croissance), créé en **1970**. Le **1er mai** est la fête du Travail, jour férié et chômé."
+      ],
+      keys: ["Droit de grève : 1864 ; syndicats : 1884", "Front populaire (1936) : congés payés et 40 heures", "5e semaine de congés : 1982 ; 35 heures : lois Aubry", "SMIC : salaire minimum (1970)"],
+      cards: [
+        { q: "Quel gouvernement crée les congés payés en 1936 ?", a: "Le Front populaire", d: ["Le gouvernement de Vichy", "Le gouvernement de De Gaulle", "Le Second Empire"] },
+        { q: "Qui dirige le gouvernement du Front populaire ?", a: "Léon Blum", d: ["Jean Jaurès", "Georges Clemenceau", "Pierre Mendès France"] },
+        { q: "Combien de semaines de congés payés accorde le Front populaire ?", a: "Deux", d: ["Une", "Trois", "Cinq"] },
+        { q: "En quelle année les Français obtiennent-ils la cinquième semaine de congés payés ?", a: "1982", d: ["1936", "1968", "2000"] },
+        { q: "Avec quelles lois la durée légale du travail passe-t-elle à 35 heures ?", a: "Les lois Aubry", d: ["Les lois Ferry", "Les lois Auroux", "La loi Veil"] },
+        { q: "Que signifie le « C » de SMIC ?", a: "Croissance", d: ["Commun", "Contrat", "Collectif"] },
+        { q: "Quelle loi de 1884 autorise les syndicats ?", a: "La loi Waldeck-Rousseau", d: ["La loi Le Chapelier", "La loi Ferry", "La loi de 1905"] },
+        { q: "Quel jour est la fête du Travail ?", a: "Le 1er mai", d: ["Le 14 juillet", "Le 8 mai", "Le 11 novembre"] }
+      ] },
+    { id: "ec5", title: "Impôts et protection sociale", when: "XXe siècle",
+      text: [
+        "L'**impôt sur le revenu** est voté en **1914**, porté par **Joseph Caillaux**. La **TVA** (taxe sur la valeur ajoutée), payée sur presque tout ce qu'on achète, est inventée en France par **Maurice Lauré** en **1954** ; elle est aujourd'hui utilisée dans la plupart des pays du monde.",
+        "La **Sécurité sociale** est créée en **1945**, à la Libération, sous l'impulsion de **Pierre Laroque** et d'**Ambroise Croizat**. Elle protège contre les risques de la vie : **maladie**, **vieillesse** (retraites), **famille** (allocations familiales) et **accidents du travail**.",
+        "Chaque année, le **Parlement** vote le **budget** de l'État : les recettes (surtout les impôts) et les dépenses (éducation, défense, santé…). Depuis **2019**, l'impôt sur le revenu est **prélevé à la source**, directement sur le salaire."
+      ],
+      keys: ["Impôt sur le revenu : 1914 (Joseph Caillaux)", "TVA : inventée en France par Maurice Lauré (1954)", "Sécurité sociale : 1945 (Laroque, Croizat)", "Prélèvement à la source : 2019"],
+      cards: [
+        { q: "Quel impôt, payé sur presque tous les achats, a été inventé en France en 1954 ?", a: "La TVA", d: ["L'impôt sur le revenu", "La taxe d'habitation", "La CSG"] },
+        { q: "Qui a inventé la TVA ?", a: "Maurice Lauré", d: ["Joseph Caillaux", "Jean Monnet", "Pierre Laroque"] },
+        { q: "En quelle année est votée la loi créant l'impôt sur le revenu en France ?", a: "1914", d: ["1789", "1880", "1945"] },
+        { q: "En quelle année est créée la Sécurité sociale ?", a: "1945", d: ["1936", "1958", "1968"] },
+        { q: "Quel ministre communiste est associé à la création de la Sécurité sociale ?", a: "Ambroise Croizat", d: ["Maurice Thorez", "Léon Blum", "Jean Jaurès"] },
+        { q: "Que signifie le sigle TVA ?", a: "Taxe sur la valeur ajoutée", d: ["Taxe sur les ventes et achats", "Tarif de vente appliqué", "Taxe variable annuelle"] },
+        { q: "Qui vote le budget de l'État chaque année ?", a: "Le Parlement", d: ["Le président de la République", "Le Conseil constitutionnel", "La Cour des comptes"] },
+        { q: "Depuis quand l'impôt sur le revenu est-il prélevé à la source en France ?", a: "2019", d: ["2002", "2010", "2023"] }
+      ] },
+    { id: "ec6", title: "Mondialisation et commerce", when: "XIXe – XXIe siècle",
+      text: [
+        "Les canaux raccourcissent les routes maritimes : le **canal de Suez** (Égypte) ouvre en **1869**, le **canal de Panama** en **1914**. En **1956**, l'Américain **Malcom McLean** lance le **conteneur**, une boîte métallique standard qui fait chuter le coût du transport.",
+        "L'**Organisation mondiale du commerce** (**OMC**), créée en **1995** et basée à **Genève**, fixe les règles du commerce entre pays. Dans l'Union européenne, le **marché unique** (1993) permet la libre circulation des marchandises, des services, des capitaux et des personnes.",
+        "Les **États-Unis** sont la première économie du monde, devant la **Chine**, surnommée l'« atelier du monde ». Les grandes entreprises du numérique, souvent appelées **GAFAM** (Google, Apple, Facebook, Amazon, Microsoft), sont parmi les plus riches de la planète."
+      ],
+      keys: ["Canal de Suez : 1869 ; canal de Panama : 1914", "Conteneur : 1956 (Malcom McLean)", "OMC : 1995, Genève ; marché unique européen : 1993", "1re économie : États-Unis, puis la Chine"],
+      cards: [
+        { q: "En quelle année le canal de Suez est-il ouvert ?", a: "1869", d: ["1914", "1789", "1956"] },
+        { q: "Quel canal relie l'Atlantique et le Pacifique ?", a: "Le canal de Panama", d: ["Le canal de Suez", "Le canal de Corinthe", "Le canal du Midi"] },
+        { q: "Quelle invention de 1956 a fait chuter le coût du transport maritime ?", a: "Le conteneur", d: ["Le moteur à réaction", "Le code-barres", "Le radar"] },
+        { q: "Dans quelle ville siège l'Organisation mondiale du commerce ?", a: "Genève", d: ["New York", "Bruxelles", "Paris"] },
+        { q: "Quel pays est la première économie du monde ?", a: "Les États-Unis", d: ["La Chine", "Le Japon", "L'Allemagne"] },
+        { q: "Quel pays est surnommé l'« atelier du monde » ?", a: "La Chine", d: ["L'Inde", "Le Japon", "L'Allemagne"] },
+        { q: "Que désigne le A de GAFAM ?", a: "Apple et Amazon", d: ["Airbus et Alstom", "Alibaba et AliExpress", "Adobe et AMD"] },
+        { q: "En quelle année entre en vigueur le marché unique européen ?", a: "1993", d: ["1957", "1979", "2002"] }
+      ] }
+  ]
+});
+
 /* Frise chronologique. Une ligne par élément, reliée à une fiche :
    ["e", année, null, libellé, détail, fiche]                 évènement (année < 0 = av. J.-C.)
    ["s", début, fin, libellé, détail, fiche]                  période
@@ -2482,7 +2591,18 @@ CG.frise = [
   ["e", 1925, null, "Roquefort, premier fromage protégé", "Première appellation d'origine pour un fromage.", "ga1"],
   ["p", 1926, 2018, "Paul Bocuse", "Le chef de Lyon, Bocuse d'or.", "ga6", "Paul_Bocuse"],
   ["e", 2010, null, "Repas gastronomique des Français à l'UNESCO", "Patrimoine culturel immatériel.", "ga6"],
-  ["e", 2022.5, null, "La baguette à l'UNESCO", "Savoir-faire et culture de la baguette.", "ga6"]
+  ["e", 2022.5, null, "La baguette à l'UNESCO", "Savoir-faire et culture de la baguette.", "ga6"],
+  /* ---------------- Économie et société */
+  ["e", 1360, null, "Naissance du franc", "Sous le roi Jean le Bon.", "ec1"],
+  ["p", 1723, 1790, "Adam Smith", "Économiste écossais, auteur de La Richesse des nations (1776).", "ec2", "Adam_Smith"],
+  ["p", 1883, 1946, "John Maynard Keynes", "Économiste anglais : l'État doit relancer l'économie en crise.", "ec2", "John_Maynard_Keynes"],
+  ["e", 1929, null, "Krach de Wall Street", "Le jeudi 24 octobre : début de la Grande Dépression.", "ec3"],
+  ["e", 1936, null, "Front populaire : congés payés", "Deux semaines de vacances payées et semaine de 40 heures.", "ec4"],
+  ["e", 1945, null, "Création de la Sécurité sociale", "Maladie, retraite, famille, accidents du travail.", "ec5"],
+  ["e", 1954, null, "Invention de la TVA", "Par Maurice Lauré, en France.", "ec5"],
+  ["e", 1973, null, "Premier choc pétrolier", "Fin des Trente Glorieuses.", "ec3"],
+  ["e", 2002, null, "L'euro dans les porte-monnaie", "Billets et pièces le 1er janvier.", "ec1"],
+  ["e", 2008, null, "Faillite de Lehman Brothers", "Début de la crise financière mondiale.", "ec3"]
 ];
 
 /* Aide à la lecture des fiches : un titre par paragraphe (h) et une astuce pour retenir (memo).
@@ -2639,7 +2759,19 @@ CG.lecture = {
   ha4: { h: ["Cubisme, or et couleurs", "Le surréalisme et Guernica", "L'Amérique : Hopper et Warhol"],
     memo: "Picasso a peint à la fois le début du cubisme (Les Demoiselles d'Avignon, 1907) et le grand cri contre la guerre (Guernica, 1937)." },
   ha5: { h: ["La Grèce antique", "Le David de Michel-Ange", "Rodin et Degas"],
-    memo: "Au Louvre, deux statues grecques célèbres ont perdu un morceau : la Victoire de Samothrace sa tête, la Vénus de Milo ses bras." }
+    memo: "Au Louvre, deux statues grecques célèbres ont perdu un morceau : la Victoire de Samothrace sa tête, la Vénus de Milo ses bras." },
+  ec1: { h: ["Du troc aux premières pièces", "Du franc à l'euro", "La BCE et l'inflation"],
+    memo: "1 € = 6,55957 F : on retenait « 6,56 », soit à peu près « un euro, six francs et demi »." },
+  ec2: { h: ["Offre, demande et PIB", "Adam Smith et Karl Marx", "Keynes et le rôle de l'État"],
+    memo: "Smith (1776) : le marché ; Marx (1867) : la critique ; Keynes (1936) : l'État qui relance." },
+  ec3: { h: ["Le krach de 1929", "Trente Glorieuses et chocs pétroliers", "La crise de 2008"],
+    memo: "1929, 1973, 2008 : trois crises, trois dates à connaître." },
+  ec4: { h: ["Grève et syndicats", "Congés payés et durée du travail", "Le SMIC et le 1er mai"],
+    memo: "1936 : 2 semaines ; 1956 : 3 ; 1969 : 4 ; 1982 : 5." },
+  ec5: { h: ["Impôt sur le revenu et TVA", "La Sécurité sociale", "Le budget de l'État"],
+    memo: "La TVA, inventée en France, rapporte plus à l'État que l'impôt sur le revenu." },
+  ec6: { h: ["Canaux et conteneurs", "L'OMC et le marché unique", "Les grandes puissances économiques"],
+    memo: "Suez 1869, Panama 1914 : le second relie Atlantique et Pacifique." }
 };
 
 /* Fiches racontées (0.23) : une accroche en tête, « pourquoi c'est important » et une anecdote « le saviez-vous ? ».
@@ -2879,7 +3011,25 @@ CG.story = {
     fun: 'Le mot « odyssée » (un long voyage plein d\'aventures) vient du nom grec d\'Ulysse : Odysseus.' },
   re9: { hook: 'Adam et Ève, Noé, David et Goliath : ces récits de la Bible sont connus bien au-delà des croyants.',
     why: 'La Bible a inspiré une immense partie de l\'art et de la littérature occidentale : il faut la connaître pour comprendre les musées.',
-    fun: 'Le fruit défendu n\'est jamais nommé dans la Bible ; la pomme viendrait en partie d\'un jeu de mots latin entre malum (le mal) et malum (la pomme).' }
+    fun: 'Le fruit défendu n\'est jamais nommé dans la Bible ; la pomme viendrait en partie d\'un jeu de mots latin entre malum (le mal) et malum (la pomme).' },
+  ec1: { hook: 'Une pièce, un billet, un paiement sur téléphone : la monnaie n\'a de valeur que parce que tout le monde lui fait confiance.',
+    why: 'Comprendre la monnaie et l\'inflation aide à comprendre son salaire, ses économies et les prix au quotidien.',
+    fun: 'Le mot « salaire » viendrait du latin salarium, lié au sel : une explication traditionnelle dit que des soldats romains recevaient de quoi acheter du sel.' },
+  ec2: { hook: 'Pourquoi le prix d\'un produit monte ou baisse ? Les économistes se posent la question depuis plus de deux siècles.',
+    why: 'Les idées de Smith, Marx et Keynes sont encore au cœur des débats politiques d\'aujourd\'hui.',
+    fun: 'Adam Smith n\'utilise l\'expression « main invisible » qu\'une seule fois dans La Richesse des nations, pourtant elle a fait sa célébrité.' },
+  ec3: { hook: 'En une journée de 1929, la Bourse de New York s\'effondre, et le monde entier entre dans une décennie de crise.',
+    why: 'Chaque grande crise a changé les règles : aides de l\'État, contrôle des banques, politiques de relance.',
+    fun: 'Les Trente Glorieuses n\'ont reçu leur nom qu\'en 1979, quand elles étaient déjà terminées.' },
+  ec4: { hook: 'Les vacances, le week-end, le salaire minimum : tout cela a dû être conquis.',
+    why: 'Ces droits organisent encore la vie de tous les salariés : durée du travail, congés, salaire.',
+    fun: 'Été 1936 : grâce aux premiers congés payés, des milliers d\'ouvriers découvrent la mer pour la première fois, aidés par des billets de train à prix réduit.' },
+  ec5: { hook: 'Santé, retraites, école, routes : qui paie, et comment ?',
+    why: 'Les impôts et la Sécurité sociale financent une grande partie de la vie quotidienne : comprendre leur fonctionnement aide à suivre les débats.',
+    fun: 'La TVA, inventée en France en 1954, est aujourd\'hui utilisée dans la plupart des pays du monde.' },
+  ec6: { hook: 'Ton téléphone a sans doute fait plusieurs fois le tour du monde avant d\'arriver dans ta poche.',
+    why: 'La mondialisation explique les prix, les emplois et les grandes tensions entre pays.',
+    fun: 'Le conteneur, simple boîte en métal, a tellement fait baisser le coût du transport qu\'il est considéré comme l\'une des inventions qui ont changé le commerce mondial.' }
 };
 
 /* Pays pour « Où se trouve… ? » (Natural Earth 1:50m, domaine public, simplifié par source-culture/gen_carte.js) : n nom, c continent, cap capitale, p contours (x = (lon+180)*5, y = (90-lat)*5) */
