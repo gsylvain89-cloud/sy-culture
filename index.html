@@ -546,7 +546,7 @@ body.playing .rd-nav { bottom: 88px; }
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.25.0 · build du 12/12 à 12:39">v0.25.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.26.0 · build du 12/12 à 12:50">v0.26.0</span></h1></div>
   <span class="sync" id="sync" hidden></span>
   <button type="button" class="syncbtn" data-act="sync-box" title="Synchroniser la progression entre le PC et l'iPhone" aria-label="Synchro">🔄<span class="lbl"> Synchro</span></button>
   <nav class="nav" aria-label="Sections">
@@ -2279,6 +2279,115 @@ CG.themes.push({
   ]
 });
 
+/* Culture générale : Droit et institutions (0.26). */
+CG.themes.push({
+  id: "in", name: "Droit et institutions", short: "Droit", color: "#4a5a8c", icon: "⚖️",
+  fiches: [
+    { id: "in1", title: "La Constitution de la Ve République", when: "depuis 1958",
+      text: [
+        "La **Constitution** est le texte le plus important de l'État : elle fixe l'organisation des pouvoirs. Celle de la **Ve République** est adoptée par **référendum** le **28 septembre 1958** et promulguée le **4 octobre 1958**, à l'initiative du général **de Gaulle**.",
+        "Depuis le référendum de **1962**, le **président de la République** est élu au **suffrage universel direct**. Son mandat dure **cinq ans** (le **quinquennat**) depuis le référendum de **2000** ; il ne peut pas faire plus de deux mandats de suite. Il vit et travaille au palais de l'**Élysée**.",
+        "Le **Conseil constitutionnel** vérifie que les lois respectent la Constitution ; il compte **9 membres** nommés pour **9 ans**. Le préambule de la Constitution renvoie à la **Déclaration des droits de l'homme et du citoyen** de 1789. La Constitution a été révisée plus de vingt fois."
+      ],
+      keys: ["Constitution de la Ve République : 4 octobre 1958", "Président élu au suffrage universel direct depuis 1962", "Quinquennat : 5 ans, depuis le référendum de 2000", "Conseil constitutionnel : 9 membres, 9 ans"],
+      cards: [
+        { q: "En quelle année est adoptée la Constitution de la Ve République ?", a: "1958", d: ["1946", "1962", "1981"] },
+        { q: "Qui est à l'origine de la Constitution de la Ve République ?", a: "Charles de Gaulle", d: ["Georges Pompidou", "René Coty", "François Mitterrand"] },
+        { q: "Depuis quand le président de la République est-il élu au suffrage universel direct ?", a: "1962", d: ["1958", "1946", "2000"] },
+        { q: "Combien de temps dure le mandat du président de la République ?", a: "5 ans", d: ["4 ans", "6 ans", "7 ans"] },
+        { q: "Où siège le président de la République ?", a: "Au palais de l'Élysée", d: ["À l'hôtel Matignon", "Au palais Bourbon", "Au palais du Luxembourg"] },
+        { q: "Quelle institution vérifie que les lois respectent la Constitution ?", a: "Le Conseil constitutionnel", d: ["Le Conseil d'État", "La Cour de cassation", "Le Sénat"] },
+        { q: "Combien de membres nommés compte le Conseil constitutionnel ?", a: "9", d: ["5", "12", "15"] },
+        { q: "Quel texte de 1789 est cité dans le préambule de la Constitution ?", a: "La Déclaration des droits de l'homme et du citoyen", d: ["Le Code civil", "Le serment du Jeu de paume", "La Déclaration d'indépendance"] }
+      ] },
+    { id: "in2", title: "Le Parlement et le gouvernement", when: "",
+      text: [
+        "Le **Parlement** vote les lois. Il a deux chambres : l'**Assemblée nationale** (**577 députés**, élus pour **5 ans** au suffrage universel direct, au **palais Bourbon**) et le **Sénat** (**348 sénateurs**, élus pour **6 ans** par des élus locaux, au **palais du Luxembourg**).",
+        "Un texte de loi fait la **navette** entre les deux chambres ; en cas de désaccord, l'Assemblée nationale a le **dernier mot**. Les députés peuvent renverser le gouvernement en votant une **motion de censure**. L'**article 49.3** permet au gouvernement de faire adopter un texte sans vote, sauf si une motion de censure est votée.",
+        "Le **Premier ministre**, nommé par le président, dirige le **gouvernement** depuis l'**hôtel Matignon**. Les ministres sont réunis chaque semaine en **Conseil des ministres**, présidé par le président de la République."
+      ],
+      keys: ["Assemblée nationale : 577 députés, 5 ans, palais Bourbon", "Sénat : 348 sénateurs, 6 ans, palais du Luxembourg", "Désaccord : l'Assemblée a le dernier mot ; motion de censure ; 49.3", "Premier ministre : Matignon"],
+      cards: [
+        { q: "Combien y a-t-il de députés à l'Assemblée nationale ?", a: "577", d: ["348", "450", "925"] },
+        { q: "Combien y a-t-il de sénateurs ?", a: "348", d: ["577", "200", "101"] },
+        { q: "Où siège l'Assemblée nationale ?", a: "Au palais Bourbon", d: ["Au palais du Luxembourg", "Au palais de l'Élysée", "À l'hôtel Matignon"] },
+        { q: "Où siège le Sénat ?", a: "Au palais du Luxembourg", d: ["Au palais Bourbon", "Au Louvre", "Au palais de Justice"] },
+        { q: "Pour combien d'années sont élus les sénateurs ?", a: "6 ans", d: ["5 ans", "7 ans", "9 ans"] },
+        { q: "Où travaille le Premier ministre ?", a: "À l'hôtel Matignon", d: ["Au palais de l'Élysée", "Au palais Bourbon", "Au Quai d'Orsay"] },
+        { q: "Quel vote permet aux députés de renverser le gouvernement ?", a: "Une motion de censure", d: ["Un référendum", "Une question au gouvernement", "Une navette"] },
+        { q: "En cas de désaccord entre les deux chambres, qui a le dernier mot ?", a: "L'Assemblée nationale", d: ["Le Sénat", "Le Conseil constitutionnel", "Le président de la République"] }
+      ] },
+    { id: "in3", title: "La justice", when: "",
+      text: [
+        "En **1748**, **Montesquieu** défend dans *De l'esprit des lois* la **séparation des pouvoirs** : le pouvoir **législatif** (faire les lois), **exécutif** (les appliquer) et **judiciaire** (juger) doivent être confiés à des personnes différentes.",
+        "La loi distingue trois types d'infractions, de la moins grave à la plus grave : la **contravention** (jugée par le tribunal de police), le **délit** (tribunal correctionnel) et le **crime** (cour d'assises, avec des **jurés** tirés au sort parmi les citoyens). Tout suspect est **présumé innocent** tant qu'il n'a pas été condamné.",
+        "La plus haute juridiction pour les affaires entre personnes et les affaires pénales est la **Cour de cassation** ; pour les litiges avec l'administration, c'est le **Conseil d'État**. La **peine de mort** est abolie en France en **1981**, grâce au garde des Sceaux **Robert Badinter**."
+      ],
+      keys: ["Séparation des pouvoirs : Montesquieu (1748)", "Contravention, délit, crime : de la moins grave à la plus grave", "Cour d'assises : jurés tirés au sort ; présomption d'innocence", "Peine de mort abolie en 1981 (Robert Badinter)"],
+      cards: [
+        { q: "Quel philosophe a théorisé la séparation des pouvoirs ?", a: "Montesquieu", d: ["Voltaire", "Rousseau", "Diderot"] },
+        { q: "Quels sont les trois pouvoirs à séparer ?", a: "Législatif, exécutif et judiciaire", d: ["Militaire, religieux et royal", "Local, national et européen", "Législatif, médiatique et économique"] },
+        { q: "Quelle est l'infraction la plus grave ?", a: "Le crime", d: ["Le délit", "La contravention", "La faute"] },
+        { q: "Quelle juridiction juge les crimes, avec des jurés ?", a: "La cour d'assises", d: ["Le tribunal correctionnel", "Le tribunal de police", "Le Conseil d'État"] },
+        { q: "Quelle juridiction juge les délits ?", a: "Le tribunal correctionnel", d: ["La cour d'assises", "Le tribunal de police", "La Cour de cassation"] },
+        { q: "Comment s'appelle le principe selon lequel un suspect n'est pas coupable avant d'être condamné ?", a: "La présomption d'innocence", d: ["Le secret de l'instruction", "Le droit au silence", "L'habeas corpus"] },
+        { q: "En quelle année la peine de mort est-elle abolie en France ?", a: "1981", d: ["1945", "1968", "1990"] },
+        { q: "Quel ministre a porté l'abolition de la peine de mort ?", a: "Robert Badinter", d: ["Simone Veil", "Jack Lang", "Michel Rocard"] }
+      ] },
+    { id: "in4", title: "Droits et libertés", when: "1789 – aujourd'hui",
+      text: [
+        "Le **26 août 1789**, la **Déclaration des droits de l'homme et du citoyen** proclame : « Les hommes naissent et demeurent libres et égaux en droits. » L'**esclavage** est définitivement aboli dans les colonies françaises en **1848**, grâce à **Victor Schœlcher**.",
+        "Le **10 décembre 1948**, à **Paris**, l'ONU adopte la **Déclaration universelle des droits de l'homme**, préparée notamment par le Français **René Cassin** et l'Américaine **Eleanor Roosevelt**. En Europe, la **Cour européenne des droits de l'homme** siège à **Strasbourg**.",
+        "La loi de **1881** garantit la **liberté de la presse** ; celle de **1905** fonde la **laïcité** (séparation des Églises et de l'État). Les Françaises votent depuis **1944** (premier vote en 1945). En **2024**, la liberté de recourir à l'**IVG** est inscrite dans la Constitution."
+      ],
+      keys: ["Déclaration des droits de l'homme : 26 août 1789", "Abolition de l'esclavage : 1848 (Victor Schœlcher)", "Déclaration universelle : 10 décembre 1948, Paris (René Cassin)", "Presse : 1881 ; laïcité : 1905 ; IVG dans la Constitution : 2024"],
+      cards: [
+        { q: "En quelle année est rédigée la Déclaration des droits de l'homme et du citoyen ?", a: "1789", d: ["1793", "1848", "1905"] },
+        { q: "Qui a fait abolir l'esclavage dans les colonies françaises en 1848 ?", a: "Victor Schœlcher", d: ["Victor Hugo", "Jean Jaurès", "Lamartine"] },
+        { q: "Dans quelle ville est adoptée la Déclaration universelle des droits de l'homme en 1948 ?", a: "Paris", d: ["New York", "Genève", "Londres"] },
+        { q: "Quel juriste français a participé à la rédaction de la Déclaration universelle de 1948 ?", a: "René Cassin", d: ["Jean Moulin", "Robert Schuman", "Léon Blum"] },
+        { q: "Où siège la Cour européenne des droits de l'homme ?", a: "Strasbourg", d: ["Bruxelles", "La Haye", "Luxembourg"] },
+        { q: "Quelle loi de 1905 fonde la laïcité ?", a: "La loi de séparation des Églises et de l'État", d: ["La loi Ferry", "La loi sur la liberté de la presse", "Le Concordat"] },
+        { q: "En quelle année est votée la grande loi sur la liberté de la presse ?", a: "1881", d: ["1789", "1905", "1945"] },
+        { q: "En quelle année la liberté de recourir à l'IVG est-elle inscrite dans la Constitution ?", a: "2024", d: ["1975", "2001", "2018"] }
+      ] },
+    { id: "in5", title: "L'Union européenne", when: "depuis 1950",
+      text: [
+        "Le **9 mai 1950**, le ministre français **Robert Schuman** propose de mettre en commun le charbon et l'acier : c'est l'acte de naissance de la construction européenne (le 9 mai est la **fête de l'Europe**). Avec **Jean Monnet**, il est l'un des « pères de l'Europe ». En **1957**, le **traité de Rome** crée la Communauté économique européenne, à **six pays** : France, Allemagne de l'Ouest, Italie, Belgique, Pays-Bas, Luxembourg.",
+        "Le **traité de Maastricht** (**1992**) crée l'**Union européenne**. Elle compte **27 pays** depuis la sortie du **Royaume-Uni** (le **Brexit**, en **2020**). L'**espace Schengen** permet de franchir les frontières intérieures sans contrôle systématique.",
+        "La **Commission européenne** siège à **Bruxelles** ; le **Parlement européen**, élu au suffrage universel direct depuis **1979**, siège à **Strasbourg** ; la **Cour de justice** de l'UE, à **Luxembourg**. Les **12 étoiles** du drapeau ne représentent pas les pays : c'est un symbole d'unité et de perfection."
+      ],
+      keys: ["9 mai 1950 : déclaration Schuman (fête de l'Europe)", "Traité de Rome (1957) : 6 pays fondateurs", "Maastricht (1992) : Union européenne ; 27 pays depuis le Brexit (2020)", "Commission : Bruxelles ; Parlement : Strasbourg (élu depuis 1979)"],
+      cards: [
+        { q: "Quel jour est la fête de l'Europe ?", a: "Le 9 mai", d: ["Le 1er janvier", "Le 14 juillet", "Le 11 novembre"] },
+        { q: "Quel ministre français propose en 1950 de mettre en commun le charbon et l'acier ?", a: "Robert Schuman", d: ["Jean Monnet", "Charles de Gaulle", "Jacques Delors"] },
+        { q: "Quel traité crée la Communauté économique européenne en 1957 ?", a: "Le traité de Rome", d: ["Le traité de Maastricht", "Le traité de Versailles", "Le traité de Lisbonne"] },
+        { q: "Combien de pays fondent la Communauté économique européenne en 1957 ?", a: "6", d: ["3", "9", "12"] },
+        { q: "Quel traité crée l'Union européenne en 1992 ?", a: "Le traité de Maastricht", d: ["Le traité de Rome", "Le traité de Nice", "Le traité de Paris"] },
+        { q: "Combien de pays compte l'Union européenne depuis le Brexit ?", a: "27", d: ["25", "28", "30"] },
+        { q: "Où siège le Parlement européen ?", a: "Strasbourg", d: ["Bruxelles", "Luxembourg", "Francfort"] },
+        { q: "Que représentent les 12 étoiles du drapeau européen ?", a: "L'unité et la perfection", d: ["Les 12 pays fondateurs", "Les 12 mois de l'année", "Les 12 institutions"] }
+      ] },
+    { id: "in6", title: "Les organisations internationales", when: "depuis 1863",
+      text: [
+        "En **1863**, à **Genève**, le Suisse **Henry Dunant** fonde la **Croix-Rouge** pour secourir les blessés de guerre ; il reçoit, avec le Français Frédéric Passy, le premier prix Nobel de la paix en **1901**.",
+        "L'**Organisation des Nations unies** (**ONU**) est créée en **1945**, après la Seconde Guerre mondiale, pour maintenir la paix ; son siège est à **New York**. Elle réunit **193 États**. Au **Conseil de sécurité**, cinq membres permanents ont un **droit de veto** : les **États-Unis**, la **Russie**, la **Chine**, le **Royaume-Uni** et la **France**.",
+        "Parmi ses agences : l'**UNESCO** (éducation, science, culture), dont le siège est à **Paris**, et l'**OMS** (santé), à **Genève**. La **Cour internationale de justice** et la **Cour pénale internationale** siègent à **La Haye**, aux Pays-Bas. L'**OTAN**, alliance militaire créée en **1949**, a son siège à **Bruxelles**."
+      ],
+      keys: ["Croix-Rouge : 1863, Genève (Henry Dunant)", "ONU : 1945, New York, 193 États", "Veto : États-Unis, Russie, Chine, Royaume-Uni, France", "UNESCO : Paris ; OMS : Genève ; La Haye : cours internationales ; OTAN (1949) : Bruxelles"],
+      cards: [
+        { q: "Qui a fondé la Croix-Rouge ?", a: "Henry Dunant", d: ["Florence Nightingale", "Louis Pasteur", "Alfred Nobel"] },
+        { q: "En quelle année est créée l'ONU ?", a: "1945", d: ["1919", "1949", "1957"] },
+        { q: "Où se trouve le siège de l'ONU ?", a: "New York", d: ["Genève", "Paris", "Washington"] },
+        { q: "Combien de membres permanents compte le Conseil de sécurité de l'ONU ?", a: "5", d: ["3", "7", "10"] },
+        { q: "Lequel de ces pays n'est pas membre permanent du Conseil de sécurité ?", a: "L'Allemagne", d: ["La France", "La Chine", "Le Royaume-Uni"] },
+        { q: "Dans quelle ville se trouve le siège de l'UNESCO ?", a: "Paris", d: ["Genève", "Rome", "Vienne"] },
+        { q: "Dans quelle ville siège la Cour pénale internationale ?", a: "La Haye", d: ["Genève", "Strasbourg", "Bruxelles"] },
+        { q: "En quelle année est créée l'OTAN ?", a: "1949", d: ["1945", "1957", "1991"] }
+      ] }
+  ]
+});
+
 /* Frise chronologique. Une ligne par élément, reliée à une fiche :
    ["e", année, null, libellé, détail, fiche]                 évènement (année < 0 = av. J.-C.)
    ["s", début, fin, libellé, détail, fiche]                  période
@@ -2602,7 +2711,13 @@ CG.frise = [
   ["e", 1954, null, "Invention de la TVA", "Par Maurice Lauré, en France.", "ec5"],
   ["e", 1973, null, "Premier choc pétrolier", "Fin des Trente Glorieuses.", "ec3"],
   ["e", 2002, null, "L'euro dans les porte-monnaie", "Billets et pièces le 1er janvier.", "ec1"],
-  ["e", 2008, null, "Faillite de Lehman Brothers", "Début de la crise financière mondiale.", "ec3"]
+  ["e", 2008, null, "Faillite de Lehman Brothers", "Début de la crise financière mondiale.", "ec3"],
+  /* ---------------- Droit et institutions */
+  ["p", 1689, 1755, "Montesquieu", "Philosophe : De l'esprit des lois (1748), la séparation des pouvoirs.", "in3", "Montesquieu"],
+  ["e", 1863, null, "Fondation de la Croix-Rouge", "À Genève, par Henry Dunant.", "in6"],
+  ["e", 1948.9, null, "Déclaration universelle des droits de l'homme", "Adoptée par l'ONU à Paris, le 10 décembre.", "in4"],
+  ["e", 1950.4, null, "Déclaration Schuman", "Le 9 mai : naissance de la construction européenne.", "in5"],
+  ["e", 1992, null, "Traité de Maastricht", "Création de l'Union européenne.", "in5"]
 ];
 
 /* Aide à la lecture des fiches : un titre par paragraphe (h) et une astuce pour retenir (memo).
@@ -2771,7 +2886,19 @@ CG.lecture = {
   ec5: { h: ["Impôt sur le revenu et TVA", "La Sécurité sociale", "Le budget de l'État"],
     memo: "La TVA, inventée en France, rapporte plus à l'État que l'impôt sur le revenu." },
   ec6: { h: ["Canaux et conteneurs", "L'OMC et le marché unique", "Les grandes puissances économiques"],
-    memo: "Suez 1869, Panama 1914 : le second relie Atlantique et Pacifique." }
+    memo: "Suez 1869, Panama 1914 : le second relie Atlantique et Pacifique." },
+  in1: { h: ["Une Constitution pour la Ve République", "Le président de la République", "Le Conseil constitutionnel"],
+    memo: "1958 : la Constitution ; 1962 : le président élu par tous ; 2000 : le mandat passe à 5 ans." },
+  in2: { h: ["Les deux chambres du Parlement", "Comment se fait une loi", "Le Premier ministre et le gouvernement"],
+    memo: "Palais Bourbon = députés (577) ; Luxembourg = sénateurs (348) ; Matignon = Premier ministre." },
+  in3: { h: ["La séparation des pouvoirs", "Contravention, délit, crime", "Les hautes juridictions et la peine de mort"],
+    memo: "Contravention → tribunal de police ; délit → correctionnel ; crime → assises." },
+  in4: { h: ["De 1789 à l'abolition de l'esclavage", "La Déclaration universelle de 1948", "Les grandes lois de liberté"],
+    memo: "Deux déclarations, deux dates : 1789 (la France) et 1948 (l'ONU, à Paris)." },
+  in5: { h: ["La naissance de l'Europe", "De Maastricht au Brexit", "Les institutions européennes"],
+    memo: "Bruxelles : la Commission ; Strasbourg : le Parlement ; Luxembourg : la Cour de justice ; Francfort : la BCE." },
+  in6: { h: ["La Croix-Rouge", "L'ONU et le Conseil de sécurité", "Agences, cours et alliances"],
+    memo: "Les 5 du veto sont les vainqueurs de 1945 : États-Unis, Russie (alors URSS), Chine, Royaume-Uni, France." }
 };
 
 /* Fiches racontées (0.23) : une accroche en tête, « pourquoi c'est important » et une anecdote « le saviez-vous ? ».
@@ -3029,7 +3156,25 @@ CG.story = {
     fun: 'La TVA, inventée en France en 1954, est aujourd\'hui utilisée dans la plupart des pays du monde.' },
   ec6: { hook: 'Ton téléphone a sans doute fait plusieurs fois le tour du monde avant d\'arriver dans ta poche.',
     why: 'La mondialisation explique les prix, les emplois et les grandes tensions entre pays.',
-    fun: 'Le conteneur, simple boîte en métal, a tellement fait baisser le coût du transport qu\'il est considéré comme l\'une des inventions qui ont changé le commerce mondial.' }
+    fun: 'Le conteneur, simple boîte en métal, a tellement fait baisser le coût du transport qu\'il est considéré comme l\'une des inventions qui ont changé le commerce mondial.' },
+  in1: { hook: 'Qui décide quoi en France ? La réponse tient dans un texte d\'une centaine d\'articles : la Constitution.',
+    why: 'La Constitution fixe les règles du jeu politique : élections, pouvoirs du président, rôle du Parlement.',
+    fun: 'Les anciens présidents de la République peuvent siéger à vie au Conseil constitutionnel, en plus des 9 membres nommés.' },
+  in2: { hook: 'Une loi naît d\'un projet, passe d\'une chambre à l\'autre et peut être réécrite des dizaines de fois avant d\'être adoptée.',
+    why: 'Comprendre le Parlement aide à suivre l\'actualité : votes, motions de censure, 49.3.',
+    fun: 'Le Sénat siège au palais du Luxembourg, construit au XVIIe siècle pour la reine Marie de Médicis.' },
+  in3: { hook: 'Pour que la justice soit juste, ceux qui font les lois ne doivent pas être ceux qui jugent.',
+    why: 'Connaître la justice, c\'est connaître ses droits : présomption d\'innocence, droit à un avocat, possibilité de faire appel.',
+    fun: 'N\'importe quel citoyen inscrit sur les listes électorales peut être tiré au sort pour être juré de cour d\'assises.' },
+  in4: { hook: '« Les hommes naissent et demeurent libres et égaux en droits » : une phrase de 1789 toujours en vigueur.',
+    why: 'Ces textes protègent les libertés de chacun : s\'exprimer, croire ou ne pas croire, s\'informer, voter.',
+    fun: 'Chaque 10 décembre, on célèbre la Journée des droits de l\'homme, en souvenir de la Déclaration universelle adoptée à Paris en 1948.' },
+  in5: { hook: 'Après deux guerres mondiales, d\'anciens ennemis décident de mettre en commun le charbon et l\'acier pour ne plus se faire la guerre.',
+    why: 'Une grande partie des lois qui s\'appliquent en France viennent de décisions prises au niveau européen.',
+    fun: 'Le drapeau européen a toujours 12 étoiles, quel que soit le nombre de pays membres.' },
+  in6: { hook: 'Après 1945, les pays du monde créent une organisation pour se parler plutôt que se battre : l\'ONU.',
+    why: 'Ces organisations interviennent dans les guerres, les crises humanitaires, la santé mondiale et la protection du patrimoine.',
+    fun: 'Le drapeau de la Croix-Rouge reprend celui de la Suisse en inversant les couleurs, en hommage au pays de son fondateur.' }
 };
 
 /* Pays pour « Où se trouve… ? » (Natural Earth 1:50m, domaine public, simplifié par source-culture/gen_carte.js) : n nom, c continent, cap capitale, p contours (x = (lon+180)*5, y = (90-lat)*5) */
