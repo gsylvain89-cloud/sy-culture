@@ -546,7 +546,7 @@ body.playing .rd-nav { bottom: 88px; }
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.26.0 · build du 12/12 à 12:50">v0.26.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.27.0 · build du 12/12 à 12:53">v0.27.0</span></h1></div>
   <span class="sync" id="sync" hidden></span>
   <button type="button" class="syncbtn" data-act="sync-box" title="Synchroniser la progression entre le PC et l'iPhone" aria-label="Synchro">🔄<span class="lbl"> Synchro</span></button>
   <nav class="nav" aria-label="Sections">
@@ -2388,6 +2388,115 @@ CG.themes.push({
   ]
 });
 
+/* Culture générale : Philosophie (0.27). Complète la fiche « Les grands philosophes » (ar9). */
+CG.themes.push({
+  id: "ph", name: "Philosophie", short: "Philo", color: "#6b4c9a", icon: "🤔",
+  fiches: [
+    { id: "ph1", title: "Les philosophes de la Grèce antique", when: "Ve – IIIe siècle av. J.-C.",
+      text: [
+        "Le mot **philosophie** veut dire en grec « **amour de la sagesse** ». À Athènes, **Socrate** interroge les passants pour leur faire découvrir ce qu'ils savent déjà : il compare sa méthode, la **maïeutique**, au métier de sage-femme de sa mère. « Tout ce que je sais, c'est que je ne sais rien. »",
+        "Son élève **Platon** fonde l'**Académie** à Athènes ; dans *La République*, il raconte l'**allégorie de la caverne** : des prisonniers prennent des ombres pour la réalité. **Aristote**, élève de Platon, fonde le **Lycée**, invente la **logique** et écrit que « l'homme est un **animal politique** ».",
+        "Vers **300 av. J.-C.**, **Épicure** enseigne que le bonheur est l'absence de troubles, grâce à des plaisirs simples et modérés. **Zénon de Kition** fonde le **stoïcisme**, qui doit son nom au portique (*stoa*) où il enseignait."
+      ],
+      keys: ["Philosophie : « amour de la sagesse »", "Socrate : la maïeutique ; « je sais que je ne sais rien »", "Platon : l'Académie, la caverne ; Aristote : le Lycée, la logique", "Épicure : plaisirs simples ; Zénon : le stoïcisme"],
+      cards: [
+        { q: "Que signifie le mot « philosophie » en grec ?", a: "Amour de la sagesse", d: ["Science des nombres", "Art de parler", "Étude des dieux"] },
+        { q: "Comment s'appelle la méthode de Socrate, comparée au métier de sage-femme ?", a: "La maïeutique", d: ["La dialectique", "La rhétorique", "La sophistique"] },
+        { q: "Quel philosophe a fondé l'Académie à Athènes ?", a: "Platon", d: ["Aristote", "Socrate", "Épicure"] },
+        { q: "Dans quel ouvrage Platon raconte-t-il l'allégorie de la caverne ?", a: "La République", d: ["Le Banquet", "L'Odyssée", "Les Politiques"] },
+        { q: "Quel philosophe a fondé le Lycée ?", a: "Aristote", d: ["Platon", "Socrate", "Zénon"] },
+        { q: "Qui a écrit que « l'homme est un animal politique » ?", a: "Aristote", d: ["Platon", "Machiavel", "Rousseau"] },
+        { q: "D'où vient le nom du stoïcisme ?", a: "Du portique (stoa) où enseignait Zénon", d: ["Du nom de son fondateur", "D'une île grecque", "D'un mot latin signifiant « courage »"] },
+        { q: "Pour Épicure, en quoi consiste le bonheur ?", a: "L'absence de troubles, grâce à des plaisirs simples", d: ["La richesse et le pouvoir", "Le plaisir sans limite", "La souffrance acceptée"] }
+      ] },
+    { id: "ph2", title: "Les Lumières", when: "XVIIIe siècle",
+      text: [
+        "Au **XVIIIe siècle**, les philosophes des **Lumières** veulent éclairer les esprits par la **raison** et combattre l'ignorance, l'intolérance et l'arbitraire du pouvoir. L'Allemand **Kant** résume leur devise : « **Ose penser par toi-même !** »",
+        "**Voltaire** défend la **tolérance** (il prend la défense de Jean **Calas**, protestant injustement exécuté) et se moque des certitudes dans *Candide* (**1759**), qui se termine par : « Il faut cultiver notre jardin. » **Montesquieu** critique la monarchie absolue dans les *Lettres persanes* et *De l'esprit des lois*.",
+        "**Jean-Jacques Rousseau** écrit *Du contrat social* (**1762**) : « L'homme est né libre, et partout il est dans les fers. » **Diderot** et **d'Alembert** dirigent l'***Encyclopédie*** (1751-1772), qui rassemble les connaissances de leur temps. Leurs idées inspireront la Révolution française."
+      ],
+      keys: ["Lumières : la raison contre l'ignorance ; Kant : « Ose penser »", "Voltaire : tolérance, affaire Calas, Candide (1759)", "Rousseau : Du contrat social (1762)", "Diderot et d'Alembert : l'Encyclopédie"],
+      cards: [
+        { q: "Quel siècle est appelé le siècle des Lumières ?", a: "Le XVIIIe siècle", d: ["Le XVIe siècle", "Le XVIIe siècle", "Le XIXe siècle"] },
+        { q: "Quel philosophe des Lumières a écrit Candide ?", a: "Voltaire", d: ["Rousseau", "Diderot", "Montesquieu"] },
+        { q: "Par quelle phrase se termine Candide ?", a: "« Il faut cultiver notre jardin »", d: ["« Je pense, donc je suis »", "« Ose penser par toi-même »", "« L'homme est un loup pour l'homme »"] },
+        { q: "Quelle affaire Voltaire défend-il au nom de la tolérance ?", a: "L'affaire Calas", d: ["L'affaire Dreyfus", "L'affaire du collier", "L'affaire des poisons"] },
+        { q: "Qui a écrit Du contrat social ?", a: "Jean-Jacques Rousseau", d: ["Voltaire", "Montesquieu", "Diderot"] },
+        { q: "Qui dirige l'Encyclopédie avec d'Alembert ?", a: "Diderot", d: ["Voltaire", "Rousseau", "Buffon"] },
+        { q: "Quel philosophe des Lumières a écrit les Lettres persanes ?", a: "Montesquieu", d: ["Voltaire", "Diderot", "Rousseau"] },
+        { q: "Quel philosophe allemand résume les Lumières par « Ose penser par toi-même » ?", a: "Kant", d: ["Hegel", "Nietzsche", "Marx"] }
+      ] },
+    { id: "ph3", title: "Bien vivre : morale et bonheur", when: "de l'Antiquité au XIXe siècle",
+      text: [
+        "Les **stoïciens** enseignent à distinguer **ce qui dépend de nous** (nos jugements, nos actions) de ce qui n'en dépend pas. Parmi eux : **Épictète**, un ancien esclave, **Sénèque**, précepteur de l'empereur Néron, et l'empereur **Marc Aurèle**, auteur des *Pensées pour moi-même*.",
+        "Au XVIe siècle, **Montaigne** s'observe lui-même dans les *Essais* (**1580**) ; sa devise est « **Que sais-je ?** ». À la fin du XVIIIe siècle, **Kant** affirme qu'une action est morale si l'on peut vouloir que tout le monde agisse de la même façon : c'est l'**impératif catégorique**.",
+        "Les Anglais **Jeremy Bentham** et **John Stuart Mill** défendent l'**utilitarisme** : la bonne action est celle qui produit **le plus grand bonheur pour le plus grand nombre**."
+      ],
+      keys: ["Stoïciens : distinguer ce qui dépend de nous (Épictète, Sénèque, Marc Aurèle)", "Montaigne : les Essais (1580), « Que sais-je ? »", "Kant : l'impératif catégorique", "Utilitarisme (Bentham, Mill) : le plus grand bonheur du plus grand nombre"],
+      cards: [
+        { q: "Que conseillent les stoïciens ?", a: "Distinguer ce qui dépend de nous de ce qui n'en dépend pas", d: ["Rechercher tous les plaisirs", "Fuir la société", "Douter de tout"] },
+        { q: "Quel empereur romain a écrit les Pensées pour moi-même ?", a: "Marc Aurèle", d: ["Néron", "Auguste", "Hadrien"] },
+        { q: "De quel empereur Sénèque était-il le précepteur ?", a: "Néron", d: ["Jules César", "Marc Aurèle", "Caligula"] },
+        { q: "Quel philosophe stoïcien était un ancien esclave ?", a: "Épictète", d: ["Sénèque", "Zénon", "Diogène"] },
+        { q: "Quelle est la devise de Montaigne ?", a: "« Que sais-je ? »", d: ["« Connais-toi toi-même »", "« Ose savoir »", "« Je pense, donc je suis »"] },
+        { q: "Comment s'appelle l'ouvrage de Montaigne publié en 1580 ?", a: "Les Essais", d: ["Les Pensées", "Les Méditations", "Les Caractères"] },
+        { q: "Quel philosophe a formulé l'impératif catégorique ?", a: "Kant", d: ["Descartes", "Hume", "Spinoza"] },
+        { q: "Quelle doctrine vise « le plus grand bonheur du plus grand nombre » ?", a: "L'utilitarisme", d: ["Le stoïcisme", "L'existentialisme", "Le scepticisme"] }
+      ] },
+    { id: "ph4", title: "La raison et le doute", when: "XVIIe siècle",
+      text: [
+        "Dans le *Discours de la méthode* (**1637**), **René Descartes** décide de **douter de tout** pour trouver une vérité certaine : même s'il doute, il pense, donc il existe. « **Je pense, donc je suis.** » Il distingue l'esprit et le corps.",
+        "**Blaise Pascal**, mathématicien et philosophe, invente à 19 ans une machine à calculer, la **Pascaline**. Dans les *Pensées*, il écrit que l'homme est un « **roseau pensant** » et que « **le cœur a ses raisons que la raison ne connaît point** ». Son **pari** : on a plus à gagner qu'à perdre à croire en Dieu.",
+        "Le Hollandais **Baruch Spinoza**, dans l'*Éthique* (publiée en **1677**), identifie Dieu et la Nature et voit dans la **joie** et la connaissance le chemin de la liberté."
+      ],
+      keys: ["Descartes : Discours de la méthode (1637), doute, « Je pense, donc je suis »", "Pascal : la Pascaline, le roseau pensant, le pari", "« Le cœur a ses raisons que la raison ne connaît point »", "Spinoza : l'Éthique, Dieu ou la Nature"],
+      cards: [
+        { q: "Dans quel ouvrage Descartes écrit-il « Je pense, donc je suis » ?", a: "Le Discours de la méthode", d: ["Les Pensées", "L'Éthique", "Les Essais"] },
+        { q: "Par quoi Descartes commence-t-il sa recherche de la vérité ?", a: "Douter de tout", d: ["Croire ce qu'enseignent les anciens", "Observer les étoiles", "Prier"] },
+        { q: "Comment s'appelle la machine à calculer inventée par Pascal ?", a: "La Pascaline", d: ["La Cartésienne", "Le Boulier", "La Calculette"] },
+        { q: "À quoi Pascal compare-t-il l'homme ?", a: "À un roseau pensant", d: ["À un loup", "À une fourmi", "À un animal politique"] },
+        { q: "Qui a écrit « Le cœur a ses raisons que la raison ne connaît point » ?", a: "Pascal", d: ["Descartes", "Montaigne", "Rousseau"] },
+        { q: "Qu'est-ce que le « pari » de Pascal ?", a: "On a plus à gagner qu'à perdre à croire en Dieu", d: ["Une méthode de calcul des probabilités au jeu", "Un défi lancé à Descartes", "Une loi de physique"] },
+        { q: "Quel philosophe identifie Dieu et la Nature dans l'Éthique ?", a: "Spinoza", d: ["Descartes", "Pascal", "Leibniz"] },
+        { q: "En quelle année paraît le Discours de la méthode ?", a: "1637", d: ["1580", "1689", "1762"] }
+      ] },
+    { id: "ph5", title: "Les penseurs modernes", when: "XIXe – XXe siècle",
+      text: [
+        "L'Allemand **Friedrich Nietzsche** annonce que « **Dieu est mort** » (*Le Gai Savoir*, 1882) et appelle chacun à créer ses propres valeurs. Le médecin autrichien **Sigmund Freud** fonde la **psychanalyse** : une grande partie de notre vie psychique est **inconsciente** ; il s'intéresse aux rêves et aux lapsus.",
+        "Après la guerre, **Jean-Paul Sartre** défend l'**existentialisme** : « l'existence précède l'essence », l'homme est libre et responsable de ce qu'il devient ; il refuse le prix Nobel de littérature en **1964**. **Simone de Beauvoir** écrit *Le Deuxième Sexe* (**1949**) : « **On ne naît pas femme : on le devient.** »",
+        "**Albert Camus** réfléchit à l'**absurde** dans *Le Mythe de Sisyphe* : « il faut imaginer Sisyphe heureux ». **Hannah Arendt**, après le procès d'un responsable nazi, parle de la « **banalité du mal** »."
+      ],
+      keys: ["Nietzsche : « Dieu est mort » ; Freud : la psychanalyse, l'inconscient", "Sartre : l'existentialisme, refuse le Nobel (1964)", "Beauvoir : Le Deuxième Sexe (1949)", "Camus : l'absurde, Sisyphe ; Arendt : la banalité du mal"],
+      cards: [
+        { q: "Quel philosophe a écrit « Dieu est mort » ?", a: "Nietzsche", d: ["Marx", "Sartre", "Freud"] },
+        { q: "Qui a fondé la psychanalyse ?", a: "Sigmund Freud", d: ["Carl Jung", "Jacques Lacan", "Friedrich Nietzsche"] },
+        { q: "Quelle notion est au cœur de la psychanalyse ?", a: "L'inconscient", d: ["L'absurde", "Le contrat social", "Le doute méthodique"] },
+        { q: "Quel philosophe français a refusé le prix Nobel de littérature en 1964 ?", a: "Jean-Paul Sartre", d: ["Albert Camus", "André Malraux", "Michel Foucault"] },
+        { q: "À quel courant philosophique est associé Sartre ?", a: "L'existentialisme", d: ["Le stoïcisme", "Le structuralisme", "L'utilitarisme"] },
+        { q: "Qui a écrit « On ne naît pas femme : on le devient » ?", a: "Simone de Beauvoir", d: ["Simone Veil", "Simone Weil", "George Sand"] },
+        { q: "Dans quel essai Camus écrit-il « il faut imaginer Sisyphe heureux » ?", a: "Le Mythe de Sisyphe", d: ["L'Étranger", "La Peste", "L'Homme révolté"] },
+        { q: "Quelle philosophe a parlé de la « banalité du mal » ?", a: "Hannah Arendt", d: ["Simone de Beauvoir", "Simone Weil", "Rosa Luxemburg"] }
+      ] },
+    { id: "ph6", title: "Les sagesses d'Asie", when: "VIe – Ve siècle av. J.-C.",
+      text: [
+        "En Chine, **Confucius** (VIe – Ve siècle av. J.-C.) enseigne le respect des parents et des anciens, la politesse et le sens du devoir ; ses paroles sont réunies dans les *Entretiens*. Sa pensée a marqué la Chine pendant plus de deux mille ans.",
+        "Le **taoïsme**, attribué au sage **Lao-tseu** et à son livre le *Tao-tö-king*, invite à suivre la **voie** (le *tao*) de la nature, sans forcer les choses. Le symbole du **yin et du yang** représente deux forces opposées et complémentaires.",
+        "En Inde, **Siddhartha Gautama**, le **Bouddha** (« l'Éveillé »), enseigne que la souffrance vient du désir et qu'on peut s'en libérer : c'est le **nirvana**. Au Japon, le bouddhisme **zen** met l'accent sur la méditation."
+      ],
+      keys: ["Confucius : respect, devoir, les Entretiens", "Taoïsme : Lao-tseu, le Tao-tö-king, suivre la voie", "Yin et yang : forces opposées et complémentaires", "Bouddha : la souffrance vient du désir ; nirvana ; zen au Japon"],
+      cards: [
+        { q: "Quel sage chinois enseigne le respect des parents et le sens du devoir ?", a: "Confucius", d: ["Lao-tseu", "Sun Tzu", "Mencius"] },
+        { q: "Comment s'appelle le recueil des paroles de Confucius ?", a: "Les Entretiens", d: ["Le Tao-tö-king", "L'Art de la guerre", "Le Livre des morts"] },
+        { q: "À quel sage est attribué le Tao-tö-king ?", a: "Lao-tseu", d: ["Confucius", "Bouddha", "Gengis Khan"] },
+        { q: "Que signifie le mot « tao » ?", a: "La voie", d: ["La force", "Le ciel", "La sagesse"] },
+        { q: "Que représentent le yin et le yang ?", a: "Deux forces opposées et complémentaires", d: ["Le bien et le mal absolus", "Deux dieux chinois", "Le jour et la nuit seulement"] },
+        { q: "Que signifie le mot « Bouddha » ?", a: "L'Éveillé", d: ["Le Sage", "Le Prince", "Le Maître"] },
+        { q: "Selon le bouddhisme, d'où vient la souffrance ?", a: "Du désir", d: ["Des dieux", "Du destin", "De la société"] },
+        { q: "Dans quel pays s'est développé le bouddhisme zen ?", a: "Le Japon", d: ["L'Inde", "La Thaïlande", "Le Tibet"] }
+      ] }
+  ]
+});
+
 /* Frise chronologique. Une ligne par élément, reliée à une fiche :
    ["e", année, null, libellé, détail, fiche]                 évènement (année < 0 = av. J.-C.)
    ["s", début, fin, libellé, détail, fiche]                  période
@@ -2717,7 +2826,22 @@ CG.frise = [
   ["e", 1863, null, "Fondation de la Croix-Rouge", "À Genève, par Henry Dunant.", "in6"],
   ["e", 1948.9, null, "Déclaration universelle des droits de l'homme", "Adoptée par l'ONU à Paris, le 10 décembre.", "in4"],
   ["e", 1950.4, null, "Déclaration Schuman", "Le 9 mai : naissance de la construction européenne.", "in5"],
-  ["e", 1992, null, "Traité de Maastricht", "Création de l'Union européenne.", "in5"]
+  ["e", 1992, null, "Traité de Maastricht", "Création de l'Union européenne.", "in5"],
+  /* ---------------- Philosophie */
+  ["p", -551, -479, "Confucius", "Sage chinois : respect, devoir (dates traditionnelles).", "ph6", "Confucius"],
+  ["p", -341, -270, "Épicure", "Le bonheur par des plaisirs simples.", "ph1", "Épicure"],
+  ["p", 121, 180, "Marc Aurèle", "Empereur romain et philosophe stoïcien.", "ph3", "Marc_Aurèle"],
+  ["p", 1533, 1592, "Montaigne", "Les Essais : « Que sais-je ? ».", "ph3", "Michel_de_Montaigne"],
+  ["p", 1623, 1662, "Blaise Pascal", "Les Pensées, la Pascaline, le roseau pensant.", "ph4", "Blaise_Pascal"],
+  ["p", 1632, 1677, "Spinoza", "L'Éthique : Dieu ou la Nature.", "ph4", "Baruch_Spinoza"],
+  ["p", 1713, 1784, "Diderot", "Dirige l'Encyclopédie avec d'Alembert.", "ph2", "Denis_Diderot"],
+  ["p", 1724, 1804, "Emmanuel Kant", "« Ose penser par toi-même » ; l'impératif catégorique.", "ph3", "Emmanuel_Kant"],
+  ["p", 1844, 1900, "Friedrich Nietzsche", "« Dieu est mort ».", "ph5", "Friedrich_Nietzsche"],
+  ["p", 1856, 1939, "Sigmund Freud", "Fondateur de la psychanalyse.", "ph5", "Sigmund_Freud"],
+  ["p", 1906, 1975, "Hannah Arendt", "La « banalité du mal ».", "ph5", "Hannah_Arendt"],
+  ["p", 1908, 1986, "Simone de Beauvoir", "Le Deuxième Sexe (1949).", "ph5", "Simone_de_Beauvoir"],
+  ["e", 1751, null, "Début de l'Encyclopédie", "Dirigée par Diderot et d'Alembert.", "ph2"],
+  ["e", 1759, null, "Candide de Voltaire", "« Il faut cultiver notre jardin. »", "ph2"]
 ];
 
 /* Aide à la lecture des fiches : un titre par paragraphe (h) et une astuce pour retenir (memo).
@@ -2898,7 +3022,19 @@ CG.lecture = {
   in5: { h: ["La naissance de l'Europe", "De Maastricht au Brexit", "Les institutions européennes"],
     memo: "Bruxelles : la Commission ; Strasbourg : le Parlement ; Luxembourg : la Cour de justice ; Francfort : la BCE." },
   in6: { h: ["La Croix-Rouge", "L'ONU et le Conseil de sécurité", "Agences, cours et alliances"],
-    memo: "Les 5 du veto sont les vainqueurs de 1945 : États-Unis, Russie (alors URSS), Chine, Royaume-Uni, France." }
+    memo: "Les 5 du veto sont les vainqueurs de 1945 : États-Unis, Russie (alors URSS), Chine, Royaume-Uni, France." },
+  ph1: { h: ["Socrate et la maïeutique", "Platon et Aristote", "Épicure et les stoïciens"],
+    memo: "Socrate → Platon → Aristote → Alexandre le Grand : chacun est l'élève du précédent." },
+  ph2: { h: ["La raison contre l'ignorance", "Voltaire et Montesquieu", "Rousseau et l'Encyclopédie"],
+    memo: "Voltaire : la tolérance ; Montesquieu : la séparation des pouvoirs ; Rousseau : le contrat social." },
+  ph3: { h: ["Les stoïciens", "Montaigne et Kant", "L'utilitarisme"],
+    memo: "Stoïcien : « Change ce que tu peux, accepte le reste. »" },
+  ph4: { h: ["Descartes et le doute", "Pascal", "Spinoza"],
+    memo: "Descartes : la raison ; Pascal : le cœur. Deux contemporains, deux façons de chercher la vérité." },
+  ph5: { h: ["Nietzsche et Freud", "Sartre et Beauvoir", "Camus et Arendt"],
+    memo: "Sartre et Beauvoir formaient un couple célèbre du Paris intellectuel d'après-guerre." },
+  ph6: { h: ["Confucius", "Le taoïsme", "Le Bouddha et le zen"],
+    memo: "Confucius : l'ordre et le devoir ; Lao-tseu : la nature et le lâcher-prise." }
 };
 
 /* Fiches racontées (0.23) : une accroche en tête, « pourquoi c'est important » et une anecdote « le saviez-vous ? ».
@@ -3174,7 +3310,25 @@ CG.story = {
     fun: 'Le drapeau européen a toujours 12 étoiles, quel que soit le nombre de pays membres.' },
   in6: { hook: 'Après 1945, les pays du monde créent une organisation pour se parler plutôt que se battre : l\'ONU.',
     why: 'Ces organisations interviennent dans les guerres, les crises humanitaires, la santé mondiale et la protection du patrimoine.',
-    fun: 'Le drapeau de la Croix-Rouge reprend celui de la Suisse en inversant les couleurs, en hommage au pays de son fondateur.' }
+    fun: 'Le drapeau de la Croix-Rouge reprend celui de la Suisse en inversant les couleurs, en hommage au pays de son fondateur.' },
+  ph1: { hook: 'Il y a 2 500 ans, à Athènes, un homme passe ses journées à poser des questions dans la rue. Il en mourra.',
+    why: 'Les Grecs ont inventé la façon occidentale de raisonner : définir, argumenter, chercher la vérité par la discussion.',
+    fun: 'Diogène vivait, dit-on, dans une grande jarre ; à Alexandre le Grand qui lui proposait ce qu\'il voulait, il aurait répondu : « Ôte-toi de mon soleil. »' },
+  ph2: { hook: 'Au XVIIIe siècle, des philosophes osent critiquer le roi et l\'Église, et risquent la prison pour leurs livres.',
+    why: 'Liberté d\'expression, tolérance, séparation des pouvoirs : beaucoup de nos principes viennent des Lumières.',
+    fun: 'Voltaire a été enfermé deux fois à la Bastille quand il était jeune ; « Voltaire » est un pseudonyme : il s\'appelait François-Marie Arouet.' },
+  ph3: { hook: 'Comment être heureux ? Comment bien agir ? Les philosophes y répondent depuis l\'Antiquité.',
+    why: 'Ces idées aident encore à prendre des décisions et à garder son calme face aux difficultés.',
+    fun: 'Marc Aurèle, l\'homme le plus puissant de son temps, écrivait chaque soir des conseils pour lui-même, sans penser être lu un jour.' },
+  ph4: { hook: 'Et si tout ce que je crois savoir était faux ? Descartes décide de tout remettre en question.',
+    why: 'Le doute méthodique est à la base de l\'esprit scientifique : ne rien accepter sans l\'avoir vérifié.',
+    fun: 'Descartes est mort en 1650 à Stockholm, où il avait été invité à donner des leçons à la reine Christine de Suède, très tôt le matin.' },
+  ph5: { hook: 'Au XXe siècle, les philosophes descendent dans la rue, dans les cafés et dans les journaux.',
+    why: 'Ces penseurs ont changé notre regard sur la liberté, l\'esprit humain, l\'égalité entre femmes et hommes et le mal.',
+    fun: 'Sartre et Beauvoir écrivaient souvent au café de Flore et aux Deux Magots, à Saint-Germain-des-Prés.' },
+  ph6: { hook: 'Bien avant les philosophes grecs, des sages d\'Asie s\'interrogeaient déjà sur la vie bonne.',
+    why: 'Ces sagesses inspirent encore des milliards de personnes, et en Occident la méditation et le zen.',
+    fun: 'Le Bouddha, Confucius et Socrate ont vécu à peu près à la même époque, entre le VIe et le Ve siècle av. J.-C., sans jamais se connaître.' }
 };
 
 /* Pays pour « Où se trouve… ? » (Natural Earth 1:50m, domaine public, simplifié par source-culture/gen_carte.js) : n nom, c continent, cap capitale, p contours (x = (lon+180)*5, y = (90-lat)*5) */
