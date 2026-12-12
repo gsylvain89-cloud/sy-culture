@@ -513,17 +513,34 @@ body.playing .rd-nav { bottom: 88px; }
 .hero.end .st-box { text-align: left; }
 .st-box > b, .rd-memo > b { background: none !important; box-shadow: none !important; border: 0 !important; text-decoration: none !important; padding: 0 !important; }
 
-.ou-map { display: block; width: 100%; aspect-ratio: 4 / 3; margin: 8px 0 14px; border-radius: 12px; border: 1px solid var(--line); }
+.ou-map { display: block; width: 100%; aspect-ratio: 3 / 2; margin: 8px 0 14px; border-radius: 12px; border: 1px solid var(--line); }
 .ou-sea { fill: #dcebf3; }
 .ou-land { fill: #f4f1ea; stroke: #b9b3a5; stroke-linejoin: round; }
 .ou-hit { fill: #e0631f; stroke: #8a3410; stroke-linejoin: round; }
 .ou-ring { fill: none; stroke: #e0631f; opacity: .7; }
 .ou-lab { fill: #6b2a0b; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: .25em; }
+
+/* Où se trouve : tout tient sur un écran de téléphone */
+.ou-fb { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.ou-fb .expl { margin: 0; flex: 1 1 180px; }
+.ou-fb.on { animation: oufb .25s ease-out; }
+@keyframes oufb { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.ou-map.fresh { animation: oumap .3s ease-out; }
+@keyframes oumap { from { opacity: .3; } to { opacity: 1; } }
+@media (max-width: 600px) {
+  .ou-card { padding: 16px 16px 14px !important; }
+  .ou-card .q { font-size: 1.25rem; margin: 2px 0 8px; }
+  .ou-map { max-height: 34vh; margin: 4px auto 10px; }
+  .ou-ch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ou-ch .choice { padding: 12px 10px; font-size: 15px; min-height: 52px; justify-content: center; text-align: center; }
+  .ou-fb { min-height: 46px; margin-top: 8px; }
+  .ou-fb .btn { padding: 10px 16px; }
+}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.23.1 · build du 12/12 à 11:54">v0.23.1</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.23.2 · build du 12/12 à 11:59">v0.23.2</span></h1></div>
   <span class="sync" id="sync" hidden></span>
   <button type="button" class="syncbtn" data-act="sync-box" title="Synchroniser la progression entre le PC et l'iPhone" aria-label="Synchro">🔄<span class="lbl"> Synchro</span></button>
   <nav class="nav" aria-label="Sections">
@@ -4172,17 +4189,17 @@ function ouRounds(n) {
   return out;
 }
 function ouMap(c, showAll) {
-  /* fenêtre centrée sur le pays : 3 fois sa taille, au moins 30° de large, format 4/3 (unités : 5 par degré) */
+  /* fenêtre centrée sur le pays : 3 fois sa taille, au moins 30° de large, format 3/2 (unités : 5 par degré) */
   let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
   c.p.forEach(r => r.split(' ').forEach(q => { const [x, y] = q.split(',').map(Number); if (x < x1) x1 = x; if (x > x2) x2 = x; if (y < y1) y1 = y; if (y > y2) y2 = y; }));
   const cx = (c.lab[0] + 180) * 5, cy = (90 - c.lab[1]) * 5;
-  let w = Math.max(150, (x2 - x1) * 3, (y2 - y1) * 3 * 4 / 3); w = Math.min(w, 900); const h = w * 3 / 4;
+  let w = Math.max(150, (x2 - x1) * 3, (y2 - y1) * 3 * 3 / 2); w = Math.min(w, 900); const h = w * 2 / 3;
   const x0 = cx - w / 2, y0 = Math.max(0, Math.min(cy - h / 2, 900 - h));
   const path = x => x.p.map(r => 'M' + r.replace(/ /g, 'L') + 'Z').join('');
   const vis = x => x.p.some(r => r.split(' ').some(q => { const [px, py] = q.split(','); return px > x0 - 100 && px < x0 + w + 100 && py > y0 - 100 && py < y0 + h + 100; }));
   const others = (CG.carte || []).filter(x => x !== c && vis(x)).map(path).join(''), sw = w / 320;
   const small = (x2 - x1) < w / 12;
-  return '<svg class="ou-map" viewBox="' + x0 + ' ' + y0 + ' ' + w + ' ' + h + '"><rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" class="ou-sea"/>' +
+  return '<svg class="ou-map' + (showAll ? '' : ' fresh') + '" viewBox="' + x0 + ' ' + y0 + ' ' + w + ' ' + h + '"><rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" class="ou-sea"/>' +
     '<path d="' + others + '" class="ou-land" stroke-width="' + sw + '"/><path d="' + path(c) + '" class="ou-hit" stroke-width="' + sw * 1.4 + '"/>' +
     (small ? '<circle cx="' + cx + '" cy="' + cy + '" r="' + w / 22 + '" class="ou-ring" stroke-width="' + sw * 2.5 + '"/>' : '') +
     (showAll ? '<text x="' + cx + '" y="' + (cy - w / 16) + '" class="ou-lab" font-size="' + w / 18 + '">' + esc(c.n) + '</text>' : '') + '</svg>';
@@ -4196,9 +4213,9 @@ function ou() {
   }
   const r = G.R[G.i], c = r.c;
   return '<div class="sess" style="--t:#1f7a8c"><div class="sess-top"><button class="link" data-nav="home">✕ Arrêter</button>' + bar(G.i / G.R.length, '#1f7a8c') + '<span class="muted">' + (G.i + 1) + ' / ' + G.R.length + '</span></div>' +
-    '<div class="qcard"><p class="eyebrow">🗺️ Où se trouve… ? · ' + esc(c.c) + '</p><h2 class="q">Quel est ce pays ?</h2>' + ouMap(c, r.ans != null) +
-    '<div class="choices">' + r.ch.map(n => '<button class="choice' + (r.ans != null ? (n === c.n ? ' ok' : n === r.ans ? ' bad' : '') : '') + '" data-ou="' + esc(n) + '"' + (r.ans != null ? ' disabled' : '') + '><span>' + esc(n) + '</span></button>').join('') + '</div>' +
-    (r.ans != null ? '<p class="expl">' + (r.ans === c.n ? '✓ ' : '✗ C\'était : <b>' + esc(c.n) + '</b>. ') + (c.cap ? 'Capitale : <b>' + esc(c.cap) + '</b>.' : '') + '</p><div class="next"><button class="btn primary" data-act="ou-next">Continuer</button></div>' : '') + '</div></div>';
+    '<div class="qcard ou-card"><p class="eyebrow">🗺️ Où se trouve… ? · ' + esc(c.c) + '</p><h2 class="q">Quel est ce pays ?</h2>' + ouMap(c, r.ans != null) +
+    '<div class="choices ou-ch">' + r.ch.map(n => '<button class="choice' + (r.ans != null ? (n === c.n ? ' ok' : n === r.ans ? ' bad' : '') : '') + '" data-ou="' + esc(n) + '"' + (r.ans != null ? ' disabled' : '') + '><span>' + esc(n) + '</span></button>').join('') + '</div>' +
+    '<div class="ou-fb' + (r.ans != null ? ' on' : '') + '">' + (r.ans != null ? '<p class="expl">' + (r.ans === c.n ? '✓ ' : '✗ C\'était <b>' + esc(c.n) + '</b>. ') + (c.cap ? 'Capitale : <b>' + esc(c.cap) + '</b>.' : '') + '</p><button class="btn primary" data-act="ou-next">' + (G.i + 1 < G.R.length ? 'Continuer →' : 'Voir le score') + '</button>' : '') + '</div></div></div>';
 }
 function startOu() { view = { name: 'ou', arg: { R: ouRounds(10), i: 0, ok: 0 } }; render(); window.scrollTo(0, 0); }
 { const _hg = homeGames; homeGames = function () {
@@ -4210,7 +4227,7 @@ document.addEventListener('click', e => {
   if (b.dataset.act === 'ou') { e.stopImmediatePropagation(); startOu(); return; }
   if (view.name !== 'ou') return;
   const G = view.arg, r = G.R[G.i];
-  if (b.dataset.ou != null && r && r.ans == null) { e.stopImmediatePropagation(); r.ans = b.dataset.ou; if (r.ans === r.c.n) G.ok++; render(); return; }
+  if (b.dataset.ou != null && r && r.ans == null) { e.stopImmediatePropagation(); r.ans = b.dataset.ou; if (r.ans === r.c.n) G.ok++; render(); const nb = document.querySelector('[data-act="ou-next"]'); if (nb) { nb.focus({ preventScroll: true }); nb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } return; }
   if (b.dataset.act === 'ou-next') { e.stopImmediatePropagation(); G.i++; render(); window.scrollTo(0, 0); }
 }, true);
 
