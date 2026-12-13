@@ -418,10 +418,11 @@ html{overflow-x:hidden}body{overflow-x:clip}
 @media (max-width: 700px) { .gxbox { flex-wrap: wrap; } .gxbox .btn { width: 100%; } .vgx { padding-right: 0; } .vgx .btn { position: static; margin-top: 6px; justify-self: start; } }
 
 /* ===================================================================== Mode sombre (html[data-theme=dark], choisi dans l'en-tête ou dans Progrès › réglages) */
-.themeb { flex: none; display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.14); color: #fff; padding: 5px 10px; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.themeb { flex: none; display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.14); color: #fff; padding: 5px 9px; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
 .themeb:hover { background: rgba(255,255,255,.24); border-color: rgba(255,255,255,.5); }
 .themeb .i { font-size: 14px; line-height: 1; }
-@media (max-width: 760px) { .themeb { padding: 4px 8px; font-size: 15px; } .themeb .lbl { display: none; } }
+.themeb .lbl { display: none; }
+@media (max-width: 760px) { .themeb { padding: 4px 8px; } }
 html[data-theme=dark] { color-scheme: dark; --bg:#12161b; --card:#1b2128; --ink:#e4e8ee; --muted:#98a3b1; --line:#2d353f; --blue:#3f7fc4; --good:#4cbb7f; --bad:#ea6b5e; --en:#6aaef0; --en-bg:#16304a; --ett:#f29b52; --ett-bg:#3b2715; }
 html[data-theme=dark] .top { background: #162a40; }
 html[data-theme=dark] .nav button { color: #c4d3e3; }
@@ -489,7 +490,7 @@ html[data-theme=dark] .tb-btn.out.on { background: #2d353f; }
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><h1>Svenska<span class="ver" title="SY Svenska 0.15.0 · build du 13/12 à 23:25">v0.15.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><h1>Svenska<span class="ver" title="SY Svenska 0.15.0 · build du 13/12 à 23:53">v0.15.0</span></h1></div>
   <button type="button" class="syncb" id="syncb" data-act="gh-box" title="Synchronisation PC ↔ iPhone">☁️</button>
   <nav class="nav" aria-label="Sections">
     <button type="button" data-nav="home">Accueil</button>
