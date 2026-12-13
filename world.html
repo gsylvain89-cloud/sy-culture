@@ -421,8 +421,11 @@ body[data-mode="quiz"] .map .cap { stroke-width: 10px; stroke: rgba(11,63,148,.2
 .qz-banner.bad b.was { background: #fff; color: #b8352e !important; padding: 1px 7px; border-radius: 6px; }
 .qz-feedback .was-t { color: #b8352e; }
 
-.sy-themeb{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:15px;line-height:1;padding:0;cursor:pointer;margin-left:8px}
-.sy-themeb:hover{background:rgba(255,255,255,.26)}
+.sy-themeb{flex:none;display:inline-flex;align-items:center;gap:6px;border-radius:8px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.14);color:#fff;padding:5px 10px;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;margin-left:8px;white-space:nowrap}
+.sy-themeb:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.5)}
+.sy-themeb .i{font-size:14px;line-height:1}
+.sy-hbtns{display:inline-flex;align-items:center;gap:8px}.sy-hbtns .sy-themeb{margin-left:0}
+@media (max-width:760px){.sy-themeb{padding:4px 8px;font-size:15px}.sy-themeb .lbl{display:none}}
 
 /* ===== mode sombre (généré par sy_dark.js) ===== */
 html[data-theme=dark]{color-scheme:dark}
@@ -515,7 +518,7 @@ html[data-theme=dark] .qz-feedback .was-t{color:#e0a29f}
 </head>
 <body data-mode="explore">
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><h1>Carte du monde<span class="ver" title="SY Culture 0.34.0 · build du 13/12 à 22:35">v0.34.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><h1>Carte du monde<span class="ver" title="SY Culture 0.34.0 · build du 13/12 à 22:59">v0.34.0</span></h1></div>
   <div class="top-right">
     <div class="modes" role="tablist" aria-label="Mode">
       <button role="tab" id="tab-explore" aria-selected="true" type="button">Explorer</button>
@@ -1344,7 +1347,7 @@ const QUIZ = (() => {
   function dark() { var t = get(); return t === 'dark' || (t === 'auto' && !!(mq && mq.matches)); }
   function apply() {
     var d = dark(); document.documentElement.dataset.theme = d ? 'dark' : 'light';
-    var b = document.getElementById('sy-themeb'); if (b) { b.textContent = d ? '☀️' : '🌙'; b.title = d ? 'Passer en mode clair' : 'Passer en mode sombre'; b.setAttribute('aria-label', b.title); }
+    var b = document.getElementById('sy-themeb'); if (b) { b.innerHTML = d ? '<span class="i">☀️</span><span class="lbl">Clair</span>' : '<span class="i">🌙</span><span class="lbl">Sombre</span>'; b.title = d ? 'Passer en mode clair' : 'Passer en mode sombre'; b.setAttribute('aria-label', b.title); }
     var m = document.querySelector('meta[name="theme-color"]'); if (m && window.SY_THEME_COLORS) m.content = SY_THEME_COLORS[d ? 1 : 0];
     try { window.dispatchEvent(new Event('sy-theme')); } catch (e) { /* vieux navigateur */ }
   }
@@ -1354,7 +1357,9 @@ const QUIZ = (() => {
     var slot = document.querySelector('[data-theme-slot]') || document.querySelector('header.top .top-right') || document.querySelector('header.top'), after = !document.querySelector('[data-theme-slot]') && (document.querySelector('header.top .sy-find') || document.querySelector('header.top .syncbtn'));   /* iPhone : à côté de la loupe */ if (!slot && !after) return;
     var b = document.createElement('button'); b.type = 'button'; b.id = 'sy-themeb'; b.className = 'sy-themeb';
     b.addEventListener('click', function (e) { e.stopPropagation(); set(dark() ? 'light' : 'dark'); });
-    if (after) after.parentNode.insertBefore(b, after.nextSibling); else slot.appendChild(b); apply();
+    if (after && after.classList.contains('syncbtn')) { var w = document.createElement('span'); w.className = 'sy-hbtns'; after.parentNode.insertBefore(w, after); w.appendChild(after); w.appendChild(b); }   /* collé au bouton Synchro */
+    else if (after) after.parentNode.insertBefore(b, after.nextSibling); else slot.appendChild(b);
+    apply();
   }
   if (mq) (mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply));
   window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === 'sy-svenska.theme') apply(); });
