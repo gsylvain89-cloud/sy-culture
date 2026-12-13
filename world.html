@@ -518,7 +518,7 @@ html[data-theme=dark] .qz-feedback .was-t{color:#e0a29f}
 </head>
 <body data-mode="explore">
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><h1>Carte du monde<span class="ver" title="SY Culture 0.34.0 · build du 13/12 à 22:59">v0.34.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><h1>Carte du monde<span class="ver" title="SY Culture 0.34.0 · build du 13/12 à 23:24">v0.34.0</span></h1></div>
   <div class="top-right">
     <div class="modes" role="tablist" aria-label="Mode">
       <button role="tab" id="tab-explore" aria-selected="true" type="button">Explorer</button>
@@ -1354,7 +1354,7 @@ const QUIZ = (() => {
   function set(t) { try { localStorage.setItem(KEY, t); localStorage.setItem('sy-svenska.theme', t); } catch (e) { /* stockage indisponible */ } apply(); }
   function addButton() {
     if (document.getElementById('sy-themeb') || window.SY_THEME_NO_BUTTON) return;
-    var slot = document.querySelector('[data-theme-slot]') || document.querySelector('header.top .top-right') || document.querySelector('header.top'), after = !document.querySelector('[data-theme-slot]') && (document.querySelector('header.top .sy-find') || document.querySelector('header.top .syncbtn'));   /* iPhone : à côté de la loupe */ if (!slot && !after) return;
+    var slot = document.querySelector('[data-theme-slot]') || document.querySelector('header.top .top-right') || document.querySelector('header.top'), after = !document.querySelector('[data-theme-slot]') && document.querySelector('header.top .sy-find');   /* iPhone : à côté de la loupe ; sinon tout à droite de l'en-tête */ if (!slot && !after) return;
     var b = document.createElement('button'); b.type = 'button'; b.id = 'sy-themeb'; b.className = 'sy-themeb';
     b.addEventListener('click', function (e) { e.stopPropagation(); set(dark() ? 'light' : 'dark'); });
     if (after && after.classList.contains('syncbtn')) { var w = document.createElement('span'); w.className = 'sy-hbtns'; after.parentNode.insertBefore(w, after); w.appendChild(after); w.appendChild(b); }   /* collé au bouton Synchro */

@@ -418,7 +418,10 @@ html{overflow-x:hidden}body{overflow-x:clip}
 @media (max-width: 700px) { .gxbox { flex-wrap: wrap; } .gxbox .btn { width: 100%; } .vgx { padding-right: 0; } .vgx .btn { position: static; margin-top: 6px; justify-self: start; } }
 
 /* ===================================================================== Mode sombre (html[data-theme=dark], choisi dans l'en-tête ou dans Progrès › réglages) */
-.themeb { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.15); font-size: 16px; line-height: 1; padding: 0; flex: none; margin-left: 6px; }
+.themeb { flex: none; display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.14); color: #fff; padding: 5px 10px; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.themeb:hover { background: rgba(255,255,255,.24); border-color: rgba(255,255,255,.5); }
+.themeb .i { font-size: 14px; line-height: 1; }
+@media (max-width: 760px) { .themeb { padding: 4px 8px; font-size: 15px; } .themeb .lbl { display: none; } }
 html[data-theme=dark] { color-scheme: dark; --bg:#12161b; --card:#1b2128; --ink:#e4e8ee; --muted:#98a3b1; --line:#2d353f; --blue:#3f7fc4; --good:#4cbb7f; --bad:#ea6b5e; --en:#6aaef0; --en-bg:#16304a; --ett:#f29b52; --ett-bg:#3b2715; }
 html[data-theme=dark] .top { background: #162a40; }
 html[data-theme=dark] .nav button { color: #c4d3e3; }
@@ -480,13 +483,14 @@ html[data-theme=dark] .txbody .tfr { color: #74d1b8; background: #16282a; border
 html[data-theme=dark] img { opacity: .92; }
 html[data-theme=dark] .rd-nav { background: rgba(27,33,40,.94); box-shadow: 0 4px 18px rgba(0,0,0,.45); }
 html[data-theme=dark] .tb-btn.out.on { background: #2d353f; }
+@media (min-width: 701px) { .themeb { order: 4; } }   /* tout à droite, comme dans les cartes de SY Culture */
+@media (max-width: 700px) { .top .nav { order: 2; } }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><h1>Svenska<span class="ver" title="SY Svenska 0.15.0 · build du 13/12 à 22:35">v0.15.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><h1>Svenska<span class="ver" title="SY Svenska 0.15.0 · build du 13/12 à 23:25">v0.15.0</span></h1></div>
   <button type="button" class="syncb" id="syncb" data-act="gh-box" title="Synchronisation PC ↔ iPhone">☁️</button>
-  <button type="button" class="themeb" id="themeb" title="Mode sombre">🌙</button>
   <nav class="nav" aria-label="Sections">
     <button type="button" data-nav="home">Accueil</button>
     <button type="button" data-nav="library">Fiches</button>
@@ -496,6 +500,7 @@ html[data-theme=dark] .tb-btn.out.on { background: #2d353f; }
     <button type="button" data-nav="words">Rechercher</button>
     <button type="button" data-nav="stats">Progrès</button>
   </nav>
+  <button type="button" class="themeb" id="themeb" title="Mode sombre"><span class="i">🌙</span><span class="lbl">Sombre</span></button>
 </header>
 <main id="main"></main>
 <script>const CG = { themes: [], words: [] };
@@ -24128,7 +24133,7 @@ const THEME = (() => {
   function apply() {
     const d = dark(); document.documentElement.dataset.theme = d ? 'dark' : 'light';
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = d ? '#162a40' : '#1F5F99';
-    const b = document.getElementById('themeb'); if (b) { b.textContent = d ? '☀️' : '🌙'; b.title = d ? 'Passer en mode clair' : 'Passer en mode sombre'; }
+    const b = document.getElementById('themeb'); if (b) { b.innerHTML = d ? '<span class="i">☀️</span><span class="lbl">Clair</span>' : '<span class="i">🌙</span><span class="lbl">Sombre</span>'; b.title = d ? 'Passer en mode clair' : 'Passer en mode sombre'; }
     const sel = document.getElementById('opt-theme'); if (sel) sel.value = get();
   }
   function set(t) { try { localStorage.setItem(KEY, t); localStorage.setItem('sy-svenska.theme', t); } catch (e) { /* stockage indisponible */ } apply(); }

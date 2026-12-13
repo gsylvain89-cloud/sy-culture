@@ -679,12 +679,12 @@ html[data-theme=dark] .lvl-tag.lvl3{color:#b199ce}
 
 /* ===== mode sombre : retouches à la main (src/dark.css) ===== */
 /* Culture générale : retouches du mode sombre (le reste est généré par sy_dark.js) */
-@media (max-width: 760px) { .top .sy-hbtns { order: 4; gap: 6px; } }
+@media (max-width: 760px) { .top .sy-themeb { order: 4; margin-left: 0; } }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.34.0 · build du 13/12 à 22:59">v0.34.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><h1>Culture générale<span class="ver" title="Culture 0.34.0 · build du 13/12 à 23:24">v0.34.0</span></h1></div>
   <span class="sync" id="sync" hidden></span>
   <button type="button" class="syncbtn" data-act="sync-box" title="Synchroniser la progression entre le PC et l'iPhone" aria-label="Synchro">🔄<span class="lbl"> Synchro</span></button>
   <nav class="nav" aria-label="Sections">
@@ -5368,7 +5368,7 @@ window.__cg = { S: () => S, go, startSession, CARDS, FICHES, today, grade, dueCa
   function set(t) { try { localStorage.setItem(KEY, t); localStorage.setItem('sy-svenska.theme', t); } catch (e) { /* stockage indisponible */ } apply(); }
   function addButton() {
     if (document.getElementById('sy-themeb') || window.SY_THEME_NO_BUTTON) return;
-    var slot = document.querySelector('[data-theme-slot]') || document.querySelector('header.top .top-right') || document.querySelector('header.top'), after = !document.querySelector('[data-theme-slot]') && (document.querySelector('header.top .sy-find') || document.querySelector('header.top .syncbtn'));   /* iPhone : à côté de la loupe */ if (!slot && !after) return;
+    var slot = document.querySelector('[data-theme-slot]') || document.querySelector('header.top .top-right') || document.querySelector('header.top'), after = !document.querySelector('[data-theme-slot]') && document.querySelector('header.top .sy-find');   /* iPhone : à côté de la loupe ; sinon tout à droite de l'en-tête */ if (!slot && !after) return;
     var b = document.createElement('button'); b.type = 'button'; b.id = 'sy-themeb'; b.className = 'sy-themeb';
     b.addEventListener('click', function (e) { e.stopPropagation(); set(dark() ? 'light' : 'dark'); });
     if (after && after.classList.contains('syncbtn')) { var w = document.createElement('span'); w.className = 'sy-hbtns'; after.parentNode.insertBefore(w, after); w.appendChild(after); w.appendChild(b); }   /* collé au bouton Synchro */
