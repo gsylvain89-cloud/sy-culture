@@ -477,11 +477,41 @@ body[data-mode="quiz"] .map .cap { stroke-width: 10px; stroke: rgba(11,63,148,.2
 .btn.primary { background: var(--plate); border-color: var(--plate); color: #fff; }
 .btn.ok { background: #e8f6ee; border-color: var(--ok); color: var(--ok); }
 @media (max-width: 700px) { .scale-note { display: none; } .lr-nav { display: grid !important; grid-template-columns: 1fr 1.3fr 1fr !important; } }
+/* vues : système solaire, ciel, objets */
+.views { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; background: rgba(10,14,34,.78); border: 1px solid rgba(170,190,255,.25); border-radius: 99px; z-index: 3; backdrop-filter: blur(6px); }
+.views button { border: 0; background: transparent; color: #cfd6f5; font-weight: 650; font-size: 13px; padding: 7px 13px; border-radius: 99px; white-space: nowrap; }
+.views button[aria-selected="true"] { background: #ffd24a; color: #1c1f4a; }
+.toolbar:empty { display: none; }
+.mapwrap[data-view="ciel"] .scale-note, .mapwrap[data-view="obj"] .scale-note { max-width: 32%; }
+.scale-note { bottom: 58px; }
+.space .sky-bg { fill: none; stroke: rgba(220,228,255,.45); stroke-width: 1.3; stroke-linecap: round; }
+.space .sky-eq { fill: none; stroke: rgba(255,210,74,.25); stroke-dasharray: 5 6; }
+.space.no-eq .sky-grid, .space.no-lines .sky-lines, .space.no-names .sky-labels { display: none; }
+.space .con-line { fill: none; stroke: rgba(150,175,255,.5); stroke-width: 1.4; }
+.space .con-line.on { stroke: #ffd24a; stroke-width: 2.2; }
+.space .con-hit { fill: none; stroke: transparent; stroke-width: 18; pointer-events: stroke; cursor: pointer; }
+.space .st { fill: #fff; cursor: pointer; filter: drop-shadow(0 0 3px rgba(200,215,255,.8)); }
+.space .con-name { fill: rgba(170,190,255,.8); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; pointer-events: none; paint-order: stroke; stroke: rgba(7,10,26,.8); stroke-width: 3px; }
+.space .st-name { fill: #e8ecff; font-size: 11.5px; pointer-events: none; paint-order: stroke; stroke: rgba(7,10,26,.85); stroke-width: 3px; }
+.space .axis { stroke: rgba(170,190,255,.45); }
+.space .tick { stroke: rgba(170,190,255,.6); }
+.space .tick-l { fill: rgba(200,212,255,.7); }
+.space .obj, .space .obj-lab { cursor: pointer; }
+.space .obj .hit, .space .obj-lab .hit { fill: transparent; }
+.space .obj-name { fill: #e8ecff; font-size: 13px; font-weight: 650; paint-order: stroke; stroke: rgba(7,10,26,.85); stroke-width: 3px; }
+.space .obj-dist { fill: #aab4dc; font-size: 11px; paint-order: stroke; stroke: rgba(7,10,26,.85); stroke-width: 3px; }
+.space .obj-lead { stroke: rgba(170,190,255,.4); fill: none; }
+.space .obj-lab.on .obj-name { fill: #ffd24a; }
+.orb.con { background: radial-gradient(circle, #fff 0 12%, transparent 14%), radial-gradient(circle at 70% 30%, #fff 0 9%, transparent 11%), radial-gradient(circle at 25% 72%, #fff 0 9%, transparent 11%), #1c2354; box-shadow: 0 0 0 1px var(--c); }
+.orb.st { background: radial-gradient(circle, #fff 0 22%, var(--c) 40%, transparent 72%), #141a3a; }
+.lr-part { margin: 6px 0 0; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+@media (max-width: 700px) { .views { bottom: auto; top: 60px; } .views button { font-size: 12.5px; padding: 6px 11px; } }
+body[data-mode="learn"] .views { display: none; }
 </style>
 </head>
 <body data-mode="explore">
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">U</span><h1>Univers<span class="ver" title="SY Culture 0.31.0 · build du 12/12 à 18:33">v0.31.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">U</span><h1>Univers<span class="ver" title="SY Culture 0.32.0 · build du 13/12 à 01:02">v0.32.0</span></h1></div>
   <div class="top-right">
     <div class="modes" role="tablist" aria-label="Mode">
       <button role="tab" id="tab-explore" aria-selected="true" type="button">Explorer</button>
@@ -490,34 +520,30 @@ body[data-mode="quiz"] .map .cap { stroke-width: 10px; stroke: rgba(11,63,148,.2
   </div>
 </header>
 <main class="stage">
-  <section class="mapwrap space" id="mapwrap" aria-label="Système solaire">
-    <div class="toolbar" id="chips" role="group" aria-label="Affichage">
-      <button type="button" data-chip="orbits" aria-pressed="true">Orbites</button>
-      <button type="button" data-chip="names" aria-pressed="true">Noms</button>
-      <button type="button" data-chip="moons" aria-pressed="true">Lunes</button>
-      <button type="button" data-chip="anim" aria-pressed="true">Mouvement</button>
+  <section class="mapwrap space" id="mapwrap" aria-label="Univers">
+    <div class="views" id="views" role="tablist" aria-label="Vue">
+      <button type="button" role="tab" data-view="sol">🪐 Système solaire</button>
+      <button type="button" role="tab" data-view="ciel">✨ Ciel</button>
+      <button type="button" role="tab" data-view="obj">🌌 Objets</button>
     </div>
+    <div class="toolbar" id="chips" role="group" aria-label="Affichage"></div>
     <div class="zoombtns">
       <button type="button" id="zin" aria-label="Zoom avant">+</button>
       <button type="button" id="zout" aria-label="Zoom arrière">−</button>
-      <button type="button" id="zhome" aria-label="Voir tout le système solaire">Tout</button>
+      <button type="button" id="zhome" aria-label="Vue d'ensemble">Tout</button>
     </div>
-    <svg class="map" id="sky" role="img" aria-label="Le Soleil et les planètes"></svg>
-    <p class="scale-note">Distances et tailles ne sont pas à l'échelle : sinon le Soleil serait un point et Neptune hors de l'écran.</p>
+    <svg class="map" id="sky" role="img" aria-label="Carte de l'Univers"></svg>
+    <p class="scale-note" id="scale-note">Distances et tailles ne sont pas à l'échelle : sinon le Soleil serait un point et Neptune hors de l'écran.</p>
   </section>
   <aside class="panel" id="panel">
     <div id="explore">
       <label class="search"><span class="sr">Rechercher</span>
-        <input id="q" type="search" placeholder="Rechercher : Mars, Titan, Pluton…" autocomplete="off" spellcheck="false">
+        <input id="q" type="search" placeholder="Rechercher : Mars, Orion, Andromède…" autocomplete="off" spellcheck="false">
       </label>
       <div class="card" id="card"></div>
-      <div class="tabs" id="listtabs" role="tablist" aria-label="Parcourir">
-        <button type="button" role="tab" data-tab="planet" aria-selected="true">Planètes</button>
-        <button type="button" role="tab" data-tab="moon" aria-selected="false">Lunes</button>
-        <button type="button" role="tab" data-tab="other" aria-selected="false">Soleil et ceintures</button>
-      </div>
+      <div class="tabs" id="listtabs" role="tablist" aria-label="Parcourir"></div>
       <div class="list" id="list"></div>
-      <p class="credit">Valeurs arrondies d'après la NASA, l'ESA et l'IMCCE. Schéma dessiné dans l'app, pas à l'échelle.</p>
+      <p class="credit">Valeurs arrondies d'après la NASA, l'ESA, l'IMCCE et l'Union astronomique internationale. Schémas dessinés dans l'app.</p>
     </div>
     <div id="learn" hidden></div>
   </aside>
@@ -620,7 +646,206 @@ U.steps = [
   { id: 's6', name: 'Aux confins du système solaire', intro: 'Au-delà de Neptune : Pluton, ses lunes et la ceinture de Kuiper.', ids: ['pluton', 'charon', 'kuiper'] }
 ];
 
-/* SY Univers : système solaire interactif (Explorer) et parcours (Apprendre). */
+/* SY Univers : le ciel (constellations et étoiles brillantes) et les objets célèbres.
+   Coordonnées J2000 arrondies : ra en heures décimales, dec en degrés. mag = magnitude apparente (plus elle est petite, plus l'étoile est brillante). al = années-lumière. */
+const H = (h, m) => h + m / 60, D = (d, m) => d < 0 || Object.is(d, -0) ? d - m / 60 : d + m / 60;
+
+/* constellations : pts = [nom ou '', ra, dec, mag], lines = paires d'indices */
+U.cons = [
+  { id: 'c-gourse', kind: 'con', name: 'Grande Ourse', sub: 'Constellation · toujours visible en France', color: '#9fb4ff',
+    pts: [['Dubhe', H(11, 3.7), D(61, 45), 1.8], ['Merak', H(11, 1.8), D(56, 23), 2.4], ['Phecda', H(11, 53.8), D(53, 42), 2.4], ['Megrez', H(12, 15.4), D(57, 2), 3.3], ['Alioth', H(12, 54), D(55, 58), 1.8], ['Mizar', H(13, 23.9), D(54, 56), 2.2], ['Alkaid', H(13, 47.5), D(49, 19), 1.9]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6]],
+    facts: [['Saison', 'toute l\'année (circumpolaire)'], ['Étoiles principales', 'Dubhe, Merak, Alioth, Mizar, Alkaid'], ['Repère', 'les 7 étoiles de la « Casserole »']],
+    text: 'Ses sept étoiles les plus brillantes dessinent la **Casserole** (ou le Grand Chariot). En prolongeant d\'environ cinq fois le côté **Merak – Dubhe**, on arrive à l\'**étoile Polaire**, qui indique le nord.',
+    fun: 'Mizar a une petite voisine, Alcor, visible à l\'œil nu par une bonne vue : on raconte qu\'on s\'en servait pour tester la vue des soldats.' },
+  { id: 'c-pourse', kind: 'con', name: 'Petite Ourse', sub: 'Constellation · contient l\'étoile Polaire', color: '#9fb4ff',
+    pts: [['Polaire', H(2, 31.8), D(89, 16), 2.0], ['', H(17, 32.2), D(86, 35), 4.4], ['', H(16, 46), D(82, 2), 4.2], ['', H(15, 44), D(77, 48), 4.3], ['Kochab', H(14, 50.7), D(74, 9), 2.1], ['Pherkad', H(15, 20.7), D(71, 50), 3.0], ['', H(16, 17.5), D(75, 45), 4.9]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]],
+    facts: [['Saison', 'toute l\'année'], ['Étoile principale', 'la Polaire, au bout de la queue'], ['Repère', 'une petite casserole, plus pâle que la grande']],
+    text: 'L\'**étoile Polaire** est presque exactement au-dessus du **pôle Nord** de la Terre : pendant la nuit, tout le ciel semble tourner autour d\'elle. Pour la trouver, on part de la Grande Ourse.',
+    fun: 'La Polaire n\'a pas toujours été l\'étoile du nord : à cause d\'un lent balancement de l\'axe de la Terre, ce sera Véga dans environ 12 000 ans.' },
+  { id: 'c-cassiopee', kind: 'con', name: 'Cassiopée', sub: 'Constellation · le « W » du ciel', color: '#9fb4ff',
+    pts: [['Caph', H(0, 9.2), D(59, 9), 2.3], ['Schedar', H(0, 40.5), D(56, 32), 2.2], ['', H(0, 56.7), D(60, 43), 2.4], ['Ruchbah', H(1, 25.8), D(60, 14), 2.7], ['Segin', H(1, 54.4), D(63, 40), 3.4]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4]],
+    facts: [['Saison', 'toute l\'année, haute en automne'], ['Repère', 'un W ou un M, de l\'autre côté de la Polaire par rapport à la Grande Ourse']],
+    text: 'Facile à reconnaître grâce à sa forme de **W**. Elle se trouve à l\'opposé de la Grande Ourse par rapport à la Polaire : quand l\'une est haute, l\'autre est basse.',
+    fun: 'Dans la mythologie grecque, Cassiopée était une reine qui se vantait d\'être plus belle que les nymphes de la mer ; elle fut punie et placée dans le ciel.' },
+  { id: 'c-orion', kind: 'con', name: 'Orion', sub: 'Constellation · le chasseur, reine de l\'hiver', color: '#ffc49a',
+    pts: [['Bételgeuse', H(5, 55.2), D(7, 24), 0.5], ['Bellatrix', H(5, 25.1), D(6, 21), 1.6], ['Alnitak', H(5, 40.8), D(-1, 57), 1.8], ['Alnilam', H(5, 36.2), D(-1, 12), 1.7], ['Mintaka', H(5, 32), D(-0, 18), 2.2], ['Saïph', H(5, 47.8), D(-9, 40), 2.1], ['Rigel', H(5, 14.5), D(-8, 12), 0.1], ['Meissa', H(5, 35.1), D(9, 56), 3.4]],
+    lines: [[7, 0], [7, 1], [0, 1], [0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6]],
+    facts: [['Saison', 'hiver (de décembre à mars)'], ['Étoiles principales', 'Bételgeuse (rouge), Rigel (bleue)'], ['Repère', 'les trois étoiles alignées du Baudrier']],
+    text: 'La constellation la plus facile à repérer en hiver : un grand quadrilatère avec, au milieu, **trois étoiles alignées**, le **Baudrier**. Sous le baudrier, la **nébuleuse d\'Orion** est visible à l\'œil nu comme une petite tache floue.',
+    fun: 'En prolongeant le Baudrier vers le bas à gauche, on tombe sur Sirius, l\'étoile la plus brillante du ciel nocturne.' },
+  { id: 'c-gchien', kind: 'con', name: 'Grand Chien', sub: 'Constellation · contient Sirius', color: '#ffc49a',
+    pts: [['Sirius', H(6, 45.1), D(-16, 43), -1.46], ['Mirzam', H(6, 22.7), D(-17, 57), 2.0], ['Wezen', H(7, 8.4), D(-26, 24), 1.8], ['Adhara', H(6, 58.6), D(-28, 58), 1.5], ['Aludra', H(7, 24.1), D(-29, 18), 2.4]],
+    lines: [[1, 0], [0, 2], [2, 3], [2, 4]],
+    facts: [['Saison', 'hiver'], ['Étoile principale', 'Sirius, la plus brillante du ciel nocturne']],
+    text: 'Le chien du chasseur Orion, qu\'il suit dans le ciel. Il abrite **Sirius**, l\'étoile la plus brillante de la nuit, qui scintille souvent de toutes les couleurs près de l\'horizon.',
+    fun: 'Les « jours de canicule » doivent leur nom à Sirius, appelée Canicula (« petite chienne ») : dans l\'Antiquité, elle se levait avec le Soleil au cœur de l\'été.' },
+  { id: 'c-taureau', kind: 'con', name: 'Taureau', sub: 'Constellation du zodiaque · hiver', color: '#ffc49a',
+    pts: [['Aldébaran', H(4, 35.9), D(16, 31), 0.85], ['', H(4, 28.6), D(19, 11), 3.5], ['', H(4, 19.8), D(15, 38), 3.6], ['Elnath', H(5, 26.3), D(28, 36), 1.65], ['', H(5, 37.6), D(21, 9), 3.0], ['Pléiades', H(3, 47.5), D(24, 7), 2.9]],
+    lines: [[2, 0], [0, 4], [2, 1], [1, 3]],
+    facts: [['Saison', 'hiver'], ['Étoile principale', 'Aldébaran, l\'œil rouge du taureau'], ['Amas', 'les Pléiades et les Hyades']],
+    text: 'Le visage du taureau forme un **V** autour de l\'étoile orangée **Aldébaran** (l\'amas des **Hyades**). Plus loin brille le petit groupe des **Pléiades**, l\'un des plus beaux amas d\'étoiles du ciel.',
+    fun: 'Le constructeur automobile japonais Subaru tire son nom et son logo des Pléiades (« Subaru » en japonais).' },
+  { id: 'c-gemeaux', kind: 'con', name: 'Gémeaux', sub: 'Constellation du zodiaque · hiver', color: '#ffc49a',
+    pts: [['Castor', H(7, 34.6), D(31, 53), 1.6], ['Pollux', H(7, 45.3), D(28, 2), 1.15], ['', H(6, 43.9), D(25, 8), 3.0], ['Alhena', H(6, 37.7), D(16, 24), 1.9], ['', H(7, 20.1), D(21, 59), 3.5]],
+    lines: [[0, 2], [1, 4], [4, 3], [0, 1]],
+    facts: [['Saison', 'hiver'], ['Étoiles principales', 'Castor et Pollux, les jumeaux']],
+    text: 'Deux longues lignes d\'étoiles, terminées par **Castor** et **Pollux**, les jumeaux de la mythologie grecque. Pollux, orangée, est un peu plus brillante que Castor.',
+    fun: 'Castor n\'est pas une étoile mais un système de six étoiles qui tournent les unes autour des autres.' },
+  { id: 'c-lion', kind: 'con', name: 'Lion', sub: 'Constellation du zodiaque · printemps', color: '#b9f0a0',
+    pts: [['Régulus', H(10, 8.4), D(11, 58), 1.35], ['', H(10, 7.3), D(16, 46), 3.5], ['Algieba', H(10, 20), D(19, 50), 2.0], ['', H(10, 16.7), D(23, 25), 3.4], ['', H(9, 52.8), D(26, 0), 3.9], ['', H(9, 45.9), D(23, 46), 3.0], ['Zosma', H(11, 14.1), D(20, 31), 2.6], ['Dénébola', H(11, 49.1), D(14, 34), 2.1], ['', H(11, 14.2), D(15, 26), 3.3]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6], [6, 7], [7, 8], [8, 0]],
+    facts: [['Saison', 'printemps'], ['Étoile principale', 'Régulus, le cœur du lion'], ['Repère', 'une « faucille » (point d\'interrogation à l\'envers)']],
+    text: 'Sa tête dessine une **faucille**, comme un point d\'interrogation à l\'envers, terminée par **Régulus**. Le corps se prolonge jusqu\'à **Dénébola**, la queue du lion.',
+    fun: 'Chaque année vers la mi-novembre, les étoiles filantes des Léonides semblent jaillir de la tête du Lion.' },
+  { id: 'c-bouvier', kind: 'con', name: 'Bouvier', sub: 'Constellation · printemps et été', color: '#b9f0a0',
+    pts: [['Arcturus', H(14, 15.7), D(19, 11), -0.05], ['', H(14, 45), D(27, 4), 2.4], ['', H(15, 15.5), D(33, 19), 3.5], ['', H(15, 1.9), D(40, 23), 3.5], ['', H(14, 32.1), D(38, 18), 3.0], ['', H(13, 54.7), D(18, 24), 2.7]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 5]],
+    facts: [['Saison', 'printemps et été'], ['Étoile principale', 'Arcturus, la plus brillante de l\'hémisphère nord céleste'], ['Repère', 'un cerf-volant']],
+    text: 'Un grand **cerf-volant** dont la pointe est **Arcturus**, une étoile orangée très brillante. On la trouve en prolongeant la courbe du manche de la Casserole.',
+    fun: 'Moyen mnémotechnique des astronomes : « Arc vers Arcturus », en suivant la courbe du manche de la Grande Ourse.' },
+  { id: 'c-cygne', kind: 'con', name: 'Cygne', sub: 'Constellation · la croix de l\'été', color: '#a7e0ff',
+    pts: [['Deneb', H(20, 41.4), D(45, 17), 1.25], ['Sadr', H(20, 22.2), D(40, 15), 2.2], ['Albireo', H(19, 30.7), D(27, 58), 3.1], ['', H(20, 46.2), D(33, 58), 2.5], ['', H(19, 45), D(45, 8), 2.9]],
+    lines: [[0, 1], [1, 2], [3, 1], [1, 4]],
+    facts: [['Saison', 'été et automne'], ['Étoile principale', 'Deneb, la queue du cygne'], ['Repère', 'une grande croix sur la Voie lactée']],
+    text: 'Une grande **croix** posée sur la Voie lactée, qu\'on appelle aussi la **Croix du Nord**. Le cygne vole vers le sud, ailes déployées ; **Deneb** marque sa queue et **Albireo** son bec.',
+    fun: 'Albireo, vue dans un petit télescope, se dédouble en une étoile dorée et une étoile bleue : l\'un des plus beaux contrastes du ciel.' },
+  { id: 'c-lyre', kind: 'con', name: 'Lyre', sub: 'Constellation · contient Véga', color: '#a7e0ff',
+    pts: [['Véga', H(18, 36.9), D(38, 47), 0.03], ['', H(18, 44.8), D(37, 36), 4.3], ['', H(18, 54.5), D(36, 54), 4.2], ['Sulafat', H(18, 58.9), D(32, 41), 3.2], ['Sheliak', H(18, 50.1), D(33, 22), 3.5]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 1]],
+    facts: [['Saison', 'été'], ['Étoile principale', 'Véga, très brillante et blanche']],
+    text: 'Une petite constellation : **Véga** et un petit parallélogramme d\'étoiles. Elle représente la lyre d\'**Orphée**, le musicien de la mythologie grecque.',
+    fun: 'En 1850, Véga a été la première étoile photographiée (après le Soleil).' },
+  { id: 'c-aigle', kind: 'con', name: 'Aigle', sub: 'Constellation · contient Altaïr', color: '#a7e0ff',
+    pts: [['Altaïr', H(19, 50.8), D(8, 52), 0.76], ['Tarazed', H(19, 46.3), D(10, 37), 2.7], ['Alshain', H(19, 55.3), D(6, 24), 3.7], ['', H(19, 25.5), D(3, 7), 3.4], ['', H(19, 5.4), D(13, 52), 3.0], ['', H(19, 6.2), D(-4, 53), 3.4], ['', H(20, 11.3), D(-0, 49), 3.2]],
+    lines: [[1, 0], [0, 2], [0, 3], [3, 4], [3, 5], [0, 6]],
+    facts: [['Saison', 'été'], ['Étoile principale', 'Altaïr, entourée de deux étoiles plus pâles']],
+    text: '**Altaïr**, encadrée de deux étoiles plus faibles, forme l\'œil de l\'aigle. Avec **Véga** et **Deneb**, elle dessine le **Triangle d\'été**, très visible les soirs de juillet et d\'août.',
+    fun: 'Altaïr tourne si vite sur elle-même (en environ 9 heures) qu\'elle est aplatie, plus large à l\'équateur qu\'aux pôles.' },
+  { id: 'c-scorpion', kind: 'con', name: 'Scorpion', sub: 'Constellation du zodiaque · été, bas sur l\'horizon', color: '#ffd28a',
+    pts: [['', H(16, 5.4), D(-19, 48), 2.6], ['', H(16, 0.3), D(-22, 37), 2.3], ['', H(15, 58.9), D(-26, 7), 2.9], ['', H(16, 21.2), D(-25, 36), 2.9], ['Antarès', H(16, 29.4), D(-26, 26), 1.0], ['', H(16, 35.9), D(-28, 13), 2.8], ['', H(16, 50.2), D(-34, 18), 2.3], ['', H(16, 51.9), D(-38, 3), 3.0], ['', H(16, 54), D(-42, 22), 3.6], ['', H(17, 12.2), D(-43, 14), 3.3], ['Sargas', H(17, 37.3), D(-43, 0), 1.9], ['', H(17, 47.6), D(-40, 8), 3.0], ['', H(17, 42.5), D(-39, 2), 2.4], ['Shaula', H(17, 33.6), D(-37, 6), 1.6]],
+    lines: [[0, 1], [1, 2], [1, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13]],
+    facts: [['Saison', 'été (bas au sud depuis la France)'], ['Étoile principale', 'Antarès, rouge, le cœur du scorpion']],
+    text: 'Une longue queue recourbée terminée par un dard, avec en son cœur **Antarès**, une supergéante **rouge**. Depuis la France, elle reste basse sur l\'horizon sud les soirs d\'été.',
+    fun: 'Antarès veut dire « rivale de Mars » (anti-Arès) : sa couleur rouge ressemble à celle de la planète.' },
+  { id: 'c-croix', kind: 'con', name: 'Croix du Sud', sub: 'Constellation · invisible depuis la France', color: '#ffd28a',
+    pts: [['Acrux', H(12, 26.6), D(-63, 6), 0.8], ['Gacrux', H(12, 31.2), D(-57, 7), 1.6], ['Mimosa', H(12, 47.7), D(-59, 41), 1.25], ['', H(12, 15.1), D(-58, 45), 2.8]],
+    lines: [[0, 1], [2, 3]],
+    facts: [['Saison', 'visible depuis l\'hémisphère Sud'], ['Particularité', 'la plus petite des 88 constellations']],
+    text: 'La plus **petite** des 88 constellations officielles, mais la plus célèbre du ciel austral : elle sert à trouver le **sud**. On la voit sur les drapeaux de l\'**Australie**, de la **Nouvelle-Zélande**, du **Brésil**…',
+    fun: 'Depuis la France métropolitaine, elle reste toujours sous l\'horizon ; on peut la voir depuis la Guyane, La Réunion ou la Nouvelle-Calédonie.' }
+];
+
+/* étoiles brillantes, avec leur fiche */
+U.stars = [
+  { id: 'e-sirius', kind: 'stella', name: 'Sirius', con: 'c-gchien', ra: H(6, 45.1), dec: D(-16, 43), mag: -1.46, al: '8,6', color: '#cfe0ff',
+    text: 'L\'étoile **la plus brillante** du ciel nocturne, et l\'une des plus proches : environ 8,6 années-lumière. Elle est deux fois plus massive que le Soleil et accompagnée d\'une petite **naine blanche**, Sirius B.',
+    fun: 'Dans l\'Égypte ancienne, le lever de Sirius à l\'aube annonçait la crue du Nil.' },
+  { id: 'e-betelgeuse', kind: 'stella', name: 'Bételgeuse', con: 'c-orion', ra: H(5, 55.2), dec: D(7, 24), mag: 0.5, al: 'environ 550', color: '#ffad7a',
+    text: 'Une **supergéante rouge** : placée au centre du système solaire, elle engloutirait les orbites de Mercure, de Vénus, de la Terre et de Mars, et peut-être une partie de la ceinture d\'astéroïdes. En fin de vie, elle explosera un jour en **supernova**.',
+    fun: 'Fin 2019, Bételgeuse a perdu une grande partie de son éclat : un nuage de poussière qu\'elle avait éjecté la cachait en partie.' },
+  { id: 'e-rigel', kind: 'stella', name: 'Rigel', con: 'c-orion', ra: H(5, 14.5), dec: D(-8, 12), mag: 0.13, al: 'environ 860', color: '#b9d2ff',
+    text: 'Une **supergéante bleue**, des dizaines de milliers de fois plus lumineuse que le Soleil. Elle marque le pied d\'Orion, à l\'opposé de Bételgeuse.',
+    fun: 'La couleur d\'une étoile indique sa température : les bleues comme Rigel sont bien plus chaudes que les rouges comme Bételgeuse.' },
+  { id: 'e-polaire', kind: 'stella', name: 'Étoile Polaire', con: 'c-pourse', ra: H(2, 31.8), dec: D(89, 16), mag: 2.0, al: 'environ 430', color: '#fff3d6',
+    text: 'Pas très brillante, mais célèbre : elle est presque exactement dans la direction du **pôle Nord céleste**. Elle reste immobile pendant que tout le ciel tourne autour d\'elle, et indique le **nord**.',
+    fun: 'Sa hauteur au-dessus de l\'horizon est à peu près égale à la latitude du lieu : environ 47° dans la région de Nantes.' },
+  { id: 'e-vega', kind: 'stella', name: 'Véga', con: 'c-lyre', ra: H(18, 36.9), dec: D(38, 47), mag: 0.03, al: '25', color: '#e6efff',
+    text: 'L\'une des étoiles les plus brillantes de l\'été, au sommet du **Triangle d\'été**. Elle sert de **référence** en astronomie pour mesurer l\'éclat des autres étoiles.',
+    fun: 'Dans le roman et le film Contact, le premier message extraterrestre vient de Véga.' },
+  { id: 'e-arcturus', kind: 'stella', name: 'Arcturus', con: 'c-bouvier', ra: H(14, 15.7), dec: D(19, 11), mag: -0.05, al: '37', color: '#ffc78f',
+    text: 'Une **géante orangée**, l\'étoile la plus brillante de l\'hémisphère céleste nord. On la trouve en prolongeant le manche de la Casserole.',
+    fun: 'En 1933, la lumière d\'Arcturus captée par un télescope a servi à allumer les lumières de l\'Exposition universelle de Chicago.' },
+  { id: 'e-aldebaran', kind: 'stella', name: 'Aldébaran', con: 'c-taureau', ra: H(4, 35.9), dec: D(16, 31), mag: 0.85, al: '65', color: '#ffb47c',
+    text: 'Une **géante orangée**, l\'œil du Taureau. Elle semble faire partie de l\'amas des Hyades, mais elle est en réalité deux fois plus proche de nous.',
+    fun: 'La sonde Pioneer 10, lancée en 1972, file dans sa direction : elle passera près d\'Aldébaran dans environ deux millions d\'années.' },
+  { id: 'e-antares', kind: 'stella', name: 'Antarès', con: 'c-scorpion', ra: H(16, 29.4), dec: D(-26, 26), mag: 1.0, al: 'environ 550', color: '#ff9a6e',
+    text: 'Une **supergéante rouge**, le cœur du Scorpion. Elle est des centaines de fois plus large que le Soleil.',
+    fun: 'Son nom grec signifie « rivale de Mars », à cause de sa couleur rouge.' },
+  { id: 'e-deneb', kind: 'stella', name: 'Deneb', con: 'c-cygne', ra: H(20, 41.4), dec: D(45, 17), mag: 1.25, al: 'plus de 1 500', color: '#eef3ff',
+    text: 'Une **supergéante blanche** extrêmement lumineuse : elle paraît moins brillante que Véga, mais elle est des centaines de fois plus loin. Elle forme la pointe nord-est du Triangle d\'été.',
+    fun: 'Deneb vient de l\'arabe « dhanab », la queue (de la poule, ou du cygne).' },
+  { id: 'e-altair', kind: 'stella', name: 'Altaïr', con: 'c-aigle', ra: H(19, 50.8), dec: D(8, 52), mag: 0.76, al: '16,7', color: '#f2f5ff',
+    text: 'L\'œil de l\'Aigle et l\'un des trois sommets du **Triangle d\'été**, avec Véga et Deneb. C\'est l\'une des étoiles brillantes les plus proches de nous.',
+    fun: 'En Asie, une légende raconte qu\'Altaïr et Véga sont deux amoureux séparés par la Voie lactée, qui ne se retrouvent qu\'une nuit par an.' },
+  { id: 'e-capella', kind: 'stella', name: 'Capella', con: '', ra: H(5, 16.7), dec: D(46, 0), mag: 0.08, al: '43', color: '#fff0c8',
+    text: 'La « petite chèvre », étoile principale du Cocher. Très haute dans le ciel d\'hiver, elle est en fait formée de **deux géantes jaunes** qui tournent l\'une autour de l\'autre.',
+    fun: 'Depuis le nord et le centre de la France, Capella ne se couche jamais : elle reste au-dessus de l\'horizon toute la nuit, toute l\'année.' },
+  { id: 'e-procyon', kind: 'stella', name: 'Procyon', con: '', ra: H(7, 39.3), dec: D(5, 14), mag: 0.34, al: '11,5', color: '#fff7e8',
+    text: 'L\'étoile principale du Petit Chien. Avec **Bételgeuse** et **Sirius**, elle forme le **Triangle d\'hiver**.',
+    fun: 'Son nom grec signifie « avant le chien » : elle se lève un peu avant Sirius.' },
+  { id: 'e-spica', kind: 'stella', name: 'Spica', con: '', ra: H(13, 25.2), dec: D(-11, 10), mag: 0.97, al: 'environ 250', color: '#c6d8ff',
+    text: 'L\'étoile principale de la Vierge, bleutée, qui brille au printemps. On la trouve en continuant l\'arc qui va de la Casserole à Arcturus.',
+    fun: 'C\'est en observant Spica que l\'astronome grec Hipparque aurait découvert la lente précession de l\'axe de la Terre, il y a plus de 2 000 ans.' },
+  { id: 'e-alphacen', kind: 'stella', name: 'Alpha du Centaure', con: '', ra: H(14, 39.6), dec: D(-60, 50), mag: -0.27, al: '4,4', color: '#fff0c8',
+    text: 'Le **système d\'étoiles le plus proche** du Soleil, invisible depuis la France. Il compte trois étoiles : Alpha du Centaure A et B, et la petite **Proxima du Centaure**, à environ 4,2 années-lumière, l\'étoile la plus proche de nous après le Soleil.',
+    fun: 'Avec les sondes actuelles, il faudrait des dizaines de milliers d\'années pour l\'atteindre.' }
+];
+
+/* objets célèbres : al = distance (nombre) pour l'échelle, dist = texte */
+U.objs = [
+  { id: 'o-iss', kind: 'obj', name: 'Station spatiale internationale', sub: 'Laboratoire en orbite', color: '#d8dde6', ly: 4.2e-11, dist: 'environ 400 km d\'altitude',
+    text: 'L\'**ISS** tourne autour de la Terre en environ **90 minutes**. Habitée en permanence depuis l\'an **2000**, elle est assez grande pour être vue à l\'œil nu : un point brillant qui traverse le ciel en quelques minutes.',
+    fun: 'Ses occupants voient environ 16 levers et couchers de Soleil par jour.' },
+  { id: 'o-lune', kind: 'obj', name: 'La Lune', sub: 'Notre satellite', color: '#bdbab4', ly: 4.06e-8, dist: '384 400 km (1,3 seconde-lumière)', ref: 'lune',
+    text: 'L\'astre le plus proche. Sa lumière (celle du Soleil qu\'elle renvoie) met environ **1,3 seconde** pour nous parvenir.',
+    fun: 'On pourrait aligner toutes les planètes du système solaire entre la Terre et la Lune, avec encore un peu de place.' },
+  { id: 'o-jwst', kind: 'obj', name: 'Télescope James Webb', sub: 'Le plus grand télescope spatial', color: '#e7c35a', ly: 1.6e-7, dist: '1,5 million de km (point L2)',
+    text: 'Lancé le **25 décembre 2021**, il observe en **infrarouge** depuis un point d\'équilibre situé à 1,5 million de km de la Terre. Son miroir de **6,5 m** est fait de 18 segments dorés.',
+    fun: 'Il était trop grand pour la fusée : il a été plié comme un origami et s\'est déplié dans l\'espace.' },
+  { id: 'o-soleil', kind: 'obj', name: 'Le Soleil', sub: 'Notre étoile', color: '#ffb22e', ly: 1.58e-5, dist: '150 millions de km (8 min 20 s-lumière)', ref: 'soleil',
+    text: 'Quand on regarde le Soleil (à ne jamais faire sans protection !), on le voit tel qu\'il était il y a **8 minutes et 20 secondes**.',
+    fun: 'Une voiture roulant à 130 km/h mettrait plus de 130 ans pour l\'atteindre.' },
+  { id: 'o-halley', kind: 'obj', name: 'Comète de Halley', sub: 'La plus célèbre des comètes', color: '#a8d8ff', ly: 5.5e-4, dist: 'jusqu\'à 35 UA du Soleil',
+    text: 'Elle revient près du Soleil environ tous les **76 ans**. **Edmond Halley** a prédit son retour pour 1758 ; il était mort, mais elle est revenue à l\'heure. Dernier passage en **1986**, prochain en **2061**.',
+    fun: 'La comète de Halley figure sur la tapisserie de Bayeux, au moment de la conquête de l\'Angleterre en 1066.' },
+  { id: 'o-voyager', kind: 'obj', name: 'Voyager 1', sub: 'L\'objet humain le plus lointain', color: '#d8dde6', ly: 2.7e-3, dist: 'environ un jour-lumière',
+    text: 'Lancée en **1977**, la sonde a survolé Jupiter et Saturne, puis quitté la bulle du Soleil en **2012** pour entrer dans l\'espace interstellaire. Elle envoie encore des signaux, qui mettent près d\'une journée à nous parvenir.',
+    fun: 'Elle emporte un disque en or avec des sons et des images de la Terre, au cas où une civilisation le trouverait.' },
+  { id: 'o-proxima', kind: 'obj', name: 'Proxima du Centaure', sub: 'L\'étoile la plus proche après le Soleil', color: '#ff8a6a', ly: 4.24, dist: '4,2 années-lumière', ref: 'e-alphacen',
+    text: 'Une petite **naine rouge** trop faible pour être vue à l\'œil nu. Elle possède au moins une planète, **Proxima b**, de taille proche de la Terre.',
+    fun: 'Sa lumière met plus de 4 ans à nous parvenir : on la voit telle qu\'elle était il y a 4 ans.' },
+  { id: 'o-pleiades', kind: 'obj', name: 'Les Pléiades', sub: 'Amas d\'étoiles (M45), dans le Taureau', color: '#b9d2ff', ly: 444, dist: 'environ 440 années-lumière',
+    text: 'Un groupe de **jeunes étoiles bleues** nées ensemble il y a environ 100 millions d\'années. À l\'œil nu, on en compte 6 ou 7 : on les appelle aussi les « **Sept Sœurs** ».',
+    fun: 'Les Pléiades sont citées dans des textes très anciens, de la Bible à la poésie grecque, et figurent sur le disque de Nebra (environ 3 600 ans).' },
+  { id: 'o-orion', kind: 'obj', name: 'Nébuleuse d\'Orion', sub: 'Pouponnière d\'étoiles (M42)', color: '#ff8fb0', ly: 1344, dist: 'environ 1 350 années-lumière',
+    text: 'Un immense nuage de gaz et de poussière où **naissent des étoiles**. Visible à l\'œil nu sous le Baudrier d\'Orion, c\'est la région de formation d\'étoiles importante la plus proche de nous.',
+    fun: 'Ses couleurs vives n\'apparaissent que sur les photos : à l\'œil, on ne voit qu\'une tache grisâtre.' },
+  { id: 'o-crabe', kind: 'obj', name: 'Nébuleuse du Crabe', sub: 'Reste d\'une étoile explosée (M1)', color: '#ffb36a', ly: 6500, dist: 'environ 6 500 années-lumière',
+    text: 'Le nuage laissé par une **supernova** observée par des astronomes chinois en **1054** : l\'étoile était si brillante qu\'on la voyait en plein jour. Au centre tourne une étoile à neutrons, un **pulsar**.',
+    fun: 'Le pulsar du Crabe tourne sur lui-même environ 30 fois par seconde.' },
+  { id: 'o-sgra', kind: 'obj', name: 'Sagittarius A*', sub: 'Le trou noir au centre de la Voie lactée', color: '#ff9d4a', ly: 26700, dist: 'environ 27 000 années-lumière',
+    text: 'Au centre de notre galaxie se cache un **trou noir supermassif** d\'environ **4 millions de masses solaires**. Sa première image a été publiée en **2022** par le réseau de radiotélescopes Event Horizon Telescope.',
+    fun: 'Le Prix Nobel de physique 2020 a récompensé la découverte de ce trou noir, grâce aux étoiles qui tournent très vite autour de lui.' },
+  { id: 'o-magellan', kind: 'obj', name: 'Grand Nuage de Magellan', sub: 'Galaxie voisine de la Voie lactée', color: '#c9d4ff', ly: 160000, dist: 'environ 160 000 années-lumière',
+    text: 'Une petite galaxie qui tourne autour de la nôtre, visible à l\'œil nu depuis l\'**hémisphère Sud** comme un nuage pâle. Elle porte le nom de **Magellan**, dont l\'expédition l\'a décrite au XVIe siècle.',
+    fun: 'En 1987, une supernova y a explosé : la plus proche observée depuis l\'invention du télescope.' },
+  { id: 'o-andromede', kind: 'obj', name: 'Galaxie d\'Andromède', sub: 'La grande galaxie la plus proche (M31)', color: '#d7c8ff', ly: 2.5e6, dist: 'environ 2,5 millions d\'années-lumière',
+    text: 'Une galaxie spirale plus grande que la Voie lactée, avec environ **mille milliards d\'étoiles**. Par une nuit noire, on la voit à l\'œil nu depuis la France : c\'est l\'objet le plus lointain visible sans instrument.',
+    fun: 'Andromède et la Voie lactée se rapprochent : elles pourraient se rencontrer dans environ 4 à 5 milliards d\'années.' },
+  { id: 'o-m87', kind: 'obj', name: 'Trou noir de M87', sub: 'Premier trou noir photographié', color: '#ff7b3a', ly: 5.5e7, dist: 'environ 55 millions d\'années-lumière',
+    text: 'Au cœur de la galaxie géante **M87** se trouve un trou noir de plus de **6 milliards de masses solaires**. Le **10 avril 2019**, son image (un anneau de lumière autour d\'une ombre) a été la toute première photo d\'un trou noir.',
+    fun: 'Pour obtenir cette image, des radiotélescopes répartis sur toute la Terre ont travaillé ensemble comme un télescope géant.' },
+  { id: 'o-univers', kind: 'obj', name: 'Limite de l\'Univers observable', sub: 'Aussi loin qu\'on puisse voir', color: '#8fa0d6', ly: 4.65e10, dist: 'environ 46 milliards d\'années-lumière',
+    text: 'L\'Univers a environ **13,8 milliards d\'années**, mais comme il est en **expansion**, la lumière la plus ancienne vient de régions aujourd\'hui à environ 46 milliards d\'années-lumière. La plus vieille lumière visible est le **fond diffus cosmologique**.',
+    fun: 'Une partie de la « neige » des vieilles télévisions analogiques venait de ce rayonnement fossile du Big Bang.' }
+];
+
+[...U.cons, ...U.stars, ...U.objs].forEach(b => { U.BY[b.id] = b; });
+U.stars.forEach(s => { s.sub = 'Étoile' + (s.con ? ' · ' + U.BY[s.con].name : ''); s.facts = [['Constellation', s.con ? U.BY[s.con].name : { 'e-capella': 'Cocher', 'e-procyon': 'Petit Chien', 'e-spica': 'Vierge', 'e-alphacen': 'Centaure' }[s.id]], ['Distance', s.al + ' années-lumière'], ['Éclat (magnitude)', String(s.mag).replace('.', ',')]]; });
+U.objs.forEach(o => { o.facts = [['Distance', o.dist]]; });
+
+/* étapes Apprendre en plus du système solaire */
+U.steps.push(
+  { id: 's7', name: 'Trouver le nord dans le ciel', intro: 'La Grande Ourse, la Polaire et Cassiopée : visibles toute l\'année en France.', ids: ['c-gourse', 'c-pourse', 'e-polaire', 'c-cassiopee'] },
+  { id: 's8', name: 'Le ciel d\'hiver', intro: 'Orion et ses voisines brillent les soirs de décembre à mars.', ids: ['c-orion', 'e-betelgeuse', 'e-rigel', 'c-gchien', 'e-sirius', 'c-taureau', 'c-gemeaux'] },
+  { id: 's9', name: 'Le ciel de printemps et d\'été', intro: 'Du Lion au Triangle d\'été.', ids: ['c-lion', 'c-bouvier', 'e-arcturus', 'c-cygne', 'c-lyre', 'e-vega', 'c-aigle', 'c-scorpion'] },
+  { id: 's10', name: 'De la Lune aux galaxies', intro: 'Les distances dans l\'Univers, de la station spatiale aux confins de l\'Univers observable.', ids: ['o-iss', 'o-lune', 'o-soleil', 'o-voyager', 'o-proxima', 'o-orion', 'o-sgra', 'o-andromede', 'o-univers'] }
+);
+
+/* SY Univers : Explorer (système solaire, ciel, objets célèbres) et Apprendre (parcours). */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -630,169 +855,302 @@ U.steps = [
   const KEY = 'sy-univers.v1';
   let store = {}; try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { store = {}; }
   store.known = store.known || {};
+  store.chips = store.chips || {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* ignoré */ } };
+  const svg = $('sky'), wrap = $('mapwrap');
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const defs = el('defs', {}, svg);
+  const gSol = el('g', { class: 'v-sol' }, svg), gCiel = el('g', { class: 'v-ciel' }, svg), gObj = el('g', { class: 'v-obj' }, svg);
+  const viewOf = b => b.kind === 'con' || b.kind === 'stella' ? 'ciel' : b.kind === 'obj' ? 'obj' : 'sol';
+  let vname = null, selected = null, dirty = true;
+  const K = () => parseFloat(svg.style.getPropertyValue('--k')) || 1;
 
-  /* ------------------------------------------------------------ géométrie (pas à l'échelle) */
-  const orbitR = au => 70 + 128 * Math.sqrt(au);                         /* distances comprimées */
+  /* ================================================================ 1. système solaire (pas à l'échelle) */
+  const orbitR = au => 70 + 128 * Math.sqrt(au);
   const bodyR = b => b.kind === 'star' ? 44 : b.kind === 'moon' ? 2.6 : Math.max(4.2, 4 + 3.3 * Math.log2(b.d / 2000));
   const A0 = { mercure: 0.3, venus: 2.2, terre: 4.1, mars: 5.6, jupiter: 1.2, saturne: 3.3, uranus: 5.0, neptune: 0.6, pluton: 2.7 };
   const planets = U.bodies.filter(b => b.kind === 'planet' || b.kind === 'dwarf');
   const moonsOf = id => U.bodies.filter(b => b.of === id);
   const DAYS_PER_SEC = 18;                                                 /* la Terre fait un tour en 20 secondes */
-  let t0 = performance.now(), simDays = 0, anim = true, last = t0;
-  const pos = {};                                                          /* position actuelle de chaque corps */
+  let simDays = 0, anim = true, last = performance.now();
+  const pos = {};
   function compute() {
     pos.soleil = [0, 0];
     planets.forEach(p => { const a = A0[p.id] + 2 * Math.PI * simDays / p.per, r = orbitR(p.au); pos[p.id] = [r * Math.cos(a), -r * Math.sin(a)]; });
-    planets.forEach(p => moonsOf(p.id).forEach((m, i) => { const pr = bodyR(p), rr = pr + 7 + i * 5.5, a = i * 1.9 + simDays / (6 + i * 3); pos[m.id] = [pos[p.id][0] + rr * Math.cos(a), pos[p.id][1] - rr * Math.sin(a)]; }));
+    planets.forEach(p => moonsOf(p.id).forEach((m, i) => { const rr = bodyR(p) + 7 + i * 5.5, a = i * 1.9 + simDays / (6 + i * 3); pos[m.id] = [pos[p.id][0] + rr * Math.cos(a), pos[p.id][1] - rr * Math.sin(a)]; }));
     ['ceinture', 'kuiper'].forEach(id => { const r = orbitR(U.BY[id].au); pos[id] = [r * Math.cos(-0.9), r * Math.sin(-0.9)]; });
   }
-
-  /* ------------------------------------------------------------ dessin */
-  const svg = $('sky'), wrap = $('mapwrap');
-  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-  const gOrb = el('g', { class: 'gu-orbits' }, svg), gBelt = el('g', { class: 'gu-belts' }, svg), gBod = el('g', { class: 'gu-bodies' }, svg), gMoon = el('g', { class: 'gu-moons' }, svg), gNames = el('g', { class: 'gu-names' }, svg), gSel = el('g', { class: 'gu-sel' }, svg);
-  const defs = el('defs', {}, svg);
+  const gOrb = el('g', { class: 'gu-orbits' }, gSol), gBelt = el('g', { class: 'gu-belts' }, gSol), gBod = el('g', { class: 'gu-bodies' }, gSol), gMoon = el('g', { class: 'gu-moons' }, gSol), gNames = el('g', { class: 'gu-names' }, gSol);
   const grad = (id, c) => { const g = el('radialGradient', { id: 'gr-' + id, cx: '35%', cy: '35%', r: '70%' }, defs); el('stop', { offset: '0%', 'stop-color': '#fff', 'stop-opacity': '.55' }, g); el('stop', { offset: '35%', 'stop-color': c }, g); el('stop', { offset: '100%', 'stop-color': c, 'stop-opacity': '.75' }, g); };
-  U.bodies.forEach(b => grad(b.id, b.color));
+  U.bodies.forEach(b => grad(b.id, b.color)); U.objs.forEach(b => grad(b.id, b.color));
   const sunGlow = el('radialGradient', { id: 'sun-glow' }, defs); el('stop', { offset: '0%', 'stop-color': '#ffd25e', 'stop-opacity': '.55' }, sunGlow); el('stop', { offset: '100%', 'stop-color': '#ff9b1f', 'stop-opacity': '0' }, sunGlow);
   planets.forEach(p => el('circle', { cx: 0, cy: 0, r: orbitR(p.au), class: 'orbit' + (p.kind === 'dwarf' ? ' dwarf' : '') }, gOrb));
-  /* ceintures : points fixes, tirés une fois */
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   [['ceinture', 2.15, 3.3, 420], ['kuiper', 33, 50, 650]].forEach(([id, a1, a2, n]) => {
     const g = el('g', { class: 'belt', 'data-id': id }, gBelt);
     let d = ''; for (let i = 0; i < n; i++) { const r = orbitR(a1 + (a2 - a1) * rnd()), a = rnd() * 2 * Math.PI; d += 'M' + (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1) + 'h0'; }
-    el('path', { d, class: 'dots' }, g);   /* points de taille fixe à l'écran (épaisseur du trait réglée au zoom) */
+    el('path', { d, class: 'dots' }, g);
     el('circle', { cx: 0, cy: 0, r: orbitR((a1 + a2) / 2), class: 'belt-hit', 'stroke-width': orbitR(a2) - orbitR(a1), 'data-id': id }, g);
   });
   const nodes = {};
   el('circle', { cx: 0, cy: 0, r: 120, fill: 'url(#sun-glow)', class: 'glow' }, gBod);
   U.bodies.forEach(b => {
     if (b.kind === 'belt') return;
-    const g = el('g', { class: 'body ' + b.kind, 'data-id': b.id }, b.kind === 'moon' ? gMoon : gBod);
-    if (b.rings) el('ellipse', { cx: 0, cy: 0, rx: bodyR(b) * 2.1, ry: bodyR(b) * 0.62, class: 'rings' }, g);
-    el('circle', { cx: 0, cy: 0, r: bodyR(b), fill: 'url(#gr-' + b.id + ')' }, g);
-    if (b.rings) el('path', { d: 'M' + (-bodyR(b) * 2.1) + ' 0 A' + bodyR(b) * 2.1 + ' ' + bodyR(b) * 0.62 + ' 0 0 0 ' + bodyR(b) * 2.1 + ' 0', class: 'rings front' }, g);
-    el('circle', { cx: 0, cy: 0, r: Math.max(bodyR(b) + 6, 14), class: 'hit' }, g);
+    const g = el('g', { class: 'body ' + b.kind, 'data-id': b.id }, b.kind === 'moon' ? gMoon : gBod), R = bodyR(b);
+    if (b.rings) el('ellipse', { cx: 0, cy: 0, rx: R * 2.1, ry: R * 0.62, class: 'rings' }, g);
+    el('circle', { cx: 0, cy: 0, r: R, fill: 'url(#gr-' + b.id + ')' }, g);
+    if (b.rings) el('path', { d: 'M' + (-R * 2.1) + ' 0 A' + R * 2.1 + ' ' + R * 0.62 + ' 0 0 0 ' + R * 2.1 + ' 0', class: 'rings front' }, g);
+    el('circle', { cx: 0, cy: 0, r: Math.max(R + 6, 14), class: 'hit' }, g);
     const t = el('text', { class: 'name ' + b.kind, 'text-anchor': 'middle' }, gNames); t.textContent = b.name.replace(/^La /, '');
     nodes[b.id] = { g, t };
   });
-  const ring = el('circle', { r: 20, class: 'sel-ring' }, gSel);
 
-  /* ------------------------------------------------------------ vue (zoom / déplacement) */
-  const HOME = { cx: 0, cy: 0, w: 1900 };
-  let view = Object.assign({}, HOME), follow = null, target = null;
+  /* ================================================================ 2. le ciel (projection stéréographique centrée sur la vue) */
+  const rad = Math.PI / 180;
+  const vec = (raH, decD) => [raH * 15 * rad, decD * rad];
+  const gGrid = el('g', { class: 'sky-grid' }, gCiel), gBg = el('path', { class: 'sky-bg' }, gCiel), gLines = el('g', { class: 'sky-lines' }, gCiel), gStars = el('g', { class: 'sky-stars' }, gCiel), gLab = el('g', { class: 'sky-labels' }, gCiel);
+  const eq = el('path', { class: 'sky-eq' }, gGrid);
+  const bg = []; seed = 99; for (let i = 0; i < 520; i++) bg.push([rnd() * 2 * Math.PI, Math.asin(rnd() * 2 - 1)]);
+  const starR = m => Math.max(1.3, 4.8 - 0.95 * m);
+  const skyPts = [];
+  U.cons.forEach(c => {
+    c.v = c.pts.map(p => vec(p[1], p[2]));
+    c.path = el('path', { class: 'con-line', 'data-id': c.id }, gLines);
+    c.hit = el('path', { class: 'con-hit', 'data-id': c.id }, gLines);
+    c.lab = el('text', { class: 'con-name', 'text-anchor': 'middle' }, gLab); c.lab.textContent = c.name;
+    c.pts.forEach((p, i) => { const star = U.stars.find(s => s.con === c.id && s.name.replace('Étoile ', '') === p[0]); skyPts.push({ v: c.v[i], mag: p[3], name: p[0], id: star ? star.id : c.id }); });
+  });
+  U.stars.forEach(s => { s.v = vec(s.ra, s.dec); if (!s.con) skyPts.push({ v: s.v, mag: s.mag, name: s.name, id: s.id }); });
+  skyPts.forEach(p => { p.c = el('circle', { class: 'st', 'data-id': p.id, r: starR(p.mag) }, gStars); if (p.name && p.mag < 2.6 && !/^(Alnitak|Mintaka)$/.test(p.name)) { p.t = el('text', { class: 'st-name' }, gLab); p.t.textContent = p.name; } });
+  const sky = { ra: 6 * 15 * rad, dec: 30 * rad, s: 300 }, skyT = { on: false };
+  function proj(v) {
+    const ra = v[0], de = v[1], d = ra - sky.ra, cc = Math.sin(sky.dec) * Math.sin(de) + Math.cos(sky.dec) * Math.cos(de) * Math.cos(d);
+    if (cc < -0.15) return null;
+    const k = 2 / (1 + cc);
+    return [-k * Math.cos(de) * Math.sin(d) * sky.s, -k * (Math.cos(sky.dec) * Math.sin(de) - Math.sin(sky.dec) * Math.cos(de) * Math.cos(d)) * sky.s];
+  }
+  function homeSky() { const r = svg.getBoundingClientRect(), m = Math.min(r.width, r.height) || 600; return { ra: 6 * 15 * rad, dec: 18 * rad, s: m / 1.6 }; }
+  const P = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+  function drawSky() {
+    const r = svg.getBoundingClientRect(), W = r.width || 800, Hh = r.height || 600;
+    svg.setAttribute('viewBox', (-W / 2) + ' ' + (-Hh / 2) + ' ' + W + ' ' + Hh); svg.style.setProperty('--k', 1);
+    const inV = p => p && Math.abs(p[0]) < W && Math.abs(p[1]) < Hh;
+    let d = ''; bg.forEach(b => { const p = proj(b); if (inV(p)) d += 'M' + P(p) + 'h0'; }); gBg.setAttribute('d', d);
+    let e = '', pen = false; for (let h = 0; h <= 24.01; h += 0.2) { const p = proj(vec(h, 0)); if (inV(p)) { e += (pen ? 'L' : 'M') + P(p); pen = true; } else pen = false; } eq.setAttribute('d', e);
+    U.cons.forEach(c => {
+      const Q = c.v.map(proj); let s = '';
+      c.lines.forEach(([a, b]) => { if (Q[a] && Q[b]) s += 'M' + P(Q[a]) + 'L' + P(Q[b]); });
+      c.path.setAttribute('d', s); c.hit.setAttribute('d', s);
+      const vis = Q.filter(Boolean);
+      if (vis.length) { const x = vis.reduce((a, p) => a + p[0], 0) / vis.length, y = Math.max(...vis.map(p => p[1])) + 22; c.lab.setAttribute('x', x.toFixed(1)); c.lab.setAttribute('y', y.toFixed(1)); c.lab.style.display = ''; } else c.lab.style.display = 'none';
+    });
+    skyPts.forEach(p => { const q = proj(p.v); if (!q) { p.c.style.display = 'none'; if (p.t) p.t.style.display = 'none'; return; }
+      p.c.style.display = ''; p.c.setAttribute('cx', q[0].toFixed(1)); p.c.setAttribute('cy', q[1].toFixed(1));
+      if (p.t) { p.t.style.display = ''; p.t.setAttribute('x', (q[0] + starR(p.mag) + 4).toFixed(1)); p.t.setAttribute('y', (q[1] + 4).toFixed(1)); } });
+    ring.setAttribute('stroke-width', 2);
+    const b = selected && U.BY[selected], q = b && b.kind === 'stella' ? proj(b.v) : null;
+    if (q) { ring.setAttribute('cx', q[0]); ring.setAttribute('cy', q[1]); ring.setAttribute('r', starR(b.mag) + 7); } else ring.setAttribute('r', 0);
+  }
+  function skyCenterOf(b) {
+    const vs = b.kind === 'con' ? b.v : [b.v];
+    let x = 0, y = 0, z = 0; vs.forEach(([ra, de]) => { x += Math.cos(de) * Math.cos(ra); y += Math.cos(de) * Math.sin(ra); z += Math.sin(de); });
+    return { ra: Math.atan2(y, x), dec: Math.atan2(z, Math.hypot(x, y)) };
+  }
+
+  /* ================================================================ 3. objets célèbres : échelle des distances (logarithmique) */
+  const LY = ly => -(Math.log10(ly) + 11) * 110;
+  const gAxis = el('g', { class: 'obj-axis' }, gObj), gO = el('g', { class: 'obj-items' }, gObj), gOL = el('g', { class: 'obj-labels' }, gObj);
+  const axis = el('line', { x1: 0, y1: 40, x2: 0, y2: LY(1e11), class: 'axis' }, gAxis);
+  const TICKS = [[3.17e-8, '1 seconde-lumière', '1 s-lumière'], [1.9e-6, '1 minute-lumière', '1 min-lumière'], [1.14e-4, '1 heure-lumière', '1 h-lumière'], [2.74e-3, '1 jour-lumière', '1 jour-lumière'], [1, '1 année-lumière', '1 al'], [1000, '1 000 années-lumière', '1 000 al'], [1e6, '1 million d\'années-lumière', '1 million al'], [1e9, '1 milliard d\'années-lumière', '1 milliard al']];
+  const ticks = TICKS.map(([v, l]) => { const y = LY(v), ln = el('line', { y1: y, y2: y, class: 'tick' }, gAxis), t = el('text', { y: y, class: 'tick-l', 'text-anchor': 'end' }, gAxis); t.textContent = l; return { ln, t, y }; });
+  const objEls = U.objs.map(o => {
+    const y = LY(o.ly), g = el('g', { class: 'obj', 'data-id': o.id }, gO);
+    el('circle', { r: 8, fill: 'url(#gr-' + o.id + ')' }, g); el('circle', { r: 16, class: 'hit' }, g);
+    const lg = el('g', { class: 'obj-lab', 'data-id': o.id }, gOL), lead = el('path', { class: 'obj-lead' }, lg);
+    el('rect', { x: 30, y: -14, width: 240, height: 34, class: 'hit' }, lg);
+    const t = el('text', { x: 34, y: 0, class: 'obj-name' }, lg); t.textContent = o.name;
+    const s = el('text', { x: 34, y: 15, class: 'obj-dist' }, lg); s.textContent = o.dist;
+    return { o, g, lg, lead, y };
+  });
+  function layoutObjs(k) {
+    const L = objEls.slice().sort((a, b) => a.y - b.y), GAP = 35;   /* étiquettes espacées d'au moins GAP pixels, tirées vers le haut */
+    L.forEach((e, i) => { e.want = e.y / k; e.at = i ? Math.max(e.want, L[i - 1].at + GAP) : e.want; });
+    for (let i = L.length - 1; i >= 0; i--) e2(L, i);
+    function e2(A, i) { const e = A[i]; e.at = i === A.length - 1 ? Math.min(e.at, e.want) : Math.min(e.at, A[i + 1].at - GAP); }
+    L.forEach(e => {
+      e.g.setAttribute('transform', 'translate(0 ' + e.y + ') scale(' + k + ')');
+      e.lg.setAttribute('transform', 'translate(0 ' + (e.at * k) + ') scale(' + k + ')');
+      e.lead.setAttribute('d', 'M10 ' + (e.want - e.at).toFixed(1) + 'L30 0');
+    });
+    const short = aspect() < 1;
+    ticks.forEach((tk, i) => { const t = short ? TICKS[i][2] : TICKS[i][1]; if (tk.t.textContent !== t) tk.t.textContent = t; });
+    ticks.forEach(tk => { tk.ln.setAttribute('x1', -7 * k); tk.ln.setAttribute('x2', 7 * k); tk.ln.setAttribute('stroke-width', k); tk.t.setAttribute('x', -14 * k); tk.t.setAttribute('font-size', 11 * k); tk.t.setAttribute('dy', 4 * k); });
+    axis.setAttribute('stroke-width', 2 * k);
+  }
+
+  /* ================================================================ vues sol / obj (zoom et déplacement) */
+  const ring = el('circle', { r: 0, class: 'sel-ring' }, svg);
   function aspect() { const r = svg.getBoundingClientRect(); return r.height > 0 ? r.width / r.height : 1.5; }
+  function objHome() { const a = aspect(), h = a < 1 ? 3350 : 2950; return { cx: h * a * (a < 1 ? 0.2 : 0.13), cy: 260 - h / 2, w: a >= 1 ? h * a : h }; }   /* w = largeur (paysage) ou hauteur (portrait), comme applyView */
+  const HOMES = { sol: () => ({ cx: 0, cy: 0, w: 1900 }), obj: objHome };
+  const VS = { sol: HOMES.sol(), obj: null };
+  let view = VS.sol, follow = null, target = null;
+  const MAXW = () => vname === 'obj' ? 9000 : 4000;
   function applyView() {
+    if (vname === 'ciel') return drawSky();
     const a = aspect(); let w = view.w, h = w / a; if (a < 1) { h = view.w; w = h * a; }
     svg.setAttribute('viewBox', (view.cx - w / 2) + ' ' + (view.cy - h / 2) + ' ' + w + ' ' + h);
-    const k = w / Math.max(1, svg.getBoundingClientRect().width);                 /* unités par pixel écran */
-    svg.style.setProperty('--k', k);
-    nodes && Object.keys(nodes).forEach(id => { const n = nodes[id]; n.t.setAttribute('font-size', (U.BY[id].kind === 'moon' ? 10.5 : 12.5) * k); });
-    svg.querySelectorAll('.orbit').forEach(o => o.setAttribute('stroke-width', 1 * k));
+    const k = w / Math.max(1, svg.getBoundingClientRect().width); svg.style.setProperty('--k', k);
+    if (vname === 'sol') {
+      Object.keys(nodes).forEach(id => nodes[id].t.setAttribute('font-size', (U.BY[id].kind === 'moon' ? 10.5 : 12.5) * k));
+      gOrb.querySelectorAll('.orbit').forEach(o => o.setAttribute('stroke-width', k));
+      gBelt.querySelectorAll('.dots').forEach(p => p.setAttribute('stroke-width', 2.2 * k));
+      gNames.classList.toggle('moonnames', w < 260);
+    } else layoutObjs(k);
     ring.setAttribute('stroke-width', 2 * k);
-    svg.querySelectorAll('.belt .dots').forEach(p => p.setAttribute('stroke-width', 2.2 * k));
-    const showMoonNames = w < 260; gNames.classList.toggle('moonnames', showMoonNames);
   }
-  function flyTo(v, follow_) {
-    target = Object.assign({}, v); follow = follow_ || null;
-  }
+  function flyTo(v, f) { target = Object.assign({}, v); follow = f || null; }
   function focusOn(id) {
-    const b = U.BY[id]; if (!b) return;
+    const b = U.BY[id]; if (!b) return; setView(viewOf(b));
+    if (vname === 'ciel') { const c = skyCenterOf(b), h = homeSky(); Object.assign(skyT, { on: true, ra: c.ra, dec: c.dec, s: Math.max(sky.s, h.s * (b.kind === 'con' ? 1.5 : 2.2)) }); return; }
+    if (vname === 'obj') { const a = aspect(); return flyTo({ cx: 1000 * a * 0.22, cy: LY(b.ly), w: a >= 1 ? 1000 * a : 1000 }); }
     if (b.kind === 'star') return flyTo({ cx: 0, cy: 0, w: 520 });
-    if (b.kind === 'belt') { const r = orbitR(b.au); return flyTo({ cx: 0, cy: 0, w: r * 2.5 }); }
+    if (b.kind === 'belt') return flyTo({ cx: 0, cy: 0, w: orbitR(b.au) * 2.5 });
     const host = b.kind === 'moon' ? b.of : id, pr = bodyR(U.BY[host]);
-    flyTo({ cx: pos[host][0], cy: pos[host][1], w: b.kind === 'moon' || moonsOf(host).length ? Math.max(120, pr * 9) : Math.max(110, pr * 12) }, host);
+    flyTo({ cx: pos[host][0], cy: pos[host][1], w: moonsOf(host).length || b.kind === 'moon' ? Math.max(120, pr * 9) : Math.max(110, pr * 12) }, host);
   }
+  function goHome() { if (vname === 'ciel') Object.assign(skyT, homeSky(), { on: true }); else flyTo(HOMES[vname]()); }
 
-  /* ------------------------------------------------------------ boucle d'animation */
-  let selected = null;
+  /* ================================================================ boucle */
   function frame(now) {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     if (anim) simDays += dt * DAYS_PER_SEC;
-    compute();
-    U.bodies.forEach(b => { const n = nodes[b.id]; if (!n) return; const [x, y] = pos[b.id]; n.g.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')'); const off = b.kind === 'star' ? 58 : bodyR(b) + (b.rings ? 4 : 0) + 6; n.t.setAttribute('x', x.toFixed(1)); n.t.setAttribute('y', (y + off + 10 * (parseFloat(svg.style.getPropertyValue('--k')) || 1)).toFixed(1)); });
-    if (follow && pos[follow]) { const tw = target ? target.w : view.w; target = { cx: pos[follow][0], cy: pos[follow][1], w: tw }; }
-    if (target) { const e = 1 - Math.pow(0.0015, dt); view.cx += (target.cx - view.cx) * e; view.cy += (target.cy - view.cy) * e; view.w *= Math.pow(target.w / view.w, e); if (!follow && Math.abs(target.w - view.w) < 0.5 && Math.abs(target.cx - view.cx) < 0.5) target = null; }
-    if (selected && pos[selected]) { const b = U.BY[selected]; if (b.kind === 'belt') ring.setAttribute('r', 0); else { ring.setAttribute('cx', pos[selected][0]); ring.setAttribute('cy', pos[selected][1]); ring.setAttribute('r', bodyR(b) + (b.rings ? 9 : 5) + 3 * (parseFloat(svg.style.getPropertyValue('--k')) || 1)); } }
-    applyView();
+    if (vname === 'sol') {
+      compute();
+      U.bodies.forEach(b => { const n = nodes[b.id]; if (!n) return; const [x, y] = pos[b.id]; n.g.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')'); const off = b.kind === 'star' ? 58 : bodyR(b) + (b.rings ? 4 : 0) + 6; n.t.setAttribute('x', x.toFixed(1)); n.t.setAttribute('y', (y + off + 10 * K()).toFixed(1)); });
+      if (follow && pos[follow]) target = { cx: pos[follow][0], cy: pos[follow][1], w: target ? target.w : view.w };
+    }
+    if (vname !== 'ciel' && target) { const e = 1 - Math.pow(0.0015, dt); view.cx += (target.cx - view.cx) * e; view.cy += (target.cy - view.cy) * e; view.w *= Math.pow(target.w / view.w, e); if (!follow && Math.abs(target.w / view.w - 1) < 0.002 && Math.abs(target.cx - view.cx) < 0.5 && Math.abs(target.cy - view.cy) < 0.5) target = null; }
+    if (vname === 'ciel' && skyT.on) { const e = 1 - Math.pow(0.002, dt); let dr = skyT.ra - sky.ra; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); sky.ra += dr * e; sky.dec += (skyT.dec - sky.dec) * e; sky.s *= Math.pow(skyT.s / sky.s, e); if (Math.abs(dr) < 1e-4 && Math.abs(skyT.dec - sky.dec) < 1e-4 && Math.abs(skyT.s / sky.s - 1) < 1e-3) skyT.on = false; }
+    if (vname !== 'ciel') {
+      const b = selected && U.BY[selected];
+      if (b && vname === 'sol' && pos[selected] && b.kind !== 'belt') { ring.setAttribute('cx', pos[selected][0]); ring.setAttribute('cy', pos[selected][1]); ring.setAttribute('r', bodyR(b) + (b.rings ? 9 : 5) + 3 * K()); }
+      else if (b && vname === 'obj' && b.kind === 'obj') { ring.setAttribute('cx', 0); ring.setAttribute('cy', LY(b.ly)); ring.setAttribute('r', 13 * K()); }
+      else ring.setAttribute('r', 0);
+    }
+    if (vname === 'sol' || target || skyT.on || dirty) { applyView(); dirty = false; }
     requestAnimationFrame(frame);
   }
 
-  /* ------------------------------------------------------------ interactions carte */
+  /* ================================================================ gestes */
   const pts = new Map(); let drag = null, moved = false, pinch0 = null;
   const toWorld = (cx, cy) => { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return [vb.x + (cx - r.left) / r.width * vb.width, vb.y + (cy - r.top) / r.height * vb.height]; };
+  function zoomAt(cx, cy, f) {
+    if (vname === 'ciel') { sky.s = Math.max(150, Math.min(6000, sky.s / f)); skyT.on = false; dirty = true; return; }
+    const [wx, wy] = toWorld(cx, cy), nw = Math.max(40, Math.min(MAXW(), view.w * f)), kk = nw / view.w; follow = null; target = null; view.cx = wx + (view.cx - wx) * kk; view.cy = wy + (view.cy - wy) * kk; view.w = nw; applyView();
+  }
+  function panBy(dx, dy) {
+    if (vname === 'ciel') { sky.ra += dx / sky.s / Math.max(0.3, Math.cos(sky.dec)); sky.dec = Math.max(-80 * rad, Math.min(89 * rad, sky.dec + dy / sky.s)); skyT.on = false; dirty = true; return; }
+    const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; follow = null; target = null; view.cx -= dx * vb.width / r.width; view.cy -= dy * vb.height / r.height; applyView();
+  }
   svg.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); svg.setPointerCapture(e.pointerId); moved = false;
-    if (pts.size === 1) drag = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy }; else if (pts.size === 2 && !(e.pointerType === 'touch' && document.querySelector('.sy-sw'))) { const [a, b] = [...pts.values()]; pinch0 = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), w: view.w }; } });
-  svg.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
-    if (pts.size === 2 && pinch0) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); view.w = Math.max(40, Math.min(4000, pinch0.w * pinch0.d / Math.max(1, d))); target = null; moved = true; return; }
-    if (drag) { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; follow = null; target = null; view.cx = drag.cx - dx * vb.width / r.width; view.cy = drag.cy - dy * vb.height / r.height; } } });
+    if (pts.size === 1) drag = { x: e.clientX, y: e.clientY }; else if (pts.size === 2 && !(e.pointerType === 'touch' && document.querySelector('.sy-sw'))) { const [a, b] = [...pts.values()]; pinch0 = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; } });
+  svg.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2 && pinch0) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, pinch0.d / Math.max(1, d)); pinch0.d = d; moved = true; return; }
+    if (drag && pts.size === 1) { if (!moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) <= 4) return; moved = true; panBy(e.clientX - prev[0], e.clientY - prev[1]); } });
   const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null; if (!pts.size) drag = null; };
-  svg.addEventListener('pointerup', e => { const was = moved; up(e); if (was) return; const hit = e.target.closest('[data-id]'); if (hit) select(hit.getAttribute('data-id'), true); });
+  svg.addEventListener('pointerup', e => { const was = moved; up(e); if (was) return; const at = document.elementFromPoint(e.clientX, e.clientY), hit = at && at.closest && at.closest('[data-id]'); if (hit && svg.contains(hit)) select(hit.getAttribute('data-id')); });   /* la capture du pointeur renvoie l'évènement au svg : on cherche l'élément sous le doigt */
   svg.addEventListener('pointercancel', up);
-  svg.addEventListener('wheel', e => { e.preventDefault(); const f = Math.exp(e.deltaY * 0.0015), [wx, wy] = toWorld(e.clientX, e.clientY), nw = Math.max(40, Math.min(4000, view.w * f)), k = nw / view.w; follow = null; target = null; view.cx = wx + (view.cx - wx) * k; view.cy = wy + (view.cy - wy) * k; view.w = nw; }, { passive: false });
-  svg.addEventListener('dblclick', e => { const [wx, wy] = toWorld(e.clientX, e.clientY); flyTo({ cx: wx, cy: wy, w: view.w / 2.5 }); });
-  /* gestes au doigt de l'iPhone (pincer, double tap) gérés par la couche téléphone : elle appelle ces fonctions */
-  const upp = () => svg.viewBox.baseVal.width / Math.max(1, svg.getBoundingClientRect().width);
-  window.__mapx = {
-    zoomAt: (cx, cy, f) => { const [wx, wy] = toWorld(cx, cy), nw = Math.max(40, Math.min(4000, view.w * f)), kk = nw / view.w; follow = null; target = null; view.cx = wx + (view.cx - wx) * kk; view.cy = wy + (view.cy - wy) * kk; view.w = nw; applyView(); },
-    pan: (dx, dy) => { const k = upp(); follow = null; target = null; view.cx -= dx * k; view.cy -= dy * k; applyView(); },
-    cancel: () => { target = null; follow = null; }
-  };
-  $('zin').onclick = () => flyTo({ cx: view.cx, cy: view.cy, w: view.w / 1.8 }, follow);
-  $('zout').onclick = () => flyTo({ cx: view.cx, cy: view.cy, w: Math.min(4000, view.w * 1.8) }, follow);
-  $('zhome').onclick = () => flyTo(HOME);
-  $('chips').addEventListener('click', e => { const b = e.target.closest('[data-chip]'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); const c = b.dataset.chip;
-    if (c === 'anim') anim = on; else wrap.classList.toggle('no-' + c, !on); store.chips = store.chips || {}; store.chips[c] = on; save(); });
-  Object.keys(store.chips || {}).forEach(c => { const b = document.querySelector('[data-chip="' + c + '"]'); if (b && store.chips[c] === false) b.click(); });
+  svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(e.deltaY * 0.0015)); }, { passive: false });
+  svg.addEventListener('dblclick', e => zoomAt(e.clientX, e.clientY, 0.45));
+  window.__mapx = { zoomAt, pan: panBy, cancel: () => { target = null; follow = null; skyT.on = false; } };
+  const zoomBtn = f => { if (vname === 'ciel') Object.assign(skyT, { on: true, ra: sky.ra, dec: sky.dec, s: Math.max(150, Math.min(6000, sky.s / f)) }); else flyTo({ cx: view.cx, cy: view.cy, w: Math.min(MAXW(), view.w * f) }, follow); };
+  $('zin').onclick = () => zoomBtn(1 / 1.8);
+  $('zout').onclick = () => zoomBtn(1.8);
+  $('zhome').onclick = goHome;
 
-  /* ------------------------------------------------------------ fiche */
-  function swatch(b) { return '<span class="orb" style="--c:' + b.color + '"></span>'; }
+  /* ================================================================ calques (selon la vue) */
+  const CHIPS = { sol: [['orbits', 'Orbites'], ['names', 'Noms'], ['moons', 'Lunes'], ['anim', 'Mouvement']], ciel: [['lines', 'Figures'], ['names', 'Noms'], ['eq', 'Équateur céleste']], obj: [] };
+  function applyChips() { ['orbits', 'names', 'moons', 'lines', 'eq'].forEach(c => wrap.classList.toggle('no-' + c, store.chips[c] === false && CHIPS[vname].some(x => x[0] === c))); anim = store.chips.anim !== false; }
+  function renderChips() { $('chips').innerHTML = CHIPS[vname].map(([c, l]) => '<button type="button" data-chip="' + c + '" aria-pressed="' + (store.chips[c] !== false) + '">' + l + '</button>').join(''); applyChips(); }
+  $('chips').addEventListener('click', e => { const b = e.target.closest('[data-chip]'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); store.chips[b.dataset.chip] = on; save(); applyChips(); });
+
+  /* ================================================================ changement de vue */
+  const NOTES = { sol: 'Distances et tailles ne sont pas à l\'échelle : sinon le Soleil serait un point et Neptune hors de l\'écran.',
+    ciel: 'Glisse pour faire tourner le ciel, pince pour zoomer. La Croix du Sud et Alpha du Centaure ne se voient pas depuis la France.',
+    obj: 'Échelle logarithmique : chaque graduation est bien plus loin que la précédente.' };
+  function setView(v) {
+    if (v === vname) return;
+    vname = v; wrap.dataset.view = v;
+    gSol.style.display = v === 'sol' ? '' : 'none'; gCiel.style.display = v === 'ciel' ? '' : 'none'; gObj.style.display = v === 'obj' ? '' : 'none';
+    $('views').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
+    if (v !== 'ciel') { if (!VS[v]) VS[v] = HOMES[v](); view = VS[v]; target = null; follow = null; }
+    else if (!sky.init) { Object.assign(sky, homeSky(), { init: true }); }
+    $('scale-note').textContent = NOTES[v];
+    renderChips(); listTabs(); dirty = true; applyView();
+  }
+  $('views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b || b.dataset.view === vname) return; setView(b.dataset.view); if (document.body.dataset.mode === 'explore') select(null); goHome(); });
+
+  /* ================================================================ fiche */
+  const swatch = b => '<span class="orb' + (b.kind === 'con' ? ' con' : b.kind === 'stella' ? ' st' : '') + '" style="--c:' + b.color + '"></span>';
+  function linksOf(b) {
+    let L;
+    if (b.kind === 'con') L = U.stars.filter(s => s.con === b.id);
+    else if (b.kind === 'stella') L = b.con ? [U.BY[b.con]] : [];
+    else if (b.kind === 'obj') L = b.ref ? [U.BY[b.ref]] : [];
+    else L = b.of ? [U.BY[b.of]] : moonsOf(b.id);
+    return L.length ? '<div class="chips">' + L.map(x => '<button type="button" class="chip-btn" data-go="' + x.id + '">' + swatch(x) + esc(x.name) + '</button>').join('') + '</div>' : '';
+  }
   function cardHtml(b, opts) {
-    opts = opts || {};
-    const ms = moonsOf(b.id), host = b.of ? U.BY[b.of] : null;
     return '<div class="card-head">' + swatch(b) + '<div><h2>' + esc(b.name) + '</h2><p class="sub">' + esc(b.sub) + '</p></div></div>' +
       '<dl class="facts">' + b.facts.map(f => '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>').join('') + '</dl>' +
-      '<p class="u-text">' + md(b.text) + '</p>' + (b.fun ? '<p class="u-fun"><b>🤓 Le saviez-vous ?</b> ' + md(b.fun) + '</p>' : '') +
-      (opts.nolinks ? '' : (ms.length ? '<div class="chips">' + ms.map(m => '<button type="button" class="chip-btn" data-go="' + m.id + '">' + swatch(m) + esc(m.name) + '</button>').join('') + '</div>' : '') +
-        (host ? '<div class="chips"><button type="button" class="chip-btn" data-go="' + host.id + '">' + swatch(host) + 'Voir ' + esc(host.name) + '</button></div>' : ''));
+      '<p class="u-text">' + md(b.text) + '</p>' + (b.fun ? '<p class="u-fun"><b>🤓 Le saviez-vous ?</b> ' + md(b.fun) + '</p>' : '') + (opts && opts.nolinks ? '' : linksOf(b));
   }
-  function introHtml() {
-    return '<div class="intro"><h2>Le système solaire</h2><p>Le Soleil, 8 planètes, des planètes naines, des centaines de lunes et des millions de petits corps. Touche un astre pour sa fiche, pince pour zoomer.</p></div>';
+  const INTRO = { sol: ['Le système solaire', 'Le Soleil, 8 planètes, des planètes naines, des centaines de lunes et des millions de petits corps. Touche un astre pour sa fiche, pince pour zoomer.'],
+    ciel: ['Le ciel étoilé', 'Les constellations sont des figures imaginées pour se repérer parmi les étoiles. Glisse pour faire tourner le ciel, touche une étoile ou une figure.'],
+    obj: ['De la Lune aux galaxies', 'Des objets célèbres rangés par distance, de la station spatiale jusqu\'aux limites de l\'Univers observable.'] };
+  function markOn() {
+    svg.querySelectorAll('.on').forEach(n => n.classList.remove('on'));
+    const b = selected && U.BY[selected]; if (!b) return;
+    if (b.kind === 'con') b.path.classList.add('on');
+    else if (b.kind === 'stella') { if (b.con) U.BY[b.con].path.classList.add('on'); }
+    else svg.querySelectorAll('.body[data-id="' + b.id + '"], .belt[data-id="' + b.id + '"], .obj-lab[data-id="' + b.id + '"]').forEach(n => n.classList.add('on'));
   }
-  function select(id, fromMap) {
+  function select(id) {
     selected = U.BY[id] ? id : null;
     const card = $('card');
-    if (!selected) { card.className = 'card intro-card'; card.innerHTML = introHtml(); }
-    else { card.className = 'card'; card.innerHTML = cardHtml(U.BY[id]); focusOn(id); }
-    svg.querySelectorAll('.body.on, .belt.on').forEach(n => n.classList.remove('on'));
-    if (selected) { const n = svg.querySelector('[data-id="' + id + '"]'); if (n) n.closest('.body, .belt').classList.add('on'); }
-    renderList();
-    if (document.body.dataset.mode === 'learn' && fromMap) { /* en Apprendre, un tap sur la carte n'ouvre pas la fiche d'Explorer */ }
+    if (!selected) { card.className = 'card intro-card'; card.innerHTML = '<div class="intro"><h2>' + INTRO[vname][0] + '</h2><p>' + INTRO[vname][1] + '</p></div>'; }
+    else { focusOn(id); card.className = 'card'; card.innerHTML = cardHtml(U.BY[id]); }
+    markOn(); dirty = true; renderList();
   }
   $('card').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) select(b.dataset.go); });
 
-  /* ------------------------------------------------------------ liste */
+  /* ================================================================ liste */
+  const TABS = { sol: [['planet', 'Planètes'], ['moon', 'Lunes'], ['other', 'Soleil et ceintures']], ciel: [['con', 'Constellations'], ['stella', 'Étoiles']], obj: [['obj', 'Du plus proche au plus lointain']] };
+  const GROUP = { planet: b => b.kind === 'planet' || b.kind === 'dwarf', moon: b => b.kind === 'moon', other: b => b.kind === 'star' || b.kind === 'belt', con: b => b.kind === 'con', stella: b => b.kind === 'stella', obj: b => b.kind === 'obj' };
+  const ALL = [...U.bodies, ...U.cons, ...U.stars, ...U.objs];
   let tab = 'planet';
+  function listTabs() { tab = TABS[vname][0][0]; $('listtabs').innerHTML = TABS[vname].map(([t, l], i) => '<button type="button" role="tab" data-tab="' + t + '" aria-selected="' + (i === 0) + '">' + l + '</button>').join(''); renderList(); }
+  function subOf(b) { return b.kind === 'moon' ? U.BY[b.of].name : b.kind === 'dwarf' ? 'planète naine' : b.kind === 'con' ? b.facts[0][1] : b.kind === 'stella' ? b.al + ' al' : b.kind === 'obj' ? b.dist.replace(/^environ /, '≈ ').replace(/ \(.*\)$/, '') : b.au ? b.au.toLocaleString('fr-FR') + ' UA' : ''; }
   function renderList() {
     const q = ($('q').value || '').trim().toLowerCase();
-    const groups = { planet: b => b.kind === 'planet' || b.kind === 'dwarf', moon: b => b.kind === 'moon', other: b => b.kind === 'star' || b.kind === 'belt' };
-    const list = U.bodies.filter(b => q ? b.name.toLowerCase().includes(q) : groups[tab](b));
-    $('list').innerHTML = list.length ? list.map(b => '<button type="button" class="li' + (b.id === selected ? ' on' : '') + '" data-go="' + b.id + '"><span class="li-main">' + swatch(b) + '<b>' + esc(b.name) + '</b></span><span class="li-sub">' + esc(b.kind === 'moon' ? U.BY[b.of].name : b.kind === 'dwarf' ? 'planète naine' : b.au ? b.au.toLocaleString('fr-FR') + ' UA' : '') + '</span></button>').join('') : '<p class="empty">Aucun astre trouvé.</p>';
+    const list = ALL.filter(b => q ? b.name.toLowerCase().includes(q) : GROUP[tab](b));
+    $('list').innerHTML = list.length ? list.map(b => '<button type="button" class="li' + (b.id === selected ? ' on' : '') + '" data-go="' + b.id + '"><span class="li-main">' + swatch(b) + '<b>' + esc(b.name) + '</b></span><span class="li-sub">' + esc(subOf(b)) + '</span></button>').join('') : '<p class="empty">Aucun résultat.</p>';
   }
   $('list').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) select(b.dataset.go); });
   $('listtabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = b.dataset.tab; $('listtabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b)); renderList(); });
   $('q').addEventListener('input', renderList);
 
-  /* ------------------------------------------------------------ Apprendre */
+  /* ================================================================ Apprendre */
   let lr = { step: null, i: 0 };
   const knownIn = s => s.ids.filter(id => store.known[id]).length;
   function lrPath() {
     const tot = new Set(U.steps.flatMap(s => s.ids)), kn = [...tot].filter(id => store.known[id]).length;
-    return '<div class="lr-intro"><h2>Apprendre le système solaire</h2><p>Six étapes, du Soleil aux confins du système solaire. Dans chaque étape, découvre les astres un par un et marque ceux que tu as retenus.</p>' +
-      '<div class="lr-bar"><i style="width:' + Math.round(100 * kn / tot.size) + '%"></i></div><p class="muted">' + kn + ' retenus sur ' + tot.size + '</p></div>' +
-      '<div class="lr-steps">' + U.steps.map((s, i) => { const k = knownIn(s), done = k === s.ids.length;
-        return '<button type="button" class="lr-step' + (done ? ' done' : '') + '" data-lr="open:' + s.id + '"><span class="lr-no">' + (done ? '✓' : i + 1) + '</span><span class="lr-st"><b>' + esc(s.name) + '</b><small>' + s.ids.length + ' astres · ' + k + ' retenus</small></span><span class="lr-go" aria-hidden="true">›</span></button>'; }).join('') + '</div>';
+    const part = (t, a, b) => '<h3 class="lr-part">' + t + '</h3>' + U.steps.slice(a, b).map((s, j) => { const i = a + j, k = knownIn(s), done = k === s.ids.length;
+      return '<button type="button" class="lr-step' + (done ? ' done' : '') + '" data-lr="open:' + s.id + '"><span class="lr-no">' + (done ? '✓' : i + 1) + '</span><span class="lr-st"><b>' + esc(s.name) + '</b><small>' + s.ids.length + ' fiches · ' + k + ' retenues</small></span><span class="lr-go" aria-hidden="true">›</span></button>'; }).join('');
+    return '<div class="lr-intro"><h2>Apprendre l\'Univers</h2><p>Du système solaire aux galaxies. Dans chaque étape, découvre les fiches une par une et marque celles que tu as retenues.</p>' +
+      '<div class="lr-bar"><i style="width:' + Math.round(100 * kn / tot.size) + '%"></i></div><p class="muted">' + kn + ' retenues sur ' + tot.size + '</p></div>' +
+      '<div class="lr-steps">' + part('🪐 Le système solaire', 0, 6) + part('✨ Le ciel étoilé', 6, 9) + part('🌌 De la Lune aux galaxies', 9, U.steps.length) + '</div>';
   }
   function lrStep() {
     const s = U.steps.find(x => x.id === lr.step), n = U.steps.indexOf(s) + 1, id = s.ids[lr.i], b = U.BY[id], kn = !!store.known[id];
@@ -806,8 +1164,8 @@ U.steps = [
   }
   function renderLearn() {
     $('learn').innerHTML = lr.step ? lrStep() : lrPath();
-    if (lr.step) { const s = U.steps.find(x => x.id === lr.step); selected = s.ids[lr.i]; svg.querySelectorAll('.body.on, .belt.on').forEach(n => n.classList.remove('on')); focusOn(selected); }
-    else { selected = null; flyTo(HOME); }
+    if (lr.step) { const s = U.steps.find(x => x.id === lr.step); selected = s.ids[lr.i]; focusOn(selected); markOn(); dirty = true; }
+    else { selected = null; markOn(); setView('sol'); goHome(); }
   }
   $('learn').addEventListener('click', e => {
     const b = e.target.closest('[data-lr]'); if (!b) return; const a = b.dataset.lr, s = lr.step && U.steps.find(x => x.id === lr.step);
@@ -820,18 +1178,18 @@ U.steps = [
     renderLearn();
   });
 
-  /* ------------------------------------------------------------ modes */
+  /* ================================================================ modes */
   function setMode(m) {
     document.body.dataset.mode = m;
     $('tab-explore').setAttribute('aria-selected', m === 'explore'); $('tab-learn').setAttribute('aria-selected', m === 'learn');
     $('explore').hidden = m !== 'explore'; $('learn').hidden = m !== 'learn';
-    if (m === 'learn') renderLearn(); else { select(null); flyTo(HOME); }
+    if (m === 'learn') renderLearn(); else { select(null); goHome(); }
   }
   $('tab-explore').onclick = () => setMode('explore');
   $('tab-learn').onclick = () => setMode('learn');
 
-  compute(); applyView(); select(null); requestAnimationFrame(frame);
-  window.addEventListener('resize', applyView);
+  compute(); setView('sol'); select(null); requestAnimationFrame(frame);
+  window.addEventListener('resize', () => { if (vname === 'obj' && !target) Object.assign(view, { w: view.w }); dirty = true; applyView(); });
 })();
 </script>
 <!--sy-tabs-->
