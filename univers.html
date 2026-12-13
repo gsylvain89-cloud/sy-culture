@@ -507,15 +507,22 @@ body[data-mode="quiz"] .map .cap { stroke-width: 10px; stroke: rgba(11,63,148,.2
 .lr-part { margin: 6px 0 0; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 @media (max-width: 700px) { .views { bottom: auto; top: 60px; } .views button { font-size: 12.5px; padding: 6px 11px; } }
 body[data-mode="learn"] .views { display: none; }
+body[data-mode="quiz"] .views { display: none; }
+.mapwrap.qz-hide .gu-names, .mapwrap.qz-hide .sky-labels .st-name, .mapwrap.qz-hide .sky-labels .con-name { display: none; }
+#quiz { overflow-y: auto; }
+#qz-menu .lr-intro { margin-bottom: 4px; }
+.mapwrap.qz-hide .obj-labels { display: none; }
+.mapwrap.qz-hide .gu-moons { display: none; }
 </style>
 </head>
 <body data-mode="explore">
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">U</span><h1>Univers<span class="ver" title="SY Culture 0.32.0 · build du 13/12 à 01:02">v0.32.0</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">U</span><h1>Univers<span class="ver" title="SY Culture 0.33.0 · build du 13/12 à 22:06">v0.33.0</span></h1></div>
   <div class="top-right">
     <div class="modes" role="tablist" aria-label="Mode">
       <button role="tab" id="tab-explore" aria-selected="true" type="button">Explorer</button>
       <button role="tab" id="tab-learn" aria-selected="false" type="button">Apprendre</button>
+      <button role="tab" id="tab-quiz" aria-selected="false" type="button">Quiz</button>
     </div>
   </div>
 </header>
@@ -527,6 +534,7 @@ body[data-mode="learn"] .views { display: none; }
       <button type="button" role="tab" data-view="obj">🌌 Objets</button>
     </div>
     <div class="toolbar" id="chips" role="group" aria-label="Affichage"></div>
+    <div class="qz-banner" id="qz-banner" hidden role="status" aria-live="polite"></div>
     <div class="zoombtns">
       <button type="button" id="zin" aria-label="Zoom avant">+</button>
       <button type="button" id="zout" aria-label="Zoom arrière">−</button>
@@ -546,6 +554,11 @@ body[data-mode="learn"] .views { display: none; }
       <p class="credit">Valeurs arrondies d'après la NASA, l'ESA, l'IMCCE et l'Union astronomique internationale. Schémas dessinés dans l'app.</p>
     </div>
     <div id="learn" hidden></div>
+    <div id="quiz" hidden>
+      <div id="qz-menu"></div>
+      <div id="qz-play" hidden></div>
+      <div id="qz-end" hidden></div>
+    </div>
   </aside>
 </main>
 <script>/* SY Univers : données du système solaire. Valeurs arrondies (sources : NASA, ESA, IMCCE). UA = unité astronomique = distance moyenne Terre–Soleil (≈ 149,6 millions de km).
@@ -845,6 +858,82 @@ U.steps.push(
   { id: 's10', name: 'De la Lune aux galaxies', intro: 'Les distances dans l\'Univers, de la station spatiale aux confins de l\'Univers observable.', ids: ['o-iss', 'o-lune', 'o-soleil', 'o-voyager', 'o-proxima', 'o-orion', 'o-sgra', 'o-andromede', 'o-univers'] }
 );
 
+/* SY Univers : questions écrites à la main pour le quiz (« qui suis-je ? »). a = id de la bonne réponse ; les autres choix sont tirés parmi les astres du même genre. */
+U.qz = {
+  sol: [
+    ['La planète la plus proche du Soleil.', 'mercure'],
+    ['Une journée y dure plus longtemps que son année.', 'mercure'],
+    ['La planète la plus chaude du système solaire, à cause de l\'effet de serre.', 'venus'],
+    ['Elle tourne sur elle-même à l\'envers des autres planètes.', 'venus'],
+    ['On l\'appelle « l\'étoile du Berger », alors que ce n\'est pas une étoile.', 'venus'],
+    ['La seule planète connue qui abrite la vie.', 'terre'],
+    ['La planète rouge, colorée par l\'oxyde de fer de ses roches.', 'mars'],
+    ['Elle abrite Olympus Mons, le plus haut volcan connu du système solaire.', 'mars'],
+    ['La plus grande planète du système solaire.', 'jupiter'],
+    ['Sa Grande Tache rouge est une tempête plus grande que la Terre.', 'jupiter'],
+    ['Galilée a découvert ses quatre plus grandes lunes en 1610.', 'jupiter'],
+    ['Moins dense que l\'eau, elle flotterait dans une baignoire géante.', 'saturne'],
+    ['Sa grande lune Titan a des lacs de méthane.', 'saturne'],
+    ['Elle tourne « couchée » sur le côté, son axe incliné de 98°.', 'uranus'],
+    ['Découverte au télescope par William Herschel en 1781.', 'uranus'],
+    ['Ses lunes portent des noms de personnages de Shakespeare.', 'uranus'],
+    ['Le Verrier a calculé sa position avant qu\'on l\'observe, en 1846.', 'neptune'],
+    ['Ses vents sont les plus rapides du système solaire.', 'neptune'],
+    ['Une année y dure environ 165 ans terrestres.', 'neptune'],
+    ['Classée planète naine en 2006.', 'pluton'],
+    ['New Horizons y a photographié une plaine glacée en forme de cœur.', 'pluton']
+  ],
+  cons: [
+    ['Ses sept étoiles brillantes dessinent une casserole.', 'c-gourse'],
+    ['Elle contient l\'étoile Polaire.', 'c-pourse'],
+    ['Elle a la forme d\'un W.', 'c-cassiopee'],
+    ['On la reconnaît à ses trois étoiles alignées, le Baudrier.', 'c-orion'],
+    ['Le chien du chasseur, qui abrite l\'étoile la plus brillante de la nuit.', 'c-gchien'],
+    ['Elle abrite les Pléiades et l\'étoile orangée Aldébaran.', 'c-taureau'],
+    ['Ses deux étoiles les plus brillantes s\'appellent Castor et Pollux.', 'c-gemeaux'],
+    ['Sa tête dessine une faucille, un point d\'interrogation à l\'envers.', 'c-lion'],
+    ['Un grand cerf-volant dont la pointe est Arcturus.', 'c-bouvier'],
+    ['Une grande croix posée sur la Voie lactée, la Croix du Nord.', 'c-cygne'],
+    ['L\'instrument du musicien Orphée, avec Véga.', 'c-lyre'],
+    ['Son étoile Altaïr est encadrée de deux étoiles plus pâles.', 'c-aigle'],
+    ['Une longue queue recourbée terminée par un dard.', 'c-scorpion'],
+    ['La plus petite des 88 constellations, sur le drapeau de l\'Australie.', 'c-croix']
+  ],
+  stars: [
+    ['L\'étoile la plus brillante du ciel nocturne.', 'e-sirius'],
+    ['Dans l\'Égypte ancienne, son lever à l\'aube annonçait la crue du Nil.', 'e-sirius'],
+    ['Elle indique le nord : tout le ciel semble tourner autour d\'elle.', 'e-polaire'],
+    ['Une supergéante rouge à l\'épaule d\'Orion, qui explosera un jour.', 'e-betelgeuse'],
+    ['Une supergéante bleue au pied d\'Orion.', 'e-rigel'],
+    ['Première étoile photographiée, en 1850, au sommet du Triangle d\'été.', 'e-vega'],
+    ['Son nom veut dire « rivale de Mars » ; c\'est le cœur du Scorpion.', 'e-antares'],
+    ['L\'œil orangé du Taureau.', 'e-aldebaran'],
+    ['On la trouve en prolongeant la courbe du manche de la Casserole.', 'e-arcturus'],
+    ['La queue du Cygne, une supergéante très lointaine.', 'e-deneb'],
+    ['L\'œil de l\'Aigle, qui tourne sur elle-même en environ 9 heures.', 'e-altair'],
+    ['Son nom signifie « avant le chien » : elle se lève avant Sirius.', 'e-procyon'],
+    ['La « petite chèvre », formée de deux géantes jaunes.', 'e-capella'],
+    ['L\'étoile de la Vierge, observée par Hipparque.', 'e-spica'],
+    ['Le système d\'étoiles le plus proche du Soleil, invisible depuis la France.', 'e-alphacen']
+  ],
+  objs: [
+    ['Habitée en permanence depuis l\'an 2000, elle fait le tour de la Terre en 90 minutes.', 'o-iss'],
+    ['Il observe en infrarouge, avec un miroir doré de 6,5 m.', 'o-jwst'],
+    ['Elle revient près du Soleil environ tous les 76 ans.', 'o-halley'],
+    ['On la voit sur la tapisserie de Bayeux.', 'o-halley'],
+    ['L\'objet fabriqué par l\'homme le plus lointain, lancé en 1977.', 'o-voyager'],
+    ['Elle emporte un disque en or avec des sons de la Terre.', 'o-voyager'],
+    ['L\'étoile la plus proche de nous après le Soleil.', 'o-proxima'],
+    ['On les appelle aussi les « Sept Sœurs ».', 'o-pleiades'],
+    ['Une pouponnière d\'étoiles visible sous le Baudrier d\'Orion.', 'o-orion'],
+    ['Le reste d\'une supernova observée en 1054.', 'o-crabe'],
+    ['Le trou noir au centre de la Voie lactée.', 'o-sgra'],
+    ['La première image d\'un trou noir, publiée en 2019.', 'o-m87'],
+    ['Une galaxie voisine visible à l\'œil nu depuis l\'hémisphère Sud.', 'o-magellan'],
+    ['L\'objet le plus lointain visible à l\'œil nu depuis la France.', 'o-andromede']
+  ]
+};
+
 /* SY Univers : Explorer (système solaire, ciel, objets célèbres) et Apprendre (parcours). */
 (function () {
   'use strict';
@@ -900,9 +989,9 @@ U.steps.push(
     if (b.rings) el('ellipse', { cx: 0, cy: 0, rx: R * 2.1, ry: R * 0.62, class: 'rings' }, g);
     el('circle', { cx: 0, cy: 0, r: R, fill: 'url(#gr-' + b.id + ')' }, g);
     if (b.rings) el('path', { d: 'M' + (-R * 2.1) + ' 0 A' + R * 2.1 + ' ' + R * 0.62 + ' 0 0 0 ' + R * 2.1 + ' 0', class: 'rings front' }, g);
-    el('circle', { cx: 0, cy: 0, r: Math.max(R + 6, 14), class: 'hit' }, g);
+    const hit = el('circle', { cx: 0, cy: 0, r: b.kind === 'moon' ? R + 3 : Math.max(R + 6, 14), class: 'hit' }, g);
     const t = el('text', { class: 'name ' + b.kind, 'text-anchor': 'middle' }, gNames); t.textContent = b.name.replace(/^La /, '');
-    nodes[b.id] = { g, t };
+    nodes[b.id] = { g, t, hit, R };
   });
 
   /* ================================================================ 2. le ciel (projection stéréographique centrée sur la vue) */
@@ -1002,13 +1091,15 @@ U.steps.push(
     svg.setAttribute('viewBox', (view.cx - w / 2) + ' ' + (view.cy - h / 2) + ' ' + w + ' ' + h);
     const k = w / Math.max(1, svg.getBoundingClientRect().width); svg.style.setProperty('--k', k);
     if (vname === 'sol') {
-      Object.keys(nodes).forEach(id => nodes[id].t.setAttribute('font-size', (U.BY[id].kind === 'moon' ? 10.5 : 12.5) * k));
+      Object.keys(nodes).forEach(id => { const n = nodes[id]; n.t.setAttribute('font-size', (U.BY[id].kind === 'moon' ? 10.5 : 12.5) * k); n.hit.setAttribute('r', U.BY[id].kind === 'moon' ? Math.max(n.R + 1.5, Math.min(9 * k, 6)) : Math.max(n.R + 6, 17 * k)); });   /* zone de clic d'au moins 17 px à l'écran */
       gOrb.querySelectorAll('.orbit').forEach(o => o.setAttribute('stroke-width', k));
       gBelt.querySelectorAll('.dots').forEach(p => p.setAttribute('stroke-width', 2.2 * k));
       gNames.classList.toggle('moonnames', w < 260);
     } else layoutObjs(k);
     ring.setAttribute('stroke-width', 2 * k);
   }
+  let lastFit = 0;
+  const fitW = r => { const a = aspect(); return a >= 1 ? 2 * r * a : 2 * r / a; };   /* largeur de vue pour voir un rayon r en entier */
   function flyTo(v, f) { target = Object.assign({}, v); follow = f || null; }
   function focusOn(id) {
     const b = U.BY[id]; if (!b) return; setView(viewOf(b));
@@ -1030,6 +1121,7 @@ U.steps.push(
       U.bodies.forEach(b => { const n = nodes[b.id]; if (!n) return; const [x, y] = pos[b.id]; n.g.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')'); const off = b.kind === 'star' ? 58 : bodyR(b) + (b.rings ? 4 : 0) + 6; n.t.setAttribute('x', x.toFixed(1)); n.t.setAttribute('y', (y + off + 10 * K()).toFixed(1)); });
       if (follow && pos[follow]) target = { cx: pos[follow][0], cy: pos[follow][1], w: target ? target.w : view.w };
     }
+    if (target && target.fit) target.w = fitW(target.fit);
     if (vname !== 'ciel' && target) { const e = 1 - Math.pow(0.0015, dt); view.cx += (target.cx - view.cx) * e; view.cy += (target.cy - view.cy) * e; view.w *= Math.pow(target.w / view.w, e); if (!follow && Math.abs(target.w / view.w - 1) < 0.002 && Math.abs(target.cx - view.cx) < 0.5 && Math.abs(target.cy - view.cy) < 0.5) target = null; }
     if (vname === 'ciel' && skyT.on) { const e = 1 - Math.pow(0.002, dt); let dr = skyT.ra - sky.ra; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); sky.ra += dr * e; sky.dec += (skyT.dec - sky.dec) * e; sky.s *= Math.pow(skyT.s / sky.s, e); if (Math.abs(dr) < 1e-4 && Math.abs(skyT.dec - sky.dec) < 1e-4 && Math.abs(skyT.s / sky.s - 1) < 1e-3) skyT.on = false; }
     if (vname !== 'ciel') {
@@ -1045,11 +1137,20 @@ U.steps.push(
   /* ================================================================ gestes */
   const pts = new Map(); let drag = null, moved = false, pinch0 = null;
   const toWorld = (cx, cy) => { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return [vb.x + (cx - r.left) / r.width * vb.width, vb.y + (cy - r.top) / r.height * vb.height]; };
+  function nearestBody(cx, cy) {   /* système solaire : l'astre le plus proche du doigt (à moins de 24 px), plus fiable que les petites zones de clic */
+    if (vname !== 'sol') return null;
+    const [wx, wy] = toWorld(cx, cy), k = K(), moons = !wrap.classList.contains('qz-hide') && store.chips.moons !== false && gNames.classList.contains('moonnames');
+    let best = null, bd = 1e9;
+    Object.keys(nodes).forEach(id => { const b = U.BY[id]; if (b.kind === 'moon' && !moons) return; const p = pos[id]; if (!p) return; const d = Math.hypot(p[0] - wx, p[1] - wy) / k - nodes[id].R / k; if (d < bd) { bd = d; best = id; } });
+    return bd <= 24 ? best : null;
+  }
   function zoomAt(cx, cy, f) {
+    lastFit = 0;
     if (vname === 'ciel') { sky.s = Math.max(150, Math.min(6000, sky.s / f)); skyT.on = false; dirty = true; return; }
     const [wx, wy] = toWorld(cx, cy), nw = Math.max(40, Math.min(MAXW(), view.w * f)), kk = nw / view.w; follow = null; target = null; view.cx = wx + (view.cx - wx) * kk; view.cy = wy + (view.cy - wy) * kk; view.w = nw; applyView();
   }
   function panBy(dx, dy) {
+    lastFit = 0;
     if (vname === 'ciel') { sky.ra += dx / sky.s / Math.max(0.3, Math.cos(sky.dec)); sky.dec = Math.max(-80 * rad, Math.min(89 * rad, sky.dec + dy / sky.s)); skyT.on = false; dirty = true; return; }
     const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; follow = null; target = null; view.cx -= dx * vb.width / r.width; view.cy -= dy * vb.height / r.height; applyView();
   }
@@ -1059,7 +1160,7 @@ U.steps.push(
     if (pts.size === 2 && pinch0) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, pinch0.d / Math.max(1, d)); pinch0.d = d; moved = true; return; }
     if (drag && pts.size === 1) { if (!moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) <= 4) return; moved = true; panBy(e.clientX - prev[0], e.clientY - prev[1]); } });
   const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null; if (!pts.size) drag = null; };
-  svg.addEventListener('pointerup', e => { const was = moved; up(e); if (was) return; const at = document.elementFromPoint(e.clientX, e.clientY), hit = at && at.closest && at.closest('[data-id]'); if (hit && svg.contains(hit)) select(hit.getAttribute('data-id')); });   /* la capture du pointeur renvoie l'évènement au svg : on cherche l'élément sous le doigt */
+  svg.addEventListener('pointerup', e => { const was = moved; up(e); if (was) return; const at = document.elementFromPoint(e.clientX, e.clientY), near = nearestBody(e.clientX, e.clientY), hit = near ? { getAttribute: () => near } : at && at.closest && at.closest('[data-id]'); if (hit && (near || svg.contains(hit))) { if (document.body.dataset.mode === 'quiz') quizClick(hit.getAttribute('data-id')); else if (document.body.dataset.mode === 'explore') select(hit.getAttribute('data-id')); } });   /* la capture du pointeur renvoie l'évènement au svg : on cherche l'élément sous le doigt */
   svg.addEventListener('pointercancel', up);
   svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(e.deltaY * 0.0015)); }, { passive: false });
   svg.addEventListener('dblclick', e => zoomAt(e.clientX, e.clientY, 0.45));
@@ -1178,18 +1279,146 @@ U.steps.push(
     renderLearn();
   });
 
+  /* ================================================================ Quiz */
+  const QG = { sol: { name: 'Système solaire', icon: '🪐', color: '#d58a1c', blurb: 'Planètes, planètes naines et lunes' },
+    ciel: { name: 'Le ciel étoilé', icon: '✨', color: '#5b6fd6', blurb: 'Constellations et étoiles brillantes' },
+    obj: { name: 'De la Lune aux galaxies', icon: '🌌', color: '#8a5bc8', blurb: 'Les objets célèbres et leurs distances' } };
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const firstSentence = s => md(s).split(/(?<=[.!?])\s/)[0];
+  const ordered = U.bodies.filter(b => b.kind === 'planet').sort((a, b) => a.au - b.au);
+  const PLANETS = [...ordered, U.BY.pluton];
+  const ORD = ['1re', '2e', '3e', '4e', '5e', '6e', '7e', '8e'];
+  const choicesFrom = (ans, pool, n) => shuffle([ans, ...shuffle(pool.filter(x => x !== ans)).slice(0, (n || 4) - 1)]);
+  const conLab = s => s.facts[0][1];
+  const pairs = []; U.objs.forEach((a, i) => U.objs.forEach((b, j) => { if (j > i) pairs.push(a.id + '|' + b.id); }));
+  const qsj = (list, poolOf) => ({ items: () => list.map((_, i) => String(i)), make: k => { const [q, a] = list[+k], b = U.BY[a]; return { prompt: q, answer: a, answerLabel: b.name, choices: choicesFrom(a, poolOf(b).map(x => x.id)).map(id => ({ value: id, label: U.BY[id].name })), fact: firstSentence(b.text), show: a }; } });
+  const QT = [
+    { id: 'pl-carte', g: 'sol', kind: 'click', view: 'sol', title: 'Les planètes sur la carte', desc: 'Touche la planète demandée, sans les noms.',
+      items: () => [...PLANETS.map(b => b.id), 'ceinture', 'kuiper'],
+      make: id => { const b = U.BY[id]; return { prompt: 'Touche <b>' + esc(b.name) + '</b>', answer: id, answerLabel: b.name, fact: esc(b.sub), show: id }; } },
+    Object.assign({ id: 'pl-qsj', g: 'sol', title: 'Planètes : qui suis-je ?', desc: 'Retrouve la planète à partir d\'un indice.' }, qsj(U.qz.sol, () => PLANETS)),
+    { id: 'pl-ordre', g: 'sol', title: 'L\'ordre des planètes', desc: 'Quelle est la 5e planète en partant du Soleil ?',
+      items: () => ordered.map(b => b.id),
+      make: id => { const i = ordered.findIndex(b => b.id === id), b = U.BY[id]; return { prompt: 'Quelle est la <b>' + ORD[i] + ' planète</b> en partant du Soleil ?', answer: id, answerLabel: b.name, choices: choicesFrom(id, ordered.map(x => x.id)).map(x => ({ value: x, label: U.BY[x].name })), fact: 'Dans l\'ordre : ' + ordered.map(x => x.id === id ? '<b>' + esc(x.name) + '</b>' : esc(x.name)).join(', ') + '.', show: id }; } },
+    { id: 'lunes', g: 'sol', title: 'À qui sont ces lunes ?', desc: 'Titan, Europe, Charon… autour de quelle planète ?',
+      items: () => U.bodies.filter(b => b.kind === 'moon').map(b => b.id),
+      make: id => { const m = U.BY[id], p = U.BY[m.of]; return { prompt: 'Autour de quel astre tourne <b>' + esc(m.name) + '</b> ?', answer: p.id, answerLabel: p.name, choices: choicesFrom(p.id, PLANETS.filter(x => x.id !== 'mercure' && x.id !== 'venus').map(x => x.id)).map(x => ({ value: x, label: U.BY[x].name })), fact: firstSentence(m.text), show: id }; } },
+    { id: 'con-carte', g: 'ciel', kind: 'click', view: 'ciel', title: 'Trouve la constellation', desc: 'Touche la constellation dans le ciel, sans les noms.',
+      items: () => U.cons.map(c => c.id),
+      make: id => { const c = U.BY[id]; return { prompt: 'Touche <b>' + esc(c.name) + '</b>', answer: id, answerLabel: c.name, fact: esc(c.facts.map(f => f[0] + ' : ' + f[1]).slice(0, 2).join(' · ')), show: id, jitter: true }; } },
+    { id: 'con-voir', g: 'ciel', title: 'Quelle est cette constellation ?', desc: 'Reconnais la figure surlignée.',
+      items: () => U.cons.map(c => c.id),
+      make: id => { const c = U.BY[id]; return { prompt: 'Quelle est la constellation <b>surlignée en jaune</b> ?', answer: id, answerLabel: c.name, choices: choicesFrom(id, U.cons.map(x => x.id)).map(x => ({ value: x, label: U.BY[x].name })), fact: firstSentence(c.text), show: id, reveal: 'before' }; } },
+    Object.assign({ id: 'con-qsj', g: 'ciel', title: 'Constellations : qui suis-je ?', desc: 'Une forme, un mythe, une étoile : laquelle est-ce ?' }, qsj(U.qz.cons, () => U.cons)),
+    { id: 'st-con', g: 'ciel', title: 'Étoiles et constellations', desc: 'Dans quelle constellation brille Bételgeuse ?',
+      items: () => U.stars.map(s => s.id),
+      make: id => { const s = U.BY[id], labs = [...new Set(U.stars.map(conLab).concat(U.cons.map(c => c.name)))]; return { prompt: 'Dans quelle constellation brille <b>' + esc(s.name) + '</b> ?', answer: conLab(s), answerLabel: conLab(s), choices: choicesFrom(conLab(s), labs).map(x => ({ value: x, label: esc(x) })), fact: firstSentence(s.text), show: id }; } },
+    Object.assign({ id: 'st-qsj', g: 'ciel', title: 'Étoiles : qui suis-je ?', desc: 'Retrouve l\'étoile brillante à partir d\'un indice.' }, qsj(U.qz.stars, () => U.stars)),
+    { id: 'obj-loin', g: 'obj', title: 'Lequel est le plus loin ?', desc: 'Deux objets, un seul est plus éloigné de la Terre.',
+      items: () => pairs,
+      make: k => { const [a, b] = k.split('|').map(x => U.BY[x]), far = a.ly > b.ly ? a : b, near = far === a ? b : a; return { prompt: 'Lequel est <b>le plus loin</b> de la Terre ?', answer: far.id, answerLabel: far.name, choices: shuffle([a, b]).map(x => ({ value: x.id, label: esc(x.name) })), fact: esc(far.name) + ' : ' + esc(far.dist) + '. ' + esc(near.name) + ' : ' + esc(near.dist) + '.', show: far.id }; } },
+    Object.assign({ id: 'obj-qsj', g: 'obj', title: 'Objets célèbres : qui suis-je ?', desc: 'Télescopes, sondes, nébuleuses, trous noirs…' }, qsj(U.qz.objs, () => U.objs))
+  ];
+  const QBY = {}; QT.forEach(t => { QBY[t.id] = t; });
+  store.qstats = store.qstats || {};
+  const st = (t, k) => (store.qstats[t] = store.qstats[t] || {})[k] || { n: 0, ok: 0 };
+  const mastered = s => s.n >= 2 && s.ok / s.n >= 0.7;
+  function pick(t, n) {
+    const ks = t.items().map(k => ({ k, s: st(t.id, k), r: Math.random() }));
+    ks.sort((a, b) => (mastered(a.s) - mastered(b.s)) || (a.s.n ? a.s.ok / a.s.n : 0.5) - (b.s.n ? b.s.ok / b.s.n : 0.5) + (a.r - b.r) * 0.6);
+    return shuffle(ks.slice(0, n).map(x => x.k));
+  }
+  let qs = null;
+  const qzBanner = (html, cls) => { const b = $('qz-banner'); if (!html) { b.hidden = true; return; } b.className = 'qz-banner' + (cls ? ' ' + cls : ''); b.innerHTML = html; b.hidden = false; };
+  const showScreen = n => ['menu', 'play', 'end'].forEach(x => { $('qz-' + x).hidden = x !== n; });
+  function qzMenu() {
+    qs = null; qzBanner(null); wrap.classList.remove('qz-hide'); selected = null; markOn(); showScreen('menu');
+    let html = '<div class="lr-intro"><h2>Quiz de l\'Univers</h2><p>Questions sur la carte ou à choix. Les questions ratées reviennent plus souvent.</p></div>';
+    Object.keys(QG).forEach(g => { const G = QG[g], ts = QT.filter(t => t.g === g);
+      html += '<section class="qz-group" style="--g:' + G.color + '"><header class="qz-ghead"><span class="qz-gicon" aria-hidden="true">' + G.icon + '</span><div><h3>' + esc(G.name) + '</h3><small>' + esc(G.blurb) + '</small></div><span class="qz-gcount">' + ts.length + ' quiz</span></header><div class="qz-grid">' +
+        ts.map(t => { const ks = t.items(), m = ks.filter(k => mastered(st(t.id, k))).length;
+          return '<button type="button" class="qz-card" data-type="' + t.id + '"><em class="qz-tag' + (t.kind === 'click' ? ' map">Carte' : '">Choix') + '</em><b>' + esc(t.title) + '</b><span>' + esc(t.desc) + '</span><span class="mastery"><i style="width:' + Math.round(100 * m / ks.length) + '%"></i></span><small>' + m + ' / ' + ks.length + ' maîtrisées</small></button>'; }).join('') + '</div></section>'; });
+    html += '<p class="qz-foot">Une question est « maîtrisée » après deux réponses avec au moins 70 % de réussite. <button type="button" class="link" id="qz-reset">Réinitialiser</button></p>';
+    $('qz-menu').innerHTML = html;
+    setView('sol'); goHome(); applyChips();
+  }
+  function qzStart(tid, keys) { const t = QBY[tid]; qs = { t, items: keys ? shuffle(keys.slice()) : pick(t, 10), i: 0, score: 0, streak: 0, best: 0, missed: [] }; qzAsk(); }
+  const qhead = () => '<span>Question ' + (qs.i + 1) + ' / ' + qs.items.length + '</span><span>' + qs.score + ' bonne' + (qs.score > 1 ? 's' : '') + (qs.streak > 1 ? ' · série ' + qs.streak : '') + '</span>';
+  function qzAsk() {
+    const t = qs.t, q = qs.q = t.make(qs.items[qs.i]); qs.answered = false; showScreen('play'); lastFit = 0;
+    const b = U.BY[q.show], G = QG[t.g];
+    selected = null; markOn(); ring.setAttribute('r', 0);
+    if (t.kind === 'click') {
+      wrap.classList.add('qz-hide'); setView(t.view);
+      if (t.view === 'sol') { anim = false; const R = id => orbitR(U.BY[id].au) + 60, r = innerWidth < 700 ? R('saturne') : R('pluton'); lastFit = r; flyTo({ cx: 0, cy: 0, w: fitW(r), fit: r }); }   /* tout le système (jusqu'à Saturne sur téléphone : pincer pour voir plus loin) */
+      else { const c = skyCenterOf(b), h = homeSky(), j = () => (Math.random() - 0.5) * 50 * rad; Object.assign(skyT, { on: true, ra: c.ra + j() / Math.max(0.3, Math.cos(c.dec)), dec: Math.max(-70 * rad, Math.min(80 * rad, c.dec + j())), s: h.s * 0.9 }); }
+    } else if (q.reveal === 'before') { wrap.classList.add('qz-hide'); const c = skyCenterOf(b), h = homeSky(); setView('ciel'); Object.assign(skyT, { on: true, ra: c.ra, dec: c.dec, s: h.s * 1.3 }); selected = q.show; markOn(); }
+    else { wrap.classList.add('qz-hide'); setView(viewOf(b)); goHome(); }
+    qzBanner(t.kind === 'click' ? q.prompt : null, 'ask');
+    const body = t.kind === 'click' ? '<p class="qz-hint">Touche la carte. Pince ou molette pour zoomer, glisse pour te déplacer.</p>'
+      : '<div class="qz-answers">' + q.choices.map((c, i) => '<button type="button" class="qz-choice" data-v="' + esc(c.value) + '"><kbd>' + (i + 1) + '</kbd><span>' + c.label + '</span></button>').join('') + '</div>';
+    $('qz-play').innerHTML = '<div class="qz-cat" style="--g:' + G.color + '"><span>' + G.icon + ' ' + esc(G.name) + '</span> · ' + esc(t.title) + '</div>' +
+      '<div class="qz-head">' + qhead() + '</div><div class="qz-bar"><i style="width:' + (100 * qs.i / qs.items.length) + '%"></i></div>' +
+      '<p class="qz-prompt">' + q.prompt + '</p>' + body + '<div class="qz-feedback" id="qz-fb" role="status" aria-live="polite"></div>' +
+      '<div class="qz-actions"><button type="button" class="btn primary" id="qz-next" disabled>' + (qs.i + 1 === qs.items.length ? 'Résultats' : 'Suivant') + '</button><button type="button" class="btn" id="qz-skip">Passer</button><button type="button" class="btn ghost" id="qz-quit">Terminer</button></div>';
+    dirty = true;
+  }
+  function qzSubmit(v, via) {
+    if (!qs || qs.answered) return; const q = qs.q, t = qs.t, k = qs.items[qs.i]; qs.answered = true;
+    const ok = v === q.answer, s = st(t.id, k); s.n++; if (ok) s.ok++; store.qstats[t.id][k] = s; save();
+    if (ok) { qs.score++; qs.streak++; qs.best = Math.max(qs.best, qs.streak); } else { qs.streak = 0; qs.missed.push(k); }
+    document.querySelectorAll('#qz-play .qz-choice').forEach(b => { b.disabled = true; if (b.dataset.v === q.answer) b.classList.add('correct'); else if (via === 'choice' && b.dataset.v === v) b.classList.add('wrong'); });
+    $('qz-fb').innerHTML = (ok ? '<p class="fb ok">Bonne réponse</p>' : '<p class="fb bad">' + (via === 'skip' ? 'Question passée.' : 'Raté.') + ' La réponse est <b>' + esc(q.answerLabel) + '</b>.</p>') + '<p class="fact"><span>' + q.fact + '</span></p>';
+    $('qz-skip').disabled = true; const nb = $('qz-next'); nb.disabled = false; nb.focus({ preventScroll: true });
+    if (t.kind === 'click') {
+      const was = !ok && via === 'click' && U.BY[v] ? U.BY[v].name : '';
+      qzBanner(ok ? '<span class="mark">✓</span> Bonne réponse : <b>' + esc(q.answerLabel) + '</b>' : (was ? '<span class="mark">✗</span> Tu as touché <b class="was">' + esc(was) + '</b> · réponse : <b>' + esc(q.answerLabel) + '</b>' : 'Réponse : <b>' + esc(q.answerLabel) + '</b>'), ok ? 'ok' : 'bad');
+      if (t.view === 'ciel') { const c = skyCenterOf(U.BY[q.show]); Object.assign(skyT, { on: true, ra: c.ra, dec: c.dec, s: Math.max(sky.s, homeSky().s * 1.2) }); }
+    }
+    wrap.classList.remove('qz-hide'); if (t.kind !== 'click' && q.reveal !== 'before') focusOn(q.show); selected = q.show; markOn(); dirty = true;
+    const h = document.querySelector('#qz-play .qz-head'); if (h) h.innerHTML = qhead();
+  }
+  window.__uq = () => qs && { q: qs.q, t: qs.t.id };   /* pour les tests */
+  function quizClick(id) {
+    if (!qs || qs.answered || qs.t.kind !== 'click') return;
+    const b = U.BY[id]; if (!b) return;
+    const v = qs.t.view === 'ciel' ? (b.kind === 'stella' && b.con ? b.con : id) : id;
+    qzSubmit(v, 'click');
+  }
+  function qzNext() { if (!qs) return; qs.i++; if (qs.i >= qs.items.length) qzEnd(false); else qzAsk(); }
+  function qzEnd(early) {
+    const n = early ? qs.i + (qs.answered ? 1 : 0) : qs.items.length, pct = n ? Math.round(100 * qs.score / n) : 0;
+    qzBanner(null); wrap.classList.remove('qz-hide'); selected = null; markOn(); applyChips(); showScreen('end');
+    $('qz-end').innerHTML = '<h2>' + (early ? 'Quiz interrompu' : 'Quiz terminé') + '</h2><p class="big">' + qs.score + ' <span>sur ' + n + '</span></p><p class="qz-sum">' + pct + ' % de réussite · meilleure série : ' + qs.best + '</p>' +
+      '<div class="qz-actions">' + (qs.missed.length ? '<button type="button" class="btn primary" id="qz-again-missed">Retravailler les erreurs</button>' : '') + '<button type="button" class="btn' + (qs.missed.length ? '' : ' primary') + '" id="qz-again">Rejouer</button><button type="button" class="btn ghost" id="qz-tomenu">Tous les quiz</button></div>';
+  }
+  $('quiz').addEventListener('click', e => {
+    const c = e.target.closest('button'); if (!c) return;
+    if (c.dataset.type) return qzStart(c.dataset.type);
+    if (c.classList.contains('qz-choice')) return qzSubmit(c.dataset.v, 'choice');
+    ({ 'qz-next': qzNext, 'qz-skip': () => qzSubmit(null, 'skip'), 'qz-quit': () => qzEnd(true), 'qz-tomenu': qzMenu, 'qz-again': () => qzStart(qs.t.id), 'qz-again-missed': () => qzStart(qs.t.id, qs.missed),
+      'qz-reset': () => { if (confirm('Effacer la progression des quiz de l\'Univers sur cet appareil ?')) { store.qstats = {}; save(); qzMenu(); } } }[c.id] || (() => {}))();
+  });
+  document.addEventListener('keydown', e => {
+    if (document.body.dataset.mode !== 'quiz' || !qs || $('qz-play').hidden) return;
+    if (!qs.answered && /^[1-4]$/.test(e.key)) { const b = document.querySelectorAll('#qz-play .qz-choice')[+e.key - 1]; if (b) b.click(); }
+    else if (qs.answered && e.key === 'Enter' && document.activeElement.id !== 'qz-next') qzNext();
+  });
+
   /* ================================================================ modes */
   function setMode(m) {
+    const was = document.body.dataset.mode;
     document.body.dataset.mode = m;
-    $('tab-explore').setAttribute('aria-selected', m === 'explore'); $('tab-learn').setAttribute('aria-selected', m === 'learn');
-    $('explore').hidden = m !== 'explore'; $('learn').hidden = m !== 'learn';
-    if (m === 'learn') renderLearn(); else { select(null); goHome(); }
+    ['explore', 'learn', 'quiz'].forEach(x => { $('tab-' + x).setAttribute('aria-selected', m === x); $(x).hidden = m !== x; });
+    if (was === 'quiz' && m !== 'quiz') { qs = null; qzBanner(null); wrap.classList.remove('qz-hide'); applyChips(); }
+    if (m === 'learn') renderLearn(); else if (m === 'quiz') qzMenu(); else { select(null); goHome(); }
   }
   $('tab-explore').onclick = () => setMode('explore');
   $('tab-learn').onclick = () => setMode('learn');
+  $('tab-quiz').onclick = () => setMode('quiz');
 
-  compute(); setView('sol'); select(null); requestAnimationFrame(frame);
-  window.addEventListener('resize', () => { if (vname === 'obj' && !target) Object.assign(view, { w: view.w }); dirty = true; applyView(); });
+  compute(); setView('sol'); select(null); document.body.dataset.mode = 'explore'; requestAnimationFrame(frame);
+  window.addEventListener('resize', () => { if (lastFit && vname === 'sol' && document.body.dataset.mode === 'quiz') flyTo({ cx: 0, cy: 0, w: fitW(lastFit), fit: lastFit }); if (vname === 'obj' && !target) Object.assign(view, { w: view.w }); dirty = true; applyView(); });
 })();
 </script>
 <!--sy-tabs-->

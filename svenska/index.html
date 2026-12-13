@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SY Svenska</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1F5F99">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Svenska">
@@ -13,6 +12,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 
+<meta name="theme-color" content="#1F5F99">
+<script>/* mode sombre : appliqué avant l'affichage pour éviter un flash blanc */(function(){var t='auto';try{t=localStorage.getItem('sy-svenska.theme')||'auto';}catch(e){}var d=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';})();</script>
 <style>:root{--bg:#F5F3EC;--card:#fff;--ink:#1d2733;--muted:#6a7482;--line:#e1ddd0;--blue:#1F5F99;--yellow:#F2C230;--good:#2f8f5b;--bad:#c4473a;--r:14px}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
@@ -415,12 +416,77 @@ html{overflow-x:hidden}body{overflow-x:clip}
 .ltskip { text-align: center; margin-top: 10px; }
 .lt-cta { margin: 14px 0 6px; }
 @media (max-width: 700px) { .gxbox { flex-wrap: wrap; } .gxbox .btn { width: 100%; } .vgx { padding-right: 0; } .vgx .btn { position: static; margin-top: 6px; justify-self: start; } }
+
+/* ===================================================================== Mode sombre (html[data-theme=dark], choisi dans l'en-tête ou dans Progrès › réglages) */
+.themeb { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.15); font-size: 16px; line-height: 1; padding: 0; flex: none; margin-left: 6px; }
+html[data-theme=dark] { color-scheme: dark; --bg:#12161b; --card:#1b2128; --ink:#e4e8ee; --muted:#98a3b1; --line:#2d353f; --blue:#3f7fc4; --good:#4cbb7f; --bad:#ea6b5e; --en:#6aaef0; --en-bg:#16304a; --ett:#f29b52; --ett-bg:#3b2715; }
+html[data-theme=dark] .top { background: #162a40; }
+html[data-theme=dark] .nav button { color: #c4d3e3; }
+html[data-theme=dark] .nav button[aria-current=true] { background: #2e4f75; color: #fff; }
+html[data-theme=dark] kbd { background: rgba(255,255,255,.12); }
+html[data-theme=dark] .back { color: #7fb2e6; }
+html[data-theme=dark] .btn, html[data-theme=dark] .choice, html[data-theme=dark] .chip, html[data-theme=dark] .rdc, html[data-theme=dark] .tb-btn, html[data-theme=dark] .tscroll,
+html[data-theme=dark] .tilebar, html[data-theme=dark] .ghp, html[data-theme=dark] .drow, html[data-theme=dark] .drow.s-learn, html[data-theme=dark] .drow.s-known, html[data-theme=dark] .dailycard, html[data-theme=dark] .tlist,
+html[data-theme=dark] .trow, html[data-theme=dark] .fam-t, html[data-theme=dark] .gcard, html[data-theme=dark] .vb-show { background: var(--card); color: var(--ink); }
+html[data-theme=dark] .btn.primary { background: var(--blue); color: #fff; }
+html[data-theme=dark] .btn.good { color: var(--good); } html[data-theme=dark] .btn.bad { color: var(--bad); }
+html[data-theme=dark] .rdc { color: var(--muted); } html[data-theme=dark] .rdc.on { background: var(--t, var(--blue)); color: #fff; }
+html[data-theme=dark] .vb-show { color: #7fb2e6; border-color: #3d4a58; }
+html[data-theme=dark] .play:hover { background: #2f6aa8; }
+html[data-theme=dark] .badge.new, html[data-theme=dark] .badge.read { background: #1c3550; color: #8fc0ee; }
+html[data-theme=dark] .badge.wip { background: #3a3114; color: #e8c45a; }
+html[data-theme=dark] .badge.done { background: #173a28; color: #6fd39b; }
+html[data-theme=dark] .keys { background: #2a2615; }
+html[data-theme=dark] .choice.ok { background: #173a28; } html[data-theme=dark] .choice.bad { background: #3d1e1b; }
+html[data-theme=dark] .chip.on { background: #1c3550; }
+html[data-theme=dark] .cal .l1 { background: #2a4a6a; }
+html[data-theme=dark] .tile, html[data-theme=dark] .tile.g-en, html[data-theme=dark] .tile.g-ett, html[data-theme=dark] .tile.s-learn, html[data-theme=dark] .tile.s-known, html[data-theme=dark] .tile.s-done { background: #222a33; border-color: #3a4450; color: var(--ink); }
+html[data-theme=dark] .tile.flip, html[data-theme=dark] .tile.flip.s-learn, html[data-theme=dark] .tile.flip.s-known { background: #1d2733; border-color: #4f6378; color: #b9c9da; }
+html[data-theme=dark] .tile.sel { outline-color: #6aaef0; }
+html[data-theme=dark] .tilebar, html[data-theme=dark] .ghp { border-color: var(--line); box-shadow: 0 -2px 12px rgba(0,0,0,.4); }
+html[data-theme=dark] .ghrow input { background: var(--card); color: var(--ink); border-color: #3d4a58; }
+html[data-theme=dark] .tscroll { border-color: var(--line); }
+html[data-theme=dark] .tbl th { background: #232c37; }
+html[data-theme=dark] .tbl td { border-top-color: var(--line); }
+html[data-theme=dark] .tbl .tn, html[data-theme=dark] .intro .imeta { color: var(--muted); }
+html[data-theme=dark] .intro .ifr { color: #c9d4e0; }
+html[data-theme=dark] .pits { background: #2b2414; border-color: #554523; }
+html[data-theme=dark] .expl.warn { color: #f0a15a; }
+html[data-theme=dark] .dseg, html[data-theme=dark] .dc-n { background: #262e38; }
+html[data-theme=dark] .dseg button.on { background: #3a4553; color: var(--ink); }
+html[data-theme=dark] .dc-n button.on { background: #3a4553; color: #8fc0ee; }
+html[data-theme=dark] .drow, html[data-theme=dark] .dopen { border-bottom-color: var(--line); }
+html[data-theme=dark] .drow .dl.fr { color: var(--ink); } html[data-theme=dark] .drow .dr { color: var(--muted); }
+html[data-theme=dark] .drow.open, html[data-theme=dark] .drow.open.s-learn, html[data-theme=dark] .dopen { background: #222a32; }
+html[data-theme=dark] .drow.s-known .dl { color: #6fd39b; }
+html[data-theme=dark] .lg.l-learn { background: #3a3114; color: #e8c45a; border-color: #6b5a22; }
+html[data-theme=dark] .lg.l-known { background: #173a28; color: #6fd39b; border-color: #2e6a48; }
+html[data-theme=dark] .lg.l-fr { background: #1d2733; color: #b9c9da; border-color: #4f6378; }
+html[data-theme=dark] .trow, html[data-theme=dark] .fam .fam-h, html[data-theme=dark] .vb { border-bottom-color: var(--line); }
+html[data-theme=dark] .trow:active { background: #262e38; }
+html[data-theme=dark] .tr-l, html[data-theme=dark] .tmark { color: #e8c45a; } html[data-theme=dark] .tr-k, html[data-theme=dark] .tile.s-known .tmark, html[data-theme=dark] .tile.s-done .tmark { color: #6fd39b; }
+html[data-theme=dark] .fam-all { background: #222a33; border-left-color: var(--line); color: #7fb2e6; }
+html[data-theme=dark] .vb-forms .vb-imp { background: #1c3550; color: #8fc0ee; }
+html[data-theme=dark] .vb-forms span { background: #262e38; }
+html[data-theme=dark] .gtoc, html[data-theme=dark] .gramlink, html[data-theme=dark] .gxbox { background: #241f3d; border-color: #3b3463; }
+html[data-theme=dark] .gtoc b, html[data-theme=dark] .gramlink i { color: #ab98f2; }
+html[data-theme=dark] .gramlink b, html[data-theme=dark] .lesson.gram .gh2 { color: #b7a8f6; }
+html[data-theme=dark] .lesson.gram .gh2 { border-top-color: #3b3463; }
+html[data-theme=dark] .lesson .msec { color: color-mix(in srgb, var(--t, #1F5F99) 55%, #fff); border-top-color: color-mix(in srgb, var(--t, #1F5F99) 35%, #12161b); }
+html[data-theme=dark] .gxbox.v { background: #3a1f23; border-color: #5a3237; }
+html[data-theme=dark] .gxbox.lt { background: #39291b; border-color: #5a4430; }
+html[data-theme=dark] .txbody .ts:hover { background: #1c2f29; } html[data-theme=dark] .txbody .ts.on { background: #21392f; }
+html[data-theme=dark] .txbody .tfr { color: #74d1b8; background: #16282a; border-left-color: #2F7D6B; }
+html[data-theme=dark] img { opacity: .92; }
+html[data-theme=dark] .rd-nav { background: rgba(27,33,40,.94); box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+html[data-theme=dark] .tb-btn.out.on { background: #2d353f; }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><h1>Svenska<span class="ver" title="SY Svenska 0.13.1 · build du 11/12 à 15:01">v0.13.1</span></h1></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><h1>Svenska<span class="ver" title="SY Svenska 0.14.0 · build du 13/12 à 22:05">v0.14.0</span></h1></div>
   <button type="button" class="syncb" id="syncb" data-act="gh-box" title="Synchronisation PC ↔ iPhone">☁️</button>
+  <button type="button" class="themeb" id="themeb" title="Mode sombre">🌙</button>
   <nav class="nav" aria-label="Sections">
     <button type="button" data-nav="home">Accueil</button>
     <button type="button" data-nav="library">Fiches</button>
@@ -23519,6 +23585,7 @@ function stats() {
     '<p class="muted">Demain : ' + plural(tom, 'exercice') + ' à revoir.</p>' +
     (weak.length ? '<h2 class="sec">Points faibles</h2><ul class="weak">' + weak.map(id => '<li><b>' + esc(CARDS[id].q) + '</b> → ' + esc(CARDS[id].a) + '</li>').join('') + '</ul>' : '') +
     '<h2 class="sec">Voix et réglages</h2><div class="opts"><label class="row">Voix suédoise <select id="opt-voice">' + voiceOpts + '</select></label><label class="row">Vitesse <select id="opt-rate">' + rateOpts + '</select></label>' +
+    '<label class="row">Apparence <select id="opt-theme">' + [['auto', 'Automatique (comme l\'appareil)'], ['light', 'Clair'], ['dark', 'Sombre']].map(o => '<option value="' + o[0] + '"' + (THEME.get() === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label>' +
     '<label class="chk"><input type="checkbox" id="opt-auto"' + (S.opts.autoSpeak ? ' checked' : '') + '> Lire le suédois automatiquement pendant les séances</label>' +
     '<label class="chk"><input type="checkbox" id="opt-choice"' + (S.opts.alwaysChoice ? ' checked' : '') + '> Toujours répondre avec des choix (pas de rappel libre)</label>' +
     (voiceNote ? '<p class="muted small">' + esc(voiceNote) + '</p>' : '') + '<p><button class="btn sm" data-say="Hej! Jag heter Anna. Trevligt att träffas.">▶ Tester la voix</button></p></div>' +
@@ -23759,6 +23826,7 @@ document.addEventListener('change', e => {
   else if (id === 'opt-auto') { S.opts.autoSpeak = e.target.checked; save(); }
   else if (id === 'opt-voice') { S.opts.voice = e.target.value; save(); speak('Hej! Det här är min röst.'); }
   else if (id === 'opt-rate') { S.opts.rate = parseFloat(e.target.value) || 0.85; save(); speak('Hej! Hur mår du?'); }
+  else if (id === 'opt-theme') THEME.set(e.target.value);
 });
 document.addEventListener('input', e => {
   if (e.target.id !== 'dq') return;
@@ -24052,6 +24120,24 @@ document.addEventListener('keydown', e => {
   const c = document.querySelectorAll('.choice[data-lt]')[+e.key - 1]; if (c) { c.click(); e.preventDefault(); }
 });
 
+/* ===================================================================== Mode sombre : réglage propre à chaque appareil (pas synchronisé), clé sy-svenska.theme */
+const THEME = (() => {
+  const KEY = 'sy-svenska.theme', mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  const get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; } };
+  const dark = () => { const t = get(); return t === 'dark' || (t === 'auto' && !!(mq && mq.matches)); };
+  function apply() {
+    const d = dark(); document.documentElement.dataset.theme = d ? 'dark' : 'light';
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = d ? '#162a40' : '#1F5F99';
+    const b = document.getElementById('themeb'); if (b) { b.textContent = d ? '☀️' : '🌙'; b.title = d ? 'Passer en mode clair' : 'Passer en mode sombre'; }
+    const sel = document.getElementById('opt-theme'); if (sel) sel.value = get();
+  }
+  function set(t) { try { localStorage.setItem(KEY, t); } catch (e) { /* stockage indisponible */ } apply(); }
+  if (mq) (mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply));
+  document.addEventListener('click', e => { if (e.target.closest('#themeb')) set(dark() ? 'light' : 'dark'); });
+  apply();
+  return { get, set, apply, dark };
+})();
+
 /* Synchro GitHub (PC + iPhone) : même principe que SY Culture. La progression est rangée dans le gist secret
    « SY Culture : progression (ne pas supprimer) », dans un fichier à part (svenska.json). Jeton « gist » collé une fois par appareil. */
 var GH = (() => { try { return Object.assign({ token: '', gist: '' }, JSON.parse(localStorage.getItem('sy-svenska-gh')) || {}); } catch (e) { return { token: '', gist: '' }; } })();
@@ -24210,8 +24296,8 @@ window.__sv = { S: () => S, go, startSession, CARDS, FICHES, today, grade, dueCa
 <script>(function(){
   var u=location.protocol; if(u==='file:' && !/[?&]tabs=1/.test(location.search)) return;
   var p=location.pathname, sv=/\/svenska\/?(index\.html)?$/.test(p), base=sv?'../':'';
-  var cur=sv?'sv':/france\.html$/.test(p)?'fr':/world\.html$/.test(p)?'wo':'cu';
-  var T=[['cu','📚','Culture générale',base+'index.html'],['fr','🗺️','Carte de France',base+'france.html'],['wo','🌍','Carte du monde',base+'world.html'],['sv','🇸🇪','Svenska',sv?'./':'svenska/']];
+  var cur=sv?'sv':/france\.html$/.test(p)?'fr':/world\.html$/.test(p)?'wo':/univers\.html$/.test(p)?'un':'cu';
+  var T=[['cu','📚','Culture générale',base+'index.html'],['fr','🗺️','Carte de France',base+'france.html'],['wo','🌍','Carte du monde',base+'world.html'],['un','🪐','Univers',base+'univers.html'],['sv','🇸🇪','Svenska',sv?'./':'svenska/']];
   var brand=document.querySelector('.brand')||document.querySelector('header h1'); if(!brand) return;
   var mq=matchMedia('(max-width:900px)'), H=document.documentElement;
   var m=document.createElement('nav'); m.className='sy-sw'; m.setAttribute('aria-label','Applications');
